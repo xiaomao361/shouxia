@@ -283,7 +283,8 @@ struct InboxView: View {
     }
 
     private var importActions: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let phase = imageImportPhase
+        return VStack(alignment: .leading, spacing: 10) {
             Text("添加取件码")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(ShouxiaPalette.supportingInk)
@@ -315,7 +316,7 @@ struct InboxView: View {
                     photoLibrary: .shared()
                 ) {
                     Group {
-                        if let phase = imageImportPhase {
+                        if let phase {
                             HStack(spacing: 6) {
                                 ProgressView()
                                     .controlSize(.small)
@@ -332,8 +333,8 @@ struct InboxView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(ShouxiaImportButtonStyle())
-                .disabled(imageImportPhase != nil)
-                .accessibilityHint(imageImportPhase == nil ? "从相册一次选择最多五张取件截图" : "")
+                .disabled(phase != nil)
+                .accessibilityHint(phase == nil ? "从相册一次选择最多五张取件截图" : "")
             }
         }
     }
