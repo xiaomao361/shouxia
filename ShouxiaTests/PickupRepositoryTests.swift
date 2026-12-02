@@ -47,6 +47,29 @@ final class PickupRepositoryTests: XCTestCase {
         XCTAssertEqual(first.locationDisplayName, "同批导入 · 地点待确认")
     }
 
+    func testPickupGroupDescriptionUsesOnlyFactsSharedAcrossTheGroup() {
+        let batchID = UUID()
+        let north = makeRecord(location: " 北门A柜 ", importBatchID: batchID, locationSource: .recognized)
+        let south = makeRecord(location: "南门驿站", importBatchID: batchID, locationSource: .recognized)
+        let anotherNorth = makeRecord(location: "北门a柜", importBatchID: UUID(), locationSource: .userEdited)
+
+        XCTAssertEqual(PickupRecord.groupDescription(for: [north]), "把取件码给工作人员看")
+        XCTAssertEqual(PickupRecord.groupDescription(for: [north, south]), "同批导入有 2 个包裹")
+        XCTAssertEqual(PickupRecord.groupDescription(for: [north, anotherNorth]), "同一地点有 2 个包裹")
+        XCTAssertEqual(PickupRecord.groupDescription(for: [north, south, anotherNorth]), "这一组有 3 个包裹")
+    }
+
+    func testPickupGroupDescriptionDoesNotPresentUnconfirmedLocationsAsShared() {
+        let recognized = makeRecord(location: "北门驿站", locationSource: .recognized)
+        let fallback = makeRecord(location: "北门驿站", locationSource: .commonDefault)
+        let legacy = makeRecord(location: "北门驿站")
+        let unknown = makeRecord(location: nil)
+
+        XCTAssertEqual(PickupRecord.groupDescription(for: [recognized, fallback]), "这一组有 2 个包裹")
+        XCTAssertEqual(PickupRecord.groupDescription(for: [legacy, recognized]), "这一组有 2 个包裹")
+        XCTAssertEqual(PickupRecord.groupDescription(for: [unknown, recognized]), "这一组有 2 个包裹")
+    }
+
     func testLegacyRecordWithoutBatchAndLocationSourceStillDecodes() throws {
         let record = makeRecord(location: "北门驿站")
         let encoded = try JSONEncoder().encode(record)
@@ -561,7 +584,8 @@ final class PickupRepositoryTests: XCTestCase {
     private func makeRecord(
         code: String = "123456",
         location: String?,
-        importBatchID: UUID? = nil
+        importBatchID: UUID? = nil,
+        locationSource: PickupLocationSource? = nil
     ) -> PickupRecord {
         PickupRecord(
             id: UUID(),
@@ -573,6 +597,7 @@ final class PickupRepositoryTests: XCTestCase {
             source: .paste,
             fingerprint: UUID().uuidString,
             importBatchID: importBatchID,
+            locationSource: locationSource,
             completedAt: nil,
             archivedAt: nil
         )

@@ -16,9 +16,9 @@ struct InboxView: View {
     @State private var presentedSheet: PresentedSheet?
     @State private var selectedPickup: PickupRecord?
     @State private var completingID: UUID?
-    @State private var moodCopy = InboxMoodCopy.random(for: 0)
+    @State private var mood = (count: 0, copy: InboxMoodCopy.random(for: 0))
     @State private var selectedPhotos: [PhotosPickerItem] = []
-    @State private var isRecognizingImage = false
+    @State private var imageImportPhase: ImageImportPhase?
     @State private var isCheckingClipboard = false
     @State private var clipboardCheckRequestID = 0
 
@@ -27,6 +27,7 @@ struct InboxView: View {
     private let imagePickupBatchMerger = ImagePickupBatchMerger()
 
     var body: some View {
+        let pendingRecords = store.pendingRecords
         NavigationStack {
             ZStack {
                 ShouxiaBackground()
@@ -49,15 +50,16 @@ struct InboxView: View {
                             .listRowBackground(Color.clear)
                     }
 
-                    if store.pendingRecords.isEmpty {
-                        emptyState
+                    if store.loadState != .loaded || pendingRecords.isEmpty {
+                        listStatus
                             .listRowInsets(
-                                EdgeInsets(top: 7, leading: 18, bottom: 120, trailing: 18)
+                                EdgeInsets(top: 7, leading: 18, bottom: pendingRecords.isEmpty ? 120 : 7, trailing: 18)
                             )
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
-                    } else {
-                        ForEach(store.pendingRecords) { record in
+                    }
+                    if !pendingRecords.isEmpty {
+                        ForEach(pendingRecords) { record in
                             PickupCard(
                                 record: record,
                                 isCompleting: completingID == record.id,
@@ -129,7 +131,7 @@ struct InboxView: View {
                     } label: {
                         Image(systemName: "clock.arrow.circlepath")
                     }
-                    .accessibilityLabel("查看收下记录，共 \(store.historyRecords.count) 条")
+                    .accessibilityLabel(store.loadState == .loaded ? "查看收下记录，共 \(store.historyRecords.count) 条" : "查看收下记录")
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -170,10 +172,7 @@ struct InboxView: View {
             }
             .task {
                 syncActivityAppearance()
-                await store.load()
-                await store.receiveSharedImages(defaultLocation: commonPickupLocation)
-                hideAutomationSetupAfterSMSImport()
-                clipboardCheckRequestID &+= 1
+                await refreshInbox()
             }
             .task(id: clipboardCheckRequestID) {
                 guard clipboardCheckRequestID > 0 else { return }
@@ -182,23 +181,19 @@ struct InboxView: View {
                 await importClipboardIfNeeded()
             }
             .onChange(of: store.pendingRecords.count) { count in
-                moodCopy = InboxMoodCopy.random(for: count, excluding: moodCopy)
+                mood = (count, InboxMoodCopy.random(for: count, excluding: mood.copy))
             }
-            .onChange(of: selectedPhotos) { items in
-                guard !items.isEmpty else { return }
-                Task {
-                    await recognizeImages(from: items)
+            .task(id: selectedPhotos) {
+                guard !selectedPhotos.isEmpty else {
+                    imageImportPhase = nil
+                    return
                 }
+                await recognizeImages(from: selectedPhotos)
             }
             .onChange(of: scenePhase) { phase in
                 guard phase == .active else { return }
                 syncActivityAppearance()
-                Task {
-                    await store.load()
-                    await store.receiveSharedImages(defaultLocation: commonPickupLocation)
-                    hideAutomationSetupAfterSMSImport()
-                    clipboardCheckRequestID &+= 1
-                }
+                Task { await refreshInbox() }
             }
             .onChange(of: colorScheme) { _ in
                 guard scenePhase == .active else { return }
@@ -226,6 +221,15 @@ struct InboxView: View {
         }
         .tint(ShouxiaPalette.mutedInk)
         .shouxiaRoundedFont()
+    }
+
+    @MainActor
+    private func refreshInbox() async {
+        await store.load()
+        guard store.loadState == .loaded else { return }
+        await store.receiveSharedImages(defaultLocation: commonPickupLocation)
+        hideAutomationSetupAfterSMSImport()
+        clipboardCheckRequestID &+= 1
     }
 
     private func syncActivityAppearance() {
@@ -259,13 +263,14 @@ struct InboxView: View {
     }
 
     private var intro: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        let showMood = store.loadState == .loaded && mood.count == store.pendingRecords.count
+        return VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 7) {
-                Text(moodCopy.title)
+                Text(showMood ? mood.copy.title : "待取包裹")
                     .font(.system(size: 30, weight: .semibold, design: .rounded))
                     .foregroundStyle(ShouxiaPalette.ink)
 
-                Text(moodCopy.subtitle)
+                Text(showMood ? mood.copy.subtitle : "粘贴取件信息，或选择截图。")
                 .font(.subheadline)
                 .foregroundStyle(ShouxiaPalette.supportingInk)
             }
@@ -278,9 +283,7 @@ struct InboxView: View {
     }
 
     private var importActions: some View {
-        let recognizingImage = isRecognizingImage
-
-        return VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("添加取件码")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(ShouxiaPalette.supportingInk)
@@ -312,10 +315,16 @@ struct InboxView: View {
                     photoLibrary: .shared()
                 ) {
                     Group {
-                        if recognizingImage {
-                            ProgressView()
-                                .controlSize(.small)
-                                .accessibilityLabel("正在识别图片")
+                        if let phase = imageImportPhase {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                    .controlSize(.small)
+                                    .accessibilityHidden(true)
+                                Text(phase.label)
+                                    .monospacedDigit()
+                            }
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(phase.accessibilityLabel)
                         } else {
                             Label("从截图添加", systemImage: "photo.on.rectangle")
                         }
@@ -323,8 +332,8 @@ struct InboxView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(ShouxiaImportButtonStyle())
-                .disabled(recognizingImage)
-                .accessibilityHint("从相册一次选择最多五张取件截图")
+                .disabled(imageImportPhase != nil)
+                .accessibilityHint(imageImportPhase == nil ? "从相册一次选择最多五张取件截图" : "")
             }
         }
     }
@@ -392,6 +401,37 @@ struct InboxView: View {
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(ShouxiaPalette.cardHighlight, lineWidth: 1)
+        }
+    }
+
+    @ViewBuilder
+    private var listStatus: some View {
+        switch store.loadState {
+        case .loading:
+            ProgressView("正在读取待取包裹")
+                .frame(maxWidth: .infinity)
+                .padding()
+        case .failed:
+            VStack(spacing: 10) {
+                Label(PickupStore.readFailureNotice.message, systemImage: "exclamationmark.circle")
+                    .font(.headline)
+                    .foregroundStyle(ShouxiaPalette.warningInk)
+                if !store.pendingRecords.isEmpty {
+                    Text("下方显示上次读取的待取包裹。")
+                        .font(.subheadline)
+                        .foregroundStyle(ShouxiaPalette.mutedInk)
+                }
+                Button("重试") {
+                    Task { await refreshInbox() }
+                }
+                .buttonStyle(.bordered)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(ShouxiaPalette.paper, in: RoundedRectangle(cornerRadius: 22))
+        case .loaded:
+            emptyState
         }
     }
 
@@ -477,7 +517,7 @@ struct InboxView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
             .transition(.move(edge: .bottom).combined(with: .opacity))
-        } else if let notice = store.notice {
+        } else if let notice = store.notice, notice != PickupStore.readFailureNotice {
             HStack(spacing: 10) {
                 Image(systemName: iconName(for: notice))
                     .foregroundStyle(noticeColor(for: notice))
@@ -563,23 +603,48 @@ struct InboxView: View {
         }
     }
 
+    private enum ImageImportPhase {
+        case recognizing(current: Int, total: Int)
+        case saving
+
+        var label: String {
+            switch self {
+            case let .recognizing(current, total):
+                total == 1 ? "正在识别" : "正在识别 \(current)/\(total)"
+            case .saving:
+                "正在添加"
+            }
+        }
+
+        var accessibilityLabel: String {
+            if case let .recognizing(current, total) = self {
+                return "正在识别第 \(current) 张截图，共 \(total) 张"
+            }
+            return label
+        }
+    }
+
     @MainActor
     private func recognizeImages(from items: [PhotosPickerItem]) async {
-        isRecognizingImage = true
         defer {
-            isRecognizingImage = false
-            selectedPhotos = []
+            if selectedPhotos == items {
+                imageImportPhase = nil
+                selectedPhotos = []
+            }
         }
 
         var candidateGroups: [[ImagePickupCandidate]] = []
         var failedImageCount = 0
         var lastRecognitionError: ImagePickupRecognitionError?
 
-        for item in items {
+        for (index, item) in items.enumerated() {
+            guard !Task.isCancelled else { return }
+            imageImportPhase = .recognizing(current: index + 1, total: items.count)
             do {
                 guard let data = try await item.loadTransferable(type: Data.self) else {
                     throw ImagePickupRecognitionError.unreadableImage
                 }
+                try Task.checkCancellation()
                 let lines = try await imageTextRecognizer.recognize(in: data)
                 try Task.checkCancellation()
                 candidateGroups.append(try imagePickupExtractor.candidates(from: lines))
@@ -593,6 +658,7 @@ struct InboxView: View {
             }
         }
 
+        guard !Task.isCancelled else { return }
         let candidates = imagePickupBatchMerger.merge(candidateGroups)
         guard !candidates.isEmpty else {
             store.showNotice(
@@ -605,6 +671,7 @@ struct InboxView: View {
         }
 
         if items.count == 1, candidates.count == 1, candidates[0].isHighConfidence {
+            imageImportPhase = .saving
             await store.importImageCandidates(
                 candidates,
                 defaultLocation: normalizedCommonPickupLocation

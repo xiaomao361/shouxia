@@ -138,15 +138,42 @@ final class PickupStoreTests: XCTestCase {
         let file = root.appendingPathComponent("records.json")
         try Data("invalid-json".utf8).write(to: file)
         let store = PickupStore(repository: PickupRepository(fileURL: file))
-        var failures: [Bool] = []
-        let subscription = store.$loadFailed.sink { failures.append($0) }
+        var states: [PickupStore.LoadState] = []
+        let subscription = store.$loadState.sink { states.append($0) }
+        XCTAssertEqual(states, [.loading])
+
         await store.load()
-        XCTAssertEqual(failures.last, true)
-        guard case .error = store.notice else { return XCTFail("read failure must remain an error") }
+        XCTAssertEqual(states.last, .failed)
+        XCTAssertEqual(store.notice, PickupStore.readFailureNotice)
         try Data("[]".utf8).write(to: file)
         await store.load()
-        XCTAssertEqual(failures.last, false)
+        XCTAssertEqual(states, [.loading, .failed, .loading, .loaded])
+        XCTAssertNil(store.notice)
         XCTAssertTrue(store.records.isEmpty)
         withExtendedLifetime(subscription) {}
+    }
+
+    @MainActor
+    func testFailedRefreshKeepsLastReadRecordsAndRetryPreservesUnrelatedNotice() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = root.appendingPathComponent("records.json")
+        let store = PickupStore(repository: PickupRepository(fileURL: file))
+        await store.importText("取件码1234，北门驿站", source: .paste)
+        let original = try Data(contentsOf: file)
+        XCTAssertEqual(store.loadState, .loaded)
+
+        try Data("invalid-json".utf8).write(to: file)
+        await store.load()
+        XCTAssertEqual(store.loadState, .failed)
+        XCTAssertEqual(store.pendingRecords.map(\.code), ["1234"])
+
+        try original.write(to: file)
+        let unrelatedNotice = PickupStore.Notice.error("交接包无法读取")
+        store.showNotice(unrelatedNotice)
+        await store.load()
+        XCTAssertEqual(store.loadState, .loaded)
+        XCTAssertEqual(store.pendingRecords.map(\.code), ["1234"])
+        XCTAssertEqual(store.notice, unrelatedNotice)
     }
 }

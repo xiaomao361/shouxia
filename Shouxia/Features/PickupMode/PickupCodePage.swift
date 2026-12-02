@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PickupCodePage: View {
     let record: PickupRecord
-    let onEdit: () -> Void
+    let onEditLocation: () -> Void
     @ScaledMetric(relativeTo: .largeTitle) private var largeCodeSize: CGFloat = 78
     @ScaledMetric(relativeTo: .title) private var compactCodeSize: CGFloat = 44
 
@@ -34,7 +34,7 @@ struct PickupCodePage: View {
         VStack(spacing: 0) {
             Spacer(minLength: 30)
 
-            Button(action: onEdit) {
+            Button(action: onEditLocation) {
                 VStack(spacing: 10) {
                     HStack(spacing: 7) {
                         Text(record.locationDisplayName)
@@ -62,7 +62,7 @@ struct PickupCodePage: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("取件地点，\(record.locationDisplayName)")
-            .accessibilityHint("双击更正取件码或地点")
+            .accessibilityHint("双击更正取件地点")
 
             Spacer(minLength: 24)
 

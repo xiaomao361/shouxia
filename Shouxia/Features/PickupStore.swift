@@ -6,7 +6,16 @@ final class PickupStore: ObservableObject {
     @Published private(set) var records: [PickupRecord] = []
     @Published private(set) var notice: Notice?
     @Published private(set) var lastCompleted: PickupRecord?
-    @Published private(set) var loadFailed = false
+
+    enum LoadState: Equatable {
+        case loading, loaded, failed
+    }
+
+    @Published private(set) var loadState: LoadState = .loading
+
+    var loadFailed: Bool { loadState == .failed }
+
+    static let readFailureNotice = Notice.error("暂时无法读取本地取件信息")
 
     private let repository: PickupRepository
 
@@ -30,10 +39,16 @@ final class PickupStore: ObservableObject {
             .sorted { ($0.archivedAt ?? .distantPast) > ($1.archivedAt ?? .distantPast) }
     }
 
+    private func reloadRecords() async throws {
+        records = try await repository.records()
+        loadState = .loaded
+        if notice == Self.readFailureNotice { notice = nil }
+    }
+
     func load() async {
+        if loadFailed { loadState = .loading }
         do {
-            records = try await repository.records()
-            loadFailed = false
+            try await reloadRecords()
             #if os(iOS)
             PickupLiveActivityController.shared.refresh()
             #endif
@@ -41,11 +56,11 @@ final class PickupStore: ObservableObject {
                 notice = .error("取件信息已保存，小组件暂时无法更新")
             }
         } catch {
-            loadFailed = true
+            loadState = .failed
             #if os(iOS)
             PickupLiveActivityController.shared.refresh()
             #endif
-            notice = .error("暂时无法读取本地取件信息")
+            notice = Self.readFailureNotice
         }
     }
 
@@ -60,7 +75,7 @@ final class PickupStore: ObservableObject {
                 source: source,
                 defaultLocation: defaultLocation
             )
-            records = try await repository.records()
+            try await reloadRecords()
             switch result {
             case let .added(record):
                 notice = .success("已添加取件码 \(record.code)")
@@ -87,7 +102,7 @@ final class PickupStore: ObservableObject {
             let receipt = try await repository.receiveSharedImages(
                 from: PickupImageShareQueue.shared(), defaultLocation: defaultLocation
             )
-            records = try await repository.records()
+            try await reloadRecords()
             let refreshFailed = await repository.surfaceRefreshFailed
             if let message = receipt.message(surfaceRefreshFailed: refreshFailed) {
                 if receipt.failedBatchCount > 0 || refreshFailed {
@@ -113,7 +128,7 @@ final class PickupStore: ObservableObject {
             ) else { return }
             let added = result.addedRecords
             guard !added.isEmpty || result.unresolvedCount > 0 else { return }
-            records = try await repository.records()
+            try await reloadRecords()
             if let message = result.partialMessage { notice = .error(message); return }
             notice = .success(added.count == 1
                 ? "已添加取件码 \(added[0].code)"
@@ -142,7 +157,7 @@ final class PickupStore: ObservableObject {
             case let .batch(_, count, _): duplicateCount = count
             }
 
-            records = try await repository.records()
+            try await reloadRecords()
             switch (addedCodes.count, duplicateCount) {
             case (1, _):
                 notice = .success("已添加取件码 \(addedCodes[0])")
@@ -175,7 +190,7 @@ final class PickupStore: ObservableObject {
     func importHandoffPackage(_ package: PickupHandoffPackage) async -> Bool {
         do {
             let summary = try await repository.importHandoffPackage(package)
-            records = try await repository.records()
+            try await reloadRecords()
             switch (summary.addedCount, summary.duplicateCount) {
             case let (added, _) where added > 0:
                 notice = .success("已添加 \(added) 件代取包裹")
@@ -208,9 +223,9 @@ final class PickupStore: ObservableObject {
     func persistCompletion(_ record: PickupRecord) async {
         do {
             lastCompleted = try await repository.complete(id: record.id)
-            records = try await repository.records()
+            try await reloadRecords()
         } catch {
-            records = (try? await repository.records()) ?? records
+            try? await reloadRecords()
             lastCompleted = nil
             notice = .error("未能标记为已取到，请重试")
         }
@@ -223,11 +238,11 @@ final class PickupStore: ObservableObject {
                 notice = .error("这些包裹没有成功完成交接")
                 return false
             }
-            records = try await repository.records()
+            try await reloadRecords()
             notice = .success("已交给别人，完成 \(handedOff.count) 件交接")
             return true
         } catch {
-            records = (try? await repository.records()) ?? records
+            try? await reloadRecords()
             notice = .error("这些包裹没有成功完成交接")
             return false
         }
@@ -237,7 +252,7 @@ final class PickupStore: ObservableObject {
         guard let lastCompleted else { return }
         do {
             _ = try await repository.undoCompletion(id: lastCompleted.id)
-            records = try await repository.records()
+            try await reloadRecords()
             self.lastCompleted = nil
             notice = .neutral("已设为待取")
         } catch {
@@ -253,7 +268,7 @@ final class PickupStore: ObservableObject {
         ) else {
             throw PickupRecordEditError.missingRecord
         }
-        records = try await repository.records()
+        try await reloadRecords()
         notice = .success("取件信息已更正")
         return updated
     }
@@ -261,7 +276,7 @@ final class PickupStore: ObservableObject {
     func restoreToPending(_ record: PickupRecord) async {
         do {
             _ = try await repository.undoCompletion(id: record.id)
-            records = try await repository.records()
+            try await reloadRecords()
             notice = .neutral("已设为待取")
         } catch {
             notice = .error("暂时无法恢复这条记录")
@@ -271,7 +286,7 @@ final class PickupStore: ObservableObject {
     func archive(_ record: PickupRecord) async {
         do {
             _ = try await repository.archive(id: record.id)
-            records = try await repository.records()
+            try await reloadRecords()
         } catch {
             notice = .error("暂时无法归档这条记录")
         }
@@ -280,7 +295,7 @@ final class PickupStore: ObservableObject {
     func restoreFromArchive(_ record: PickupRecord) async {
         do {
             _ = try await repository.restoreFromArchive(id: record.id)
-            records = try await repository.records()
+            try await reloadRecords()
         } catch {
             notice = .error("暂时无法恢复这条记录")
         }
@@ -292,7 +307,7 @@ final class PickupStore: ObservableObject {
                 notice = .error("这条记录已不在收下记录中")
                 return
             }
-            records = try await repository.records()
+            try await reloadRecords()
         } catch {
             notice = .error("暂时无法删除这条记录")
         }

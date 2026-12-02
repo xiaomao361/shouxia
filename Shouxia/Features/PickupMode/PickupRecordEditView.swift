@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PickupRecordEditView: View {
-    private enum Field: Hashable {
+    enum Field: Hashable {
         case code
         case location
     }
@@ -10,15 +10,17 @@ struct PickupRecordEditView: View {
 
     let record: PickupRecord
     @ObservedObject var store: PickupStore
+    private let initialField: Field
     @State private var code: String
     @State private var location: String
     @State private var validationMessage: String?
     @State private var isSaving = false
     @FocusState private var focusedField: Field?
 
-    init(record: PickupRecord, store: PickupStore) {
+    init(record: PickupRecord, store: PickupStore, initialField: Field = .code) {
         self.record = record
         self.store = store
+        self.initialField = initialField
         _code = State(initialValue: record.code)
         _location = State(initialValue: record.location ?? "")
     }
@@ -71,7 +73,7 @@ struct PickupRecordEditView: View {
                     .disabled(isSaving)
                 }
             }
-            .onAppear { focusedField = .code }
+            .onAppear { focusedField = initialField }
         }
         .tint(ShouxiaPalette.mutedInk)
         .shouxiaRoundedFont()
