@@ -9,9 +9,25 @@ final class PickupStore: ObservableObject {
     @Published private(set) var loadFailed = false
 
     private let repository: PickupRepository
+    private nonisolated(unsafe) var watchSyncObserver: NSObjectProtocol?
 
     init(repository: PickupRepository = .shared) {
         self.repository = repository
+        self.watchSyncObserver = NotificationCenter.default.addObserver(
+            forName: .shouxiaPickupsDidChangeFromWatch,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                await self?.load()
+            }
+        }
+    }
+
+    deinit {
+        if let watchSyncObserver {
+            NotificationCenter.default.removeObserver(watchSyncObserver)
+        }
     }
 
     var pendingRecords: [PickupRecord] {
@@ -36,6 +52,7 @@ final class PickupStore: ObservableObject {
             loadFailed = false
             #if os(iOS)
             PickupLiveActivityController.shared.refresh()
+            PhoneWatchSyncController.shared.scheduleSync()
             #endif
             if await repository.surfaceRefreshFailed {
                 notice = .error("取件信息已保存，小组件暂时无法更新")
@@ -44,6 +61,7 @@ final class PickupStore: ObservableObject {
             loadFailed = true
             #if os(iOS)
             PickupLiveActivityController.shared.refresh()
+            PhoneWatchSyncController.shared.scheduleSync()
             #endif
             notice = .error("暂时无法读取本地取件信息")
         }

@@ -13,10 +13,10 @@ let package = Package(name: "ShouxiaSurfaceCore", platforms: [.macOS(.v14)], tar
     .testTarget(name: "ShouxiaTests", dependencies: ["Shouxia"])
 ])
 SWIFT
-for file in Shouxia/Models/PickupRecord.swift Shouxia/Models/PickupHandoffPackage.swift Shouxia/Services/PickupParser.swift Shouxia/Services/PickupRepository.swift Shouxia/Services/PickupLiveActivityController.swift Shared/PickupSurfaceSnapshot.swift Shared/PickupActivitySession.swift Shared/SystemCapabilities.swift Shared/PickupImageShareQueue.swift Shared/PickupSharedTextParser.swift Shared/PickupRecognitionCore.swift Shouxia/Models/PickupShareText.swift Shouxia/Features/PickupStore.swift; do
+for file in Shouxia/Models/PickupRecord.swift Shouxia/Models/PickupHandoffPackage.swift Shouxia/Services/PickupParser.swift Shouxia/Services/PickupRepository.swift Shouxia/Services/PickupLiveActivityController.swift Shouxia/Services/PhoneWatchSyncCoordinator.swift Shared/PickupSurfaceSnapshot.swift Shared/PickupActivitySession.swift Shared/SystemCapabilities.swift Shared/PickupImageShareQueue.swift Shared/PickupSharedTextParser.swift Shared/PickupRecognitionCore.swift Shared/WatchSync/WatchSyncModels.swift Shared/WatchSync/WatchLocalStores.swift Shared/WatchSync/WatchSyncEngines.swift Shouxia/Models/PickupShareText.swift Shouxia/Features/PickupStore.swift; do
     cp "$repo_root/$file" "$test_root/Sources/Shouxia/"
 done
-for file in PickupSurfaceTests PickupActivityTests PickupRepositoryTests PickupShareTextTests PickupStoreTests PickupImageShareTests; do
+for file in PickupSurfaceTests PickupActivityTests PickupRepositoryTests PickupShareTextTests PickupStoreTests PickupImageShareTests WatchSyncTests; do
     cp "$repo_root/ShouxiaTests/$file.swift" "$test_root/Tests/ShouxiaTests/"
 done
 # Extract portable image parsing unchanged; UIKit decoding and live OCR are iOS-only.
