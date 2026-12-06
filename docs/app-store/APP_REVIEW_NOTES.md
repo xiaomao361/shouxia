@@ -23,7 +23,7 @@ Copy this demonstration text and tap Paste:
 【菜鸟驿站】您的包裹已到北门驿站，取件码 3-2-4012，请及时领取。
 ```
 
-The resulting code is `3-2-4012`, with location `北门驿站`. Open the card for large-code mode, mark it collected and test undo. History supports a recent/all filter, restoration to pending and confirmed permanent deletion.
+The resulting code is `3-2-4012`, with location `北门驿站`. Open the card for large-code mode. Tap the pencil beside the location to edit the pickup location, or use the top pencil to edit the code. Mark the parcel collected and test undo. History supports a recent/all filter, restoration to pending and confirmed permanent deletion.
 
 “请人帮取” offers plain-text copy and a `.shouxia` handoff file. Copying text leaves records pending. Successful file sharing marks selected records handed off; cancellation or error leaves them unchanged. There is no shared account or synchronized recipient state.
 
@@ -37,7 +37,7 @@ iOS 16 widgets show all pending items. iOS 17+ Home Screen widgets also support 
 
 收下无需账号或测试登录，在本机完成文字解析、图片 OCR、去重与存储，不包含广告、第三方统计或服务端。
 
-审核时可复制上方演示文本，点击“粘贴”，检查取件码、地点、大字取件、完成、撤销、历史筛选、恢复和确认删除。相册与系统分享支持最多 5 张图片，复杂结果进入核对，原图与无关 OCR 全文不保存。
+审核时可复制上方演示文本，点击“粘贴”，检查取件码、地点、大字取件、完成、撤销、历史筛选、恢复和确认删除。点大字取件页的地点可直接编辑地点，点右上角铅笔可编辑取件码。相册与系统分享支持最多 5 张图片。从相册选多张截图时，首页按钮会显示当前识别的张数。复杂结果进入核对，原图与无关 OCR 全文不保存。
 
 短信自动导入依赖用户配置快捷指令，并将输入文本连接到“保存取件短信”的“短信内容”。iOS 27 在快捷指令内设置“信息”触发器；iOS 17、18、26 使用独立个人自动化；iOS 16 需确认运行。应用无法静默创建或查询自动化，不读取短信历史。iOS 27 提供内置离线教程。
 

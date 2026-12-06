@@ -9,7 +9,13 @@ struct PickupModeView: View {
     let onComplete: (PickupRecord) -> Void
     let groupRecordIDs: [UUID]
     @State private var selectedRecordID: UUID
-    @State private var editingRecord: PickupRecord?
+    @State private var editTarget: EditTarget?
+
+    private struct EditTarget: Identifiable {
+        let record: PickupRecord
+        let initialField: PickupRecordEditView.Field
+        var id: UUID { record.id }
+    }
 
     init(
         store: PickupStore,
@@ -48,7 +54,7 @@ struct PickupModeView: View {
                     ForEach(records) { record in
                         PickupCodePage(
                             record: record,
-                            onEdit: { editingRecord = record }
+                            onEditLocation: { editTarget = EditTarget(record: record, initialField: .location) }
                         )
                             .tag(record.id)
                             .padding(.horizontal, 20)
@@ -65,8 +71,8 @@ struct PickupModeView: View {
             .padding(.bottom, 18)
         }
         .tint(ShouxiaPalette.ink)
-        .sheet(item: $editingRecord) { record in
-            PickupRecordEditView(record: record, store: store)
+        .sheet(item: $editTarget) { target in
+            PickupRecordEditView(record: target.record, store: store, initialField: target.initialField)
                 .presentationDetents([.medium, .large])
         }
     }
@@ -79,7 +85,7 @@ struct PickupModeView: View {
                     .shouxiaRoundedFont()
                     .foregroundStyle(ShouxiaPalette.ink)
 
-                Text(groupDescription)
+                Text(PickupRecord.groupDescription(for: records))
                     .font(.caption)
                     .foregroundStyle(ShouxiaPalette.supportingInk)
             }
@@ -88,7 +94,7 @@ struct PickupModeView: View {
 
             if let selectedRecord {
                 Button {
-                    editingRecord = selectedRecord
+                    editTarget = EditTarget(record: selectedRecord, initialField: .code)
                 } label: {
                     Image(systemName: "pencil")
                         .font(.subheadline.weight(.bold))
@@ -216,17 +222,6 @@ struct PickupModeView: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
         .frame(minHeight: 46)
-    }
-
-    private var groupDescription: String {
-        guard records.count > 1 else {
-            return "把取件码给工作人员看"
-        }
-        if let batchID = selectedRecord?.importBatchID,
-           records.allSatisfy({ $0.importBatchID == batchID }) {
-            return "同批导入有 \(records.count) 个包裹"
-        }
-        return "同一地点有 \(records.count) 个包裹"
     }
 
     private func completeSelectedRecord() {

@@ -33,7 +33,7 @@
 
 ## 构建与开发
 
-公开开发基线为 `main`。本次同步对应 App Store 1.3.3（构建 38），贡献代码请从最新的 `main` 创建分支。
+公开开发基线为 `main`。贡献代码请从最新的 `main` 创建分支，各版本的更新与发布状态见[版本变更](CHANGELOG.md)。
 
 工程使用 Swift、SwiftUI、App Intents、Vision、WidgetKit 和 ActivityKit，包含主应用、分享扩展和小组件扩展。在安装对应 iOS SDK 的 Xcode 中打开 `Shouxia.xcodeproj`，选择 `Shouxia` scheme；设备构建需配置签名与 App Group。
 

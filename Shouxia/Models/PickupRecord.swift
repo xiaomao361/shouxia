@@ -77,6 +77,22 @@ struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
         return sharesPickupLocation(with: other)
     }
 
+    static func groupDescription(for records: [PickupRecord]) -> String {
+        guard let first = records.first, records.count > 1 else {
+            return "把取件码给工作人员看"
+        }
+        if let batchID = first.importBatchID, records.allSatisfy({ $0.importBatchID == batchID }) {
+            return "同批导入有 \(records.count) 个包裹"
+        }
+        if let location = first.normalizedLocation, records.allSatisfy({
+            ($0.locationSource == .recognized || $0.locationSource == .userEdited)
+                && $0.normalizedLocation == location
+        }) {
+            return "同一地点有 \(records.count) 个包裹"
+        }
+        return "这一组有 \(records.count) 个包裹"
+    }
+
     var locationDisplayName: String {
         if let location, !location.isEmpty {
             return location
