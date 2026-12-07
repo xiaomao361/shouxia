@@ -4,7 +4,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [使用帮助](app-store/SUPPORT_ZH_HANS.md) | 添加取件信息、短信设置、取件和记录管理 |
+| [使用帮助](app-store/SUPPORT_ZH_HANS.md) | 添加取件信息、短信设置、Apple Watch 安装与记录管理 |
 | [普通文字与交接分享](PLAIN_TEXT_SHARING.md) | 分享内容、分组规则和记录状态 |
 | [系统分享导入](SHARE_IMAGE_IMPORT.md) | 文字、图片输入及本地接收队列 |
 | [短信设置视频](SHORTCUT_TUTORIALS.md) | 离线教程、播放行为和资源 |
@@ -18,7 +18,7 @@
 | [功能与数据约定](PRODUCT.md) | 产品范围、记录状态和数据处理 |
 | [识别机制](RECOGNITION.md) | 候选生成、核对、拒绝和回归方法 |
 | [多码导入](MULTI_CODE_IMPORT.md) | 多个取件码、指纹与旧数据兼容 |
-| [系统展示](SYSTEM_SURFACES.md) | 小组件、实时活动与共享快照 |
+| [系统展示](SYSTEM_SURFACES.md) | 小组件、实时活动、Apple Watch 同步及相关快照 |
 | [识别数据集](recognition/README.md) | 各版本样本与历史验证文件 |
 | [解析研究](research/2026-10-15-pickup-parsing/README.md) | 来源、标注、基线与复现方法 |
 

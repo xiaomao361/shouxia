@@ -776,3 +776,29 @@ li {
 .automation-example { max-width: 340px; margin: 24px auto; }
 .automation-example img { width: 100%; height: auto; border-radius: 20px; }
 .automation-example figcaption { font-size: 13px; margin-top: 12px; }
+
+.watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 22px;
+}
+
+.watch-grid .screen-card > a {
+  display: block;
+  inline-size: min(100%, 208px);
+  margin-inline: auto;
+  border-radius: 16px;
+}
+
+.watch-grid .screen-card img {
+  display: block;
+}
+
+.watch-details {
+  max-inline-size: 64ch;
+  margin-block-start: 20px;
+}
+
+.watch-details .asset-caption {
+  margin-block-start: 12px;
+}

@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="把取件码和地点放在一起。粘贴文字、识别截图，也能设置短信自动收码。">
+    <meta name="description" content="把取件码和地点放在一起。粘贴文字、识别截图，也能设置短信自动收码。1.3.5 起支持 Apple Watch。">
     <meta name="theme-color" content="#eef7fb">
     <meta property="og:type" content="website">
     <meta property="og:title" content="收下 · 你要取的，都在这里">
-    <meta property="og:description" content="到了驿站，不再翻短信、聊天记录和相册找取件码。">
+    <meta property="og:description" content="把取件码和地点放在一起。收下 1.3.5 起支持 Apple Watch。">
     <meta property="og:image" content="https://xiaomao361.github.io/shouxia/app-store/creative-1.2.5/03-website-overview.png">
     <meta property="og:url" content="https://xiaomao361.github.io/shouxia/">
     <title>收下 · 你要取的，都在这里</title>
@@ -40,10 +40,9 @@
           </p>
           <div class="actions">
             <a class="button" href="https://apps.apple.com/cn/app/id6795735956">在 App Store 免费下载</a>
-            <a class="button secondary" href="#how-it-works">看看怎么用</a>
+            <a class="button secondary" href="#apple-watch">了解 Apple Watch 版</a>
           </div>
-          <p class="availability">中国大陆 App Store · 免费 · iOS 17 及以上</p>
-          <p class="release-note">最低支持 iOS 16，具体功能以安装版本为准，下载版本以 App Store 为准。已有且正常运行的快捷指令无需重新设置。</p>
+          <p class="availability">中国大陆 App Store · 免费 · iOS 16 及以上</p>
         </div>
 
         <div class="hero-art" aria-label="收下 App 图标与产品理念">
@@ -58,6 +57,39 @@
             <span>短信自动收好</span>
             <strong>6-2-1805</strong>
           </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="apple-watch" aria-labelledby="watch-title">
+        <div class="section-heading">
+          <p class="eyebrow">Apple Watch</p>
+          <h2 id="watch-title">取件码，一抬腕就能看。</h2>
+          <p>收下 1.3.5 起支持 Apple Watch。在表上查码、看地点，取到后直接标记已取。</p>
+        </div>
+        <div class="watch-grid">
+          <figure class="screen-card">
+            <a href="./assets/apple-watch/pickup-list.png" aria-label="查看 Apple Watch 待取列表原图">
+              <img src="./assets/apple-watch/pickup-list.png" width="416" height="496" loading="lazy" alt="Apple Watch 上的待取列表显示多件包裹的取件码和地点">
+            </a>
+            <figcaption><h3>抬腕看待取</h3><p>取件码、地点和快递信息集中在列表里。</p></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <a href="./assets/apple-watch/pickup-code.png" aria-label="查看 Apple Watch 取件码详情原图">
+              <img src="./assets/apple-watch/pickup-code.png" width="416" height="496" loading="lazy" alt="Apple Watch 大字显示取件码，下方有标记已取按钮">
+            </a>
+            <figcaption><h3>放大取件码</h3><p>点开包裹放大取件码，取到后直接标记已取。</p></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <a href="./assets/apple-watch/offline-sync.png" aria-label="查看 Apple Watch 离线待同步原图">
+              <img src="./assets/apple-watch/offline-sync.png" width="416" height="496" loading="lazy" alt="Apple Watch 显示剩余待取包裹、一项待同步操作和离线排队状态">
+            </a>
+            <figcaption><h3>断连也能取</h3><p>仍可查看已同步的包裹。离线标记已取后，重连会同步到 iPhone。</p></figcaption>
+          </figure>
+        </div>
+        <div class="watch-details">
+          <p>需要已配对的 iPhone（iOS 16 或更高版本）及 Apple Watch（watchOS 9 或更高版本）。App Store 可下载版本以商店产品页为准。</p>
+          <a class="text-link" href="./support/#apple-watch">安装和同步帮助 →</a>
+          <p class="asset-caption">感谢 <a href="https://github.com/meowhuan">meowhuan</a> 为收下开发 Apple Watch 版。</p>
         </div>
       </section>
 
@@ -76,7 +108,7 @@
           <article class="feature-card apricot-card">
             <span class="feature-number">02</span>
             <h3>文字和截图，也能添加</h3>
-            <p>粘贴取件文字，或一次选择最多 5 张截图。只在本机识别；1.2.7 结合取件码、地点和快递信息合并重复候选。</p>
+            <p>粘贴取件文字，或一次选择最多 5 张截图。收下会在本机识别，并结合取件码、地点和快递信息合并重复候选。</p>
           </article>
           <article class="feature-card sky-card">
             <span class="feature-number">03</span>
@@ -156,13 +188,13 @@
       <section class="privacy-band shell" aria-labelledby="privacy-title">
         <div>
           <p class="eyebrow">隐私是默认设置</p>
-          <h2 id="privacy-title">你的取件信息，留在你的 iPhone。</h2>
+          <h2 id="privacy-title">取件信息，留在你的设备上。</h2>
         </div>
         <ul class="privacy-list">
           <li>无需注册账号</li>
           <li>剪贴板自动识别与实时活动默认关闭，由你选择开启</li>
           <li>无广告和第三方统计</li>
-          <li>文字和图片只在本机识别，记录不上传</li>
+          <li>文字和图片只在本机识别，与已配对的手表同步待取信息</li>
           <li>不读取短信历史或其他 App 的通知中心</li>
         </ul>
         <a class="text-link" href="./privacy/">查看完整隐私政策 →</a>
@@ -173,7 +205,7 @@
         <div>
           <p class="eyebrow">收下</p>
           <h2>你要取的，都在这里。</h2>
-          <p>免费，仅提供 iPhone 版本，当前在中国大陆 App Store 上架。</p>
+          <p>免费在中国大陆 App Store 下载。1.3.5 起可在已配对的 Apple Watch 上查看待取。</p>
         </div>
         <a class="button" href="https://apps.apple.com/cn/app/id6795735956">前往 App Store</a>
       </section>

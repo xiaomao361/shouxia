@@ -2,12 +2,12 @@
 
 ## 环境
 
-- macOS 与 Xcode，安装工程所需的 iOS SDK；工程最低部署目标为 iOS 16.0。
+- macOS 与 Xcode，安装 iOS 和 watchOS SDK。主应用最低部署目标为 iOS 16.0，手表 App 为 watchOS 9.0。
 - Swift 6.0 及以上工具链用于主机测试脚本。
 - Python 3 用于样本校验与识别回放。
 - 真机及发行构建需要 Apple Developer 签名与一致的 App Group 配置。
 
-主应用、分享扩展和小组件共享 `group.com.zhouwei.shouxia`。使用其他开发团队构建时，需要为三个 target 配置可用的 Bundle ID、entitlements 和 provisioning profile，并同步代码中的共享容器标识。
+主应用、分享扩展和小组件共享 `group.com.zhouwei.shouxia`。使用其他开发团队构建时，需要为三个 target 配置可用的 Bundle ID、entitlements 和 provisioning profile，并同步代码中的共享容器标识。手表 App 的 Bundle ID 为 `com.zhouwei.shouxia.watchkitapp`，`WKCompanionAppBundleIdentifier` 指向主应用。切换开发团队时需同时调整手表的签名和配对标识。
 
 ## 工程结构
 
@@ -20,8 +20,10 @@ Shouxia/
   Resources/           图标、隐私清单和离线教程
   Services/            解析、存储、OCR 和系统展示发布
 Shared/                识别核心、分享队列、系统快照与会话模型
+  WatchSync/           手表通信协议、快照、离线队列和同步引擎
 ShouxiaShare/          系统文字与图片分享扩展
 ShouxiaWidgets/        WidgetKit 小组件与实时活动界面
+ShouxiaWatch/          Apple Watch 待取列表、大字取件码和完成操作
 ShouxiaTests/          解析、存储、分享、状态与主题测试
 scripts/               主机测试、识别回放和素材处理
 ```
@@ -48,7 +50,16 @@ xcodebuild build-for-testing \
   -derivedDataPath /tmp/shouxia-test-build CODE_SIGNING_ALLOWED=NO
 ```
 
-这两条命令不安装或启动应用。发行归档的检查项见[发布流程](app-store/RELEASE_CHECKLIST.md)。
+这两条命令只编译应用或测试。iPhone 产物在 `Watch/ShouxiaWatch.app` 内嵌手表 App。手表模拟器单独构建：
+
+```sh
+xcodebuild build \
+  -project Shouxia.xcodeproj -scheme ShouxiaWatch \
+  -configuration Debug -destination 'generic/platform=watchOS Simulator' \
+  -derivedDataPath /tmp/shouxia-watch-build CODE_SIGNING_ALLOWED=NO
+```
+
+双设备调试时先用 `Shouxia` 运行到已配对的 iPhone，再用 `ShouxiaWatch` 运行到手表。发行归档的检查项见[发布流程](app-store/RELEASE_CHECKLIST.md)。
 
 ## 自动检查
 
@@ -58,7 +69,7 @@ xcodebuild build-for-testing \
 bash scripts/test_surface_core.sh
 ```
 
-脚本将可移植 Swift 源码复制到临时 Swift Package，执行解析、存储、分享队列、交接、系统快照、实时活动状态与 Store 测试。它不启动模拟器、不操作设备，也不执行 UIKit 主题测试或两个可选真实图片 OCR 测试。
+脚本将可移植 Swift 源码复制到临时 Swift Package，执行解析、存储、分享队列、交接、系统快照、实时活动状态、Store 和手表同步测试。它不启动模拟器、不操作设备，也不执行 UIKit 主题测试或两个可选真实图片 OCR 测试。
 
 ### 识别回归
 
@@ -87,6 +98,7 @@ bash scripts/replay_pickup_samples.sh docs/recognition/1.2.9/contracts.jsonl
 - 原图 OCR、系统分享入口、取消与保存重试。
 - 覆盖升级后的记录保留、完成、撤销与永久删除。
 - 小组件刷新、实时活动生命周期及明暗外观。
+- Apple Watch 首次同步、手机后台或锁屏时的更新、离线标记已取和重连时的补同步。
 - 大字体、VoiceOver 和减少动态效果。
 
 构建、主机测试、设备运行和交互验收是不同的验证层。报告结果时注明执行范围与跳过项。
@@ -96,5 +108,5 @@ bash scripts/replay_pickup_samples.sh docs/recognition/1.2.9/contracts.jsonl
 - 解析、存储和交接语义变更应补充相应回归，保留失败、部分完成与需核对状态。
 - 新识别反馈按数字用途、字段关联、通知边界或入口投影检查同类问题；根据改动补充语义不变的变体与冲突/缺失反例，避免只验证报错原句。开发回归通过与未见真实模板验收分别记录。
 - 地点来源区分识别、常用默认与用户更正；缺失信息不得从其他通知推断。
-- 主应用、分享扩展和小组件的版本保持一致。新分发包递增构建号，实现回退也不复用旧构建号。
+- 主应用、分享扩展、小组件和手表 App 的版本保持一致。新分发包递增构建号，实现回退也不复用旧构建号。
 - 公开指南说明稳定行为；用户可见变更写入 [CHANGELOG](../CHANGELOG.md)。本地日志和发行凭据保存在 `.private/`，不提交证书、账号信息或原始私人样本。
