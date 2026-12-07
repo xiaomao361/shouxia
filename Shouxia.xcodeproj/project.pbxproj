@@ -7,17 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-        71A000000000000000000001 /* AutomationTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000001; };
-        71A000000000000000000002 /* Tutorials in Resources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000002; };
- F41000000000000000000003 = {isa = PBXBuildFile; fileRef = F42000000000000000000002; };
- F41000000000000000000004 = {isa = PBXBuildFile; fileRef = F42000000000000000000002; };
- F41000000000000000000001 = {isa = PBXBuildFile; fileRef = F42000000000000000000001; };
- F41000000000000000000002 = {isa = PBXBuildFile; fileRef = F42000000000000000000001; };
-        F31000000000000000000003 = {isa = PBXBuildFile; fileRef = F32000000000000000000002; };
-        F31000000000000000000001 = {isa = PBXBuildFile; fileRef = F32000000000000000000001; };
-        F31000000000000000000002 = {isa = PBXBuildFile; fileRef = F32000000000000000000001; };
-        B1B00000000000000000000C /* ShouxiaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* ShouxiaTheme.swift */; };
-		F10000000000000000000001 /* AppIcon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000001 /* AppIcon-1024.png */; };
+		71A000000000000000000001 /* AutomationTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000001 /* AutomationTutorialView.swift */; };
+		71A000000000000000000002 /* Tutorials in Resources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000002 /* Tutorials */; };
+		91A000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */; };
+		91A000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */; };
+		91A000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */; };
+		91A000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift */; };
+		91A000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift */; };
+		91B000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */; };
+		91B000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */; };
+		91B000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */; };
+		91B000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift */; };
+		91B000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift */; };
+		91B000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift */; };
+		91B000000000000000000008 /* ShouxiaWatch/WatchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */; };
+		91B000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift */; };
+		91B00000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92000000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift */; };
+		91B00000000000000000000B /* ShouxiaWatch/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92000000000000000000000B /* ShouxiaWatch/Assets.xcassets */; };
+		91B00000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 92000000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy */; };
+		91C000000000000000000001 /* ShouxiaTests/WatchSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92000000000000000000000F /* ShouxiaTests/WatchSyncTests.swift */; };
+		91D000000000000000000001 /* ShouxiaWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 92000000000000000000000E /* ShouxiaWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A10000000000000000000001 /* ShouxiaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* ShouxiaApp.swift */; };
 		A10000000000000000000002 /* PickupRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* PickupRecord.swift */; };
 		A10000000000000000000003 /* PickupParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* PickupParser.swift */; };
@@ -33,6 +42,21 @@
 		A1000000000000000000000D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* PrivacyInfo.xcprivacy */; };
 		A1000000000000000000000E /* ImagePickupRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* ImagePickupRecognizer.swift */; };
 		A1000000000000000000000F /* PickupHandoffPackage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* PickupHandoffPackage.swift */; };
+		B10000000000000000000004 /* PickupRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* PickupRecord.swift */; };
+		B10000000000000000000005 /* ShouxiaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* ShouxiaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1A00000000000000000001 /* Shared/PickupSurfaceSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* Shared/PickupSurfaceSnapshot.swift */; };
+		B1A00000000000000000002 /* Shouxia/Services/PickupSurfacePublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Shouxia/Services/PickupSurfacePublisher.swift */; };
+		B1A00000000000000000006 /* Shared/PickupActivitySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* Shared/PickupActivitySession.swift */; };
+		B1A00000000000000000007 /* Shared/PickupActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* Shared/PickupActivityAttributes.swift */; };
+		B1A00000000000000000008 /* Shouxia/Services/PickupLiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* Shouxia/Services/PickupLiveActivityController.swift */; };
+		B1B00000000000000000000C /* ShouxiaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* ShouxiaTheme.swift */; };
+		B1B00000000000000000001 /* Shared/PickupSurfaceSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* Shared/PickupSurfaceSnapshot.swift */; };
+		B1B00000000000000000003 /* ShouxiaWidgets/PickupWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* ShouxiaWidgets/PickupWidgets.swift */; };
+		B1B00000000000000000006 /* Shared/PickupActivitySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* Shared/PickupActivitySession.swift */; };
+		B1B00000000000000000007 /* Shared/PickupActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* Shared/PickupActivityAttributes.swift */; };
+		B1B00000000000000000009 /* ShouxiaWidgets/PickupLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* ShouxiaWidgets/PickupLiveActivity.swift */; };
+		B1C0000000000000000000A /* ShouxiaTests/PickupSurfaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* ShouxiaTests/PickupSurfaceTests.swift */; };
+		B1C0000000000000000000B /* ShouxiaTests/PickupActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000B /* ShouxiaTests/PickupActivityTests.swift */; };
 		C10000000000000000000001 /* InboxMoodCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* InboxMoodCopy.swift */; };
 		C10000000000000000000002 /* PickupCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000002 /* PickupCard.swift */; };
 		C10000000000000000000003 /* PickupHandoffComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000003 /* PickupHandoffComposeView.swift */; };
@@ -48,35 +72,36 @@
 		D10000000000000000000001 /* ShouxiaThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* ShouxiaThemeTests.swift */; };
 		E10000000000000000000001 /* PickupShareText.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000001 /* PickupShareText.swift */; };
 		E10000000000000000000002 /* PickupShareTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000002 /* PickupShareTextTests.swift */; };
-		B1A00000000000000000001 = {isa = PBXBuildFile; fileRef = B20000000000000000000001; };
-		B1B00000000000000000001 = {isa = PBXBuildFile; fileRef = B20000000000000000000001; };
-		B1A00000000000000000002 = {isa = PBXBuildFile; fileRef = B20000000000000000000002; };
-		B1B00000000000000000003 = {isa = PBXBuildFile; fileRef = B20000000000000000000003; };
-		B10000000000000000000004 = {isa = PBXBuildFile; fileRef = A20000000000000000000002; };
-		B10000000000000000000005 = {isa = PBXBuildFile; fileRef = B20000000000000000000005; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		B1A00000000000000000006 = {isa = PBXBuildFile; fileRef = B20000000000000000000006; };
-		B1B00000000000000000006 = {isa = PBXBuildFile; fileRef = B20000000000000000000006; };
-		B1A00000000000000000007 = {isa = PBXBuildFile; fileRef = B20000000000000000000007; };
-		B1B00000000000000000007 = {isa = PBXBuildFile; fileRef = B20000000000000000000007; };
-		B1A00000000000000000008 = {isa = PBXBuildFile; fileRef = B20000000000000000000008; };
-		B1B00000000000000000009 = {isa = PBXBuildFile; fileRef = B20000000000000000000009; };
-		B1C0000000000000000000A = {isa = PBXBuildFile; fileRef = B2000000000000000000000A; };
-		B1C0000000000000000000B = {isa = PBXBuildFile; fileRef = B2000000000000000000000B; };
- S10000000000000000000001 = {isa = PBXBuildFile; fileRef = S20000000000000000000001; };
- S10000000000000000000002 = {isa = PBXBuildFile; fileRef = S20000000000000000000001; };
- S10000000000000000000003 = {isa = PBXBuildFile; fileRef = S20000000000000000000002; };
- S10000000000000000000004 = {isa = PBXBuildFile; fileRef = A2000000000000000000000E; };
- S10000000000000000000005 = {isa = PBXBuildFile; fileRef = A20000000000000000000003; };
- S10000000000000000000006 = {isa = PBXBuildFile; fileRef = A20000000000000000000010; };
- S10000000000000000000007 = {isa = PBXBuildFile; fileRef = A20000000000000000000002; };
- S10000000000000000000008 = {isa = PBXBuildFile; fileRef = S20000000000000000000003; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
- S10000000000000000000009 = {isa = PBXBuildFile; fileRef = S20000000000000000000004; };
- S1000000000000000000000A = {isa = PBXBuildFile; fileRef = S20000000000000000000005; };
- S1000000000000000000000B = {isa = PBXBuildFile; fileRef = S20000000000000000000006; };
- S1000000000000000000000C = {isa = PBXBuildFile; fileRef = S20000000000000000000006; };
+		F10000000000000000000001 /* AppIcon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000001 /* AppIcon-1024.png */; };
+		F31000000000000000000001 /* Shared/SystemCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32000000000000000000001 /* Shared/SystemCapabilities.swift */; };
+		F31000000000000000000002 /* Shared/SystemCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32000000000000000000001 /* Shared/SystemCapabilities.swift */; };
+		F31000000000000000000003 /* ShouxiaTests/PickupStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32000000000000000000002 /* ShouxiaTests/PickupStoreTests.swift */; };
+		F41000000000000000000001 /* Shared/PickupRecognitionCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42000000000000000000001 /* Shared/PickupRecognitionCore.swift */; };
+		F41000000000000000000002 /* Shared/PickupRecognitionCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42000000000000000000001 /* Shared/PickupRecognitionCore.swift */; };
+		F41000000000000000000003 /* Shared/PickupCandidateEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42000000000000000000002 /* Shared/PickupCandidateEditView.swift */; };
+		F41000000000000000000004 /* Shared/PickupCandidateEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42000000000000000000002 /* Shared/PickupCandidateEditView.swift */; };
+		S10000000000000000000001 /* Shared/PickupImageShareQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000001 /* Shared/PickupImageShareQueue.swift */; };
+		S10000000000000000000002 /* Shared/PickupImageShareQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000001 /* Shared/PickupImageShareQueue.swift */; };
+		S10000000000000000000003 /* ShouxiaShare/ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000002 /* ShouxiaShare/ShareViewController.swift */; };
+		S10000000000000000000004 /* ShouxiaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* ShouxiaTheme.swift */; };
+		S10000000000000000000005 /* PickupParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* PickupParser.swift */; };
+		S10000000000000000000006 /* ImagePickupRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* ImagePickupRecognizer.swift */; };
+		S10000000000000000000007 /* PickupRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* PickupRecord.swift */; };
+		S10000000000000000000008 /* ShouxiaShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = S20000000000000000000003 /* ShouxiaShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		S10000000000000000000009 /* ShouxiaShare/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000004 /* ShouxiaShare/PrivacyInfo.xcprivacy */; };
+		S1000000000000000000000A /* ShouxiaTests/PickupImageShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000005 /* ShouxiaTests/PickupImageShareTests.swift */; };
+		S1000000000000000000000B /* Shared/PickupSharedTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000006 /* Shared/PickupSharedTextParser.swift */; };
+		S1000000000000000000000C /* Shared/PickupSharedTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = S20000000000000000000006 /* Shared/PickupSharedTextParser.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		930000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 950000000000000000000001;
+			remoteInfo = ShouxiaWatch;
+		};
 		A30000000000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A40000000000000000000001 /* Project object */;
@@ -84,22 +109,66 @@
 			remoteGlobalIDString = A50000000000000000000001;
 			remoteInfo = Shouxia;
 		};
-		B30000000000000000000001 = {isa = PBXContainerItemProxy; containerPortal = A40000000000000000000001; proxyType = 1; remoteGlobalIDString = B50000000000000000000001; remoteInfo = ShouxiaWidgets; };
- S30000000000000000000001 = {isa = PBXContainerItemProxy; containerPortal = A40000000000000000000001; proxyType = 1; remoteGlobalIDString = S50000000000000000000001; remoteInfo = ShouxiaShare; };
+		B30000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B50000000000000000000001;
+			remoteInfo = ShouxiaWidgets;
+		};
+		S30000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = S50000000000000000000001;
+			remoteInfo = ShouxiaShare;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		BD0000000000000000000001 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (B10000000000000000000005, S10000000000000000000008, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		9D0000000000000000000001 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				91D000000000000000000001 /* ShouxiaWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD0000000000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10000000000000000000005 /* ShouxiaWidgets.appex in Embed Foundation Extensions */,
+				S10000000000000000000008 /* ShouxiaShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-        71B000000000000000000001 /* AutomationTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomationTutorialView.swift; sourceTree = "<group>"; };
-        71B000000000000000000002 /* Tutorials */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Tutorials; sourceTree = "<group>"; };
- F42000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupCandidateEditView.swift; sourceTree = SOURCE_ROOT; };
- F42000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupRecognitionCore.swift; sourceTree = SOURCE_ROOT; };
-        F32000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupStoreTests.swift; sourceTree = SOURCE_ROOT; };
-        F32000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SystemCapabilities.swift; sourceTree = SOURCE_ROOT; };
-		F20000000000000000000001 /* AppIcon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon-1024.png"; path = "Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"; sourceTree = "<group>"; };
+		71B000000000000000000001 /* AutomationTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomationTutorialView.swift; sourceTree = "<group>"; };
+		71B000000000000000000002 /* Tutorials */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Tutorials; sourceTree = "<group>"; };
+		920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchSyncModels.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchLocalStores.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchSyncEngines.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchSessionBridge.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shouxia/Services/PhoneWatchSyncCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/ShouxiaWatchApp.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchPickupStore.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchTheme.swift; sourceTree = SOURCE_ROOT; };
+		920000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchPickupListView.swift; sourceTree = SOURCE_ROOT; };
+		92000000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchPickupDetailView.swift; sourceTree = SOURCE_ROOT; };
+		92000000000000000000000B /* ShouxiaWatch/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ShouxiaWatch/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		92000000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ShouxiaWatch/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		92000000000000000000000D /* ShouxiaWatch/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ShouxiaWatch/Info.plist; sourceTree = SOURCE_ROOT; };
+		92000000000000000000000E /* ShouxiaWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShouxiaWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		92000000000000000000000F /* ShouxiaTests/WatchSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/WatchSyncTests.swift; sourceTree = SOURCE_ROOT; };
 		A20000000000000000000001 /* ShouxiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* PickupRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupRecord.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* PickupParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupParser.swift; sourceTree = "<group>"; };
@@ -110,7 +179,7 @@
 		A20000000000000000000008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20000000000000000000009 /* PickupParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupParserTests.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* PickupRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupRepositoryTests.swift; sourceTree = "<group>"; };
-		A2000000000000000000000B /* Shouxia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shouxia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000000000000000000000B /* 收下.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "收下.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000000C /* ShouxiaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShouxiaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000000D /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000E /* ShouxiaTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTheme.swift; sourceTree = "<group>"; };
@@ -118,6 +187,16 @@
 		A20000000000000000000010 /* ImagePickupRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePickupRecognizer.swift; sourceTree = "<group>"; };
 		A20000000000000000000011 /* PickupHandoffPackage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupHandoffPackage.swift; sourceTree = "<group>"; };
 		A20000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000000000000000000001 /* Shared/PickupSurfaceSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupSurfaceSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000002 /* Shouxia/Services/PickupSurfacePublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shouxia/Services/PickupSurfacePublisher.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000003 /* ShouxiaWidgets/PickupWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWidgets/PickupWidgets.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000005 /* ShouxiaWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = ShouxiaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000006 /* Shared/PickupActivitySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupActivitySession.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000007 /* Shared/PickupActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000008 /* Shouxia/Services/PickupLiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shouxia/Services/PickupLiveActivityController.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000009 /* ShouxiaWidgets/PickupLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWidgets/PickupLiveActivity.swift; sourceTree = SOURCE_ROOT; };
+		B2000000000000000000000A /* ShouxiaTests/PickupSurfaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupSurfaceTests.swift; sourceTree = SOURCE_ROOT; };
+		B2000000000000000000000B /* ShouxiaTests/PickupActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupActivityTests.swift; sourceTree = SOURCE_ROOT; };
 		C20000000000000000000001 /* InboxMoodCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxMoodCopy.swift; sourceTree = "<group>"; };
 		C20000000000000000000002 /* PickupCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupCard.swift; sourceTree = "<group>"; };
 		C20000000000000000000003 /* PickupHandoffComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupHandoffComposeView.swift; sourceTree = "<group>"; };
@@ -133,26 +212,27 @@
 		D20000000000000000000001 /* ShouxiaThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaThemeTests.swift; sourceTree = "<group>"; };
 		E20000000000000000000001 /* PickupShareText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupShareText.swift; sourceTree = "<group>"; };
 		E20000000000000000000002 /* PickupShareTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupShareTextTests.swift; sourceTree = "<group>"; };
-		B20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupSurfaceSnapshot.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shouxia/Services/PickupSurfacePublisher.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWidgets/PickupWidgets.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000005 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = ShouxiaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		B20000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupActivitySession.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shouxia/Services/PickupLiveActivityController.swift; sourceTree = SOURCE_ROOT; };
-		B20000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWidgets/PickupLiveActivity.swift; sourceTree = SOURCE_ROOT; };
-		B2000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupSurfaceTests.swift; sourceTree = SOURCE_ROOT; };
-		B2000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupActivityTests.swift; sourceTree = SOURCE_ROOT; };
-
- S20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupImageShareQueue.swift; sourceTree = SOURCE_ROOT; };
- S20000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaShare/ShareViewController.swift; sourceTree = SOURCE_ROOT; };
- S20000000000000000000003 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = ShouxiaShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
- S20000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = ShouxiaShare/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
- S20000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupImageShareTests.swift; sourceTree = SOURCE_ROOT; };
- S20000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupSharedTextParser.swift; sourceTree = SOURCE_ROOT; };
+		F20000000000000000000001 /* AppIcon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon-1024.png"; path = "Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"; sourceTree = "<group>"; };
+		F32000000000000000000001 /* Shared/SystemCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SystemCapabilities.swift; sourceTree = SOURCE_ROOT; };
+		F32000000000000000000002 /* ShouxiaTests/PickupStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupStoreTests.swift; sourceTree = SOURCE_ROOT; };
+		F42000000000000000000001 /* Shared/PickupRecognitionCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupRecognitionCore.swift; sourceTree = SOURCE_ROOT; };
+		F42000000000000000000002 /* Shared/PickupCandidateEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupCandidateEditView.swift; sourceTree = SOURCE_ROOT; };
+		S20000000000000000000001 /* Shared/PickupImageShareQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupImageShareQueue.swift; sourceTree = SOURCE_ROOT; };
+		S20000000000000000000002 /* ShouxiaShare/ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaShare/ShareViewController.swift; sourceTree = SOURCE_ROOT; };
+		S20000000000000000000003 /* ShouxiaShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = ShouxiaShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		S20000000000000000000004 /* ShouxiaShare/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = ShouxiaShare/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		S20000000000000000000005 /* ShouxiaTests/PickupImageShareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaTests/PickupImageShareTests.swift; sourceTree = SOURCE_ROOT; };
+		S20000000000000000000006 /* Shared/PickupSharedTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PickupSharedTextParser.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		960000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A60000000000000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -170,29 +250,57 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		970000000000000000000001 /* WatchSync */ = {
+			isa = PBXGroup;
+			children = (
+				920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */,
+				920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */,
+				920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */,
+				920000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift */,
+			);
+			name = WatchSync;
+			sourceTree = "<group>";
+		};
+		970000000000000000000002 /* ShouxiaWatch */ = {
+			isa = PBXGroup;
+			children = (
+				920000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift */,
+				920000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift */,
+				920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */,
+				920000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift */,
+				92000000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift */,
+				92000000000000000000000B /* ShouxiaWatch/Assets.xcassets */,
+				92000000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy */,
+				92000000000000000000000D /* ShouxiaWatch/Info.plist */,
+			);
+			name = ShouxiaWatch;
+			sourceTree = "<group>";
+		};
 		A70000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-                S20000000000000000000001,
-                F42000000000000000000001, F42000000000000000000002,
-                S20000000000000000000002,
-                S20000000000000000000003,
-                S20000000000000000000004,
-                S20000000000000000000005,
-                S20000000000000000000006,
-
-                F32000000000000000000001 /* SystemCapabilities.swift */,
-                F32000000000000000000002 /* PickupStoreTests.swift */,
-				B2000000000000000000000B,
-				B2000000000000000000000A,
-				B20000000000000000000009,
-				B20000000000000000000008,
-				B20000000000000000000007,
-				B20000000000000000000006,
-				B20000000000000000000003,
-				B20000000000000000000002,
-				B20000000000000000000001,
+				S20000000000000000000001 /* Shared/PickupImageShareQueue.swift */,
+				F42000000000000000000001 /* Shared/PickupRecognitionCore.swift */,
+				F42000000000000000000002 /* Shared/PickupCandidateEditView.swift */,
+				S20000000000000000000002 /* ShouxiaShare/ShareViewController.swift */,
+				S20000000000000000000003 /* ShouxiaShare.appex */,
+				S20000000000000000000004 /* ShouxiaShare/PrivacyInfo.xcprivacy */,
+				S20000000000000000000005 /* ShouxiaTests/PickupImageShareTests.swift */,
+				S20000000000000000000006 /* Shared/PickupSharedTextParser.swift */,
+				F32000000000000000000001 /* Shared/SystemCapabilities.swift */,
+				F32000000000000000000002 /* ShouxiaTests/PickupStoreTests.swift */,
+				B2000000000000000000000B /* ShouxiaTests/PickupActivityTests.swift */,
+				B2000000000000000000000A /* ShouxiaTests/PickupSurfaceTests.swift */,
+				B20000000000000000000009 /* ShouxiaWidgets/PickupLiveActivity.swift */,
+				B20000000000000000000008 /* Shouxia/Services/PickupLiveActivityController.swift */,
+				B20000000000000000000007 /* Shared/PickupActivityAttributes.swift */,
+				B20000000000000000000006 /* Shared/PickupActivitySession.swift */,
+				B20000000000000000000003 /* ShouxiaWidgets/PickupWidgets.swift */,
+				B20000000000000000000002 /* Shouxia/Services/PickupSurfacePublisher.swift */,
+				B20000000000000000000001 /* Shared/PickupSurfaceSnapshot.swift */,
 				A70000000000000000000002 /* Shouxia */,
+				970000000000000000000001 /* WatchSync */,
+				970000000000000000000002 /* ShouxiaWatch */,
 				A70000000000000000000008 /* ShouxiaTests */,
 				A70000000000000000000009 /* Products */,
 			);
@@ -250,6 +358,7 @@
 				A20000000000000000000003 /* PickupParser.swift */,
 				A20000000000000000000004 /* PickupRepository.swift */,
 				A20000000000000000000010 /* ImagePickupRecognizer.swift */,
+				920000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -269,6 +378,7 @@
 				A2000000000000000000000A /* PickupRepositoryTests.swift */,
 				D20000000000000000000001 /* ShouxiaThemeTests.swift */,
 				E20000000000000000000002 /* PickupShareTextTests.swift */,
+				92000000000000000000000F /* ShouxiaTests/WatchSyncTests.swift */,
 			);
 			path = ShouxiaTests;
 			sourceTree = "<group>";
@@ -276,9 +386,10 @@
 		A70000000000000000000009 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A2000000000000000000000B /* Shouxia.app */,
+				A2000000000000000000000B /* 收下.app */,
 				A2000000000000000000000C /* ShouxiaTests.xctest */,
-				B20000000000000000000005,
+				B20000000000000000000005 /* ShouxiaWidgets.appex */,
+				92000000000000000000000E /* ShouxiaWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -355,6 +466,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		950000000000000000000001 /* ShouxiaWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 980000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatch" */;
+			buildPhases = (
+				990000000000000000000001 /* Sources */,
+				960000000000000000000001 /* Frameworks */,
+				9A0000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShouxiaWatch;
+			productName = ShouxiaWatch;
+			productReference = 92000000000000000000000E /* ShouxiaWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		A50000000000000000000001 /* Shouxia */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A80000000000000000000002 /* Build configuration list for PBXNativeTarget "Shouxia" */;
@@ -362,15 +490,19 @@
 				A90000000000000000000001 /* Sources */,
 				A60000000000000000000001 /* Frameworks */,
 				AA0000000000000000000001 /* Resources */,
-				BD0000000000000000000001,
+				BD0000000000000000000001 /* Embed Foundation Extensions */,
+				9D0000000000000000000001 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
-			dependencies = (BB0000000000000000000001, SB0000000000000000000001,
+			dependencies = (
+				BB0000000000000000000001 /* PBXTargetDependency */,
+				SB0000000000000000000001 /* PBXTargetDependency */,
+				9B0000000000000000000001 /* PBXTargetDependency */,
 			);
 			name = Shouxia;
 			productName = Shouxia;
-			productReference = A2000000000000000000000B /* Shouxia.app */;
+			productReference = A2000000000000000000000B /* 收下.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A50000000000000000000002 /* ShouxiaTests */ = {
@@ -391,8 +523,37 @@
 			productReference = A2000000000000000000000C /* ShouxiaTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		B50000000000000000000001 = {isa = PBXNativeTarget; buildConfigurationList = B80000000000000000000001; buildPhases = (B90000000000000000000001, ); buildRules = (); dependencies = (); name = ShouxiaWidgets; productName = ShouxiaWidgets; productReference = B20000000000000000000005; productType = "com.apple.product-type.app-extension"; };
- S50000000000000000000001 = {isa = PBXNativeTarget; buildConfigurationList = S80000000000000000000001; buildPhases = (S90000000000000000000001, SA0000000000000000000001, ); buildRules = (); dependencies = (); name = ShouxiaShare; productName = ShouxiaShare; productReference = S20000000000000000000003; productType = "com.apple.product-type.app-extension"; };
+		B50000000000000000000001 /* ShouxiaWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B80000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWidgets" */;
+			buildPhases = (
+				B90000000000000000000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShouxiaWidgets;
+			productName = ShouxiaWidgets;
+			productReference = B20000000000000000000005 /* ShouxiaWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		S50000000000000000000001 /* ShouxiaShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = S80000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaShare" */;
+			buildPhases = (
+				S90000000000000000000001 /* Sources */,
+				SA0000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShouxiaShare;
+			productName = ShouxiaShare;
+			productReference = S20000000000000000000003 /* ShouxiaShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -401,7 +562,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2660;
-				LastUpgradeCheck = 2660;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					A50000000000000000000001 = {
 						CreatedOnToolsVersion = 26.6;
@@ -414,7 +575,7 @@
 			};
 			buildConfigurationList = A80000000000000000000001 /* Build configuration list for PBXProject "Shouxia" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = zh-Hans;
+			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
@@ -425,7 +586,10 @@
 			productRefGroup = A70000000000000000000009 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (S50000000000000000000001, B50000000000000000000001,
+			targets = (
+				S50000000000000000000001 /* ShouxiaShare */,
+				B50000000000000000000001 /* ShouxiaWidgets */,
+				950000000000000000000001 /* ShouxiaWatch */,
 				A50000000000000000000001 /* Shouxia */,
 				A50000000000000000000002 /* ShouxiaTests */,
 			);
@@ -433,6 +597,15 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		9A0000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91B00000000000000000000B /* ShouxiaWatch/Assets.xcassets in Resources */,
+				91B00000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -451,26 +624,50 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
- SA0000000000000000000001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (S10000000000000000000009, ); runOnlyForDeploymentPostprocessing = 0; };
+		SA0000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				S10000000000000000000009 /* ShouxiaShare/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		990000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91B000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift in Sources */,
+				91B000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */,
+				91B000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */,
+				91B000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */,
+				91B000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift in Sources */,
+				91B000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift in Sources */,
+				91B000000000000000000008 /* ShouxiaWatch/WatchTheme.swift in Sources */,
+				91B000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift in Sources */,
+				91B00000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A90000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-                S10000000000000000000001,
-                S1000000000000000000000B,
-                F31000000000000000000001 /* SystemCapabilities.swift in Sources */,
-				B1A00000000000000000008,
-				B1A00000000000000000007,
-				B1A00000000000000000006,
-				B1A00000000000000000002,
-				B1A00000000000000000001,
+				S10000000000000000000001 /* Shared/PickupImageShareQueue.swift in Sources */,
+				S1000000000000000000000B /* Shared/PickupSharedTextParser.swift in Sources */,
+				F31000000000000000000001 /* Shared/SystemCapabilities.swift in Sources */,
+				B1A00000000000000000008 /* Shouxia/Services/PickupLiveActivityController.swift in Sources */,
+				B1A00000000000000000007 /* Shared/PickupActivityAttributes.swift in Sources */,
+				B1A00000000000000000006 /* Shared/PickupActivitySession.swift in Sources */,
+				B1A00000000000000000002 /* Shouxia/Services/PickupSurfacePublisher.swift in Sources */,
+				B1A00000000000000000001 /* Shared/PickupSurfaceSnapshot.swift in Sources */,
 				A10000000000000000000001 /* ShouxiaApp.swift in Sources */,
 				A10000000000000000000002 /* PickupRecord.swift in Sources */,
 				A10000000000000000000003 /* PickupParser.swift in Sources */,
-                F41000000000000000000001, F41000000000000000000003,
+				F41000000000000000000001 /* Shared/PickupRecognitionCore.swift in Sources */,
+				F41000000000000000000003 /* Shared/PickupCandidateEditView.swift in Sources */,
 				A10000000000000000000004 /* PickupRepository.swift in Sources */,
 				A10000000000000000000005 /* PickupStore.swift in Sources */,
 				A10000000000000000000006 /* InboxView.swift in Sources */,
@@ -493,6 +690,11 @@
 				C1000000000000000000000A /* PickupModeView.swift in Sources */,
 				C1000000000000000000000B /* PickupCodePage.swift in Sources */,
 				C1000000000000000000000C /* PickupRecordEditView.swift in Sources */,
+				91A000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift in Sources */,
+				91A000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */,
+				91A000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */,
+				91A000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */,
+				91A000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -500,81 +702,76 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-                S1000000000000000000000A,
-                F31000000000000000000003 /* PickupStoreTests.swift in Sources */,
-				B1C0000000000000000000B,
-				B1C0000000000000000000A,
+				S1000000000000000000000A /* ShouxiaTests/PickupImageShareTests.swift in Sources */,
+				F31000000000000000000003 /* ShouxiaTests/PickupStoreTests.swift in Sources */,
+				B1C0000000000000000000B /* ShouxiaTests/PickupActivityTests.swift in Sources */,
+				B1C0000000000000000000A /* ShouxiaTests/PickupSurfaceTests.swift in Sources */,
 				A10000000000000000000009 /* PickupParserTests.swift in Sources */,
 				A1000000000000000000000A /* PickupRepositoryTests.swift in Sources */,
 				D10000000000000000000001 /* ShouxiaThemeTests.swift in Sources */,
 				E10000000000000000000002 /* PickupShareTextTests.swift in Sources */,
+				91C000000000000000000001 /* ShouxiaTests/WatchSyncTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B90000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-                F31000000000000000000002 /* SystemCapabilities.swift in Sources */,
-                B1B00000000000000000000C,
-				B1B00000000000000000009,
-				B1B00000000000000000007,
-				B1B00000000000000000006,B10000000000000000000004,
-				B1B00000000000000000003,
-				B1B00000000000000000001,); runOnlyForDeploymentPostprocessing = 0; };
- S90000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (S1000000000000000000000C, S10000000000000000000002, S10000000000000000000003, S10000000000000000000004, S10000000000000000000005, F41000000000000000000002, F41000000000000000000004, S10000000000000000000006, S10000000000000000000007, ); runOnlyForDeploymentPostprocessing = 0; };
+		B90000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F31000000000000000000002 /* Shared/SystemCapabilities.swift in Sources */,
+				B1B00000000000000000000C /* ShouxiaTheme.swift in Sources */,
+				B1B00000000000000000009 /* ShouxiaWidgets/PickupLiveActivity.swift in Sources */,
+				B1B00000000000000000007 /* Shared/PickupActivityAttributes.swift in Sources */,
+				B1B00000000000000000006 /* Shared/PickupActivitySession.swift in Sources */,
+				B10000000000000000000004 /* PickupRecord.swift in Sources */,
+				B1B00000000000000000003 /* ShouxiaWidgets/PickupWidgets.swift in Sources */,
+				B1B00000000000000000001 /* Shared/PickupSurfaceSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		S90000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				S1000000000000000000000C /* Shared/PickupSharedTextParser.swift in Sources */,
+				S10000000000000000000002 /* Shared/PickupImageShareQueue.swift in Sources */,
+				S10000000000000000000003 /* ShouxiaShare/ShareViewController.swift in Sources */,
+				S10000000000000000000004 /* ShouxiaTheme.swift in Sources */,
+				S10000000000000000000005 /* PickupParser.swift in Sources */,
+				F41000000000000000000002 /* Shared/PickupRecognitionCore.swift in Sources */,
+				F41000000000000000000004 /* Shared/PickupCandidateEditView.swift in Sources */,
+				S10000000000000000000006 /* ImagePickupRecognizer.swift in Sources */,
+				S10000000000000000000007 /* PickupRecord.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		9B0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 950000000000000000000001 /* ShouxiaWatch */;
+			targetProxy = 930000000000000000000001 /* PBXContainerItemProxy */;
+		};
 		AB0000000000000000000001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A50000000000000000000001 /* Shouxia */;
 			targetProxy = A30000000000000000000001 /* PBXContainerItemProxy */;
 		};
-		BB0000000000000000000001 = {isa = PBXTargetDependency; target = B50000000000000000000001; targetProxy = B30000000000000000000001; };
- SB0000000000000000000001 = {isa = PBXTargetDependency; target = S50000000000000000000001; targetProxy = S30000000000000000000001; };
+		BB0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B50000000000000000000001 /* ShouxiaWidgets */;
+			targetProxy = B30000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		SB0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = S50000000000000000000001 /* ShouxiaShare */;
+			targetProxy = S30000000000000000000001 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		AC0000000000000000000001 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		AC0000000000000000000002 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		AC0000000000000000000003 /* Debug */ = {
+		9C0000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
@@ -584,14 +781,174 @@
 				DEVELOPMENT_TEAM = A5L4GGX82X;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Shouxia/Resources/Info.plist;
+				INFOPLIST_FILE = ShouxiaWatch/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.watchkitapp;
+				PRODUCT_MODULE_NAME = ShouxiaWatch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		9C0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShouxiaWatch/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.watchkitapp;
+				PRODUCT_MODULE_NAME = ShouxiaWatch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Release;
+		};
+		AC0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AC0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Shouxia/Resources/Shouxia.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Shouxia/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "收下";
 				INFOPLIST_KEY_CFBundleName = "收下";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia;
 				PRODUCT_MODULE_NAME = Shouxia;
@@ -607,19 +964,20 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Shouxia/Resources/Shouxia.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 39;
 				DEVELOPMENT_TEAM = A5L4GGX82X;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Shouxia/Resources/Info.plist;
-				CODE_SIGN_ENTITLEMENTS = Shouxia/Resources/Shouxia.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "收下";
 				INFOPLIST_KEY_CFBundleName = "收下";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia;
 				PRODUCT_MODULE_NAME = Shouxia;
@@ -636,6 +994,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
@@ -650,6 +1009,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
@@ -658,57 +1018,118 @@
 			};
 			name = Release;
 		};
-		BC0000000000000000000001 = {isa = XCBuildConfiguration; buildSettings = {
- APPLICATION_EXTENSION_API_ONLY = YES;
- CODE_SIGN_ENTITLEMENTS = ShouxiaWidgets/ShouxiaWidgets.entitlements;
- CODE_SIGN_STYLE = Automatic;
- CURRENT_PROJECT_VERSION = 39;
- DEVELOPMENT_TEAM = A5L4GGX82X;
- GENERATE_INFOPLIST_FILE = YES;
- INFOPLIST_FILE = ShouxiaWidgets/Info.plist;
- LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
- MARKETING_VERSION = 1.3.4;
- PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.widgets;
- PRODUCT_NAME = "$(TARGET_NAME)";
- SKIP_INSTALL = YES;
- SWIFT_VERSION = 6.0;
- TARGETED_DEVICE_FAMILY = 1;
- }; name = Debug; };
-		BC0000000000000000000002 = {isa = XCBuildConfiguration; buildSettings = {
- APPLICATION_EXTENSION_API_ONLY = YES;
- CODE_SIGN_ENTITLEMENTS = ShouxiaWidgets/ShouxiaWidgets.entitlements;
- CODE_SIGN_STYLE = Automatic;
- CURRENT_PROJECT_VERSION = 39;
- DEVELOPMENT_TEAM = A5L4GGX82X;
- GENERATE_INFOPLIST_FILE = YES;
- INFOPLIST_FILE = ShouxiaWidgets/Info.plist;
- LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
- MARKETING_VERSION = 1.3.4;
- PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.widgets;
- PRODUCT_NAME = "$(TARGET_NAME)";
- SKIP_INSTALL = YES;
- SWIFT_VERSION = 6.0;
- TARGETED_DEVICE_FAMILY = 1;
- }; name = Release; };
- SC0000000000000000000001 = {isa = XCBuildConfiguration; buildSettings = {
- APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = ShouxiaShare/ShouxiaShare.entitlements;
- CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 39; DEVELOPMENT_TEAM = A5L4GGX82X;
- GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = ShouxiaShare/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0;
- LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
- MARKETING_VERSION = 1.3.4; PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.share;
- PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1;
- }; name = Debug; };
- SC0000000000000000000002 = {isa = XCBuildConfiguration; buildSettings = {
- APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = ShouxiaShare/ShouxiaShare.entitlements;
- CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 39; DEVELOPMENT_TEAM = A5L4GGX82X;
- GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = ShouxiaShare/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0;
- LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
- MARKETING_VERSION = 1.3.4; PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.share;
- PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1;
- }; name = Release; };
+		BC0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWidgets/ShouxiaWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BC0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWidgets/ShouxiaWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		SC0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaShare/ShouxiaShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		SC0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaShare/ShouxiaShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 39;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		980000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C0000000000000000000001 /* Debug */,
+				9C0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		A80000000000000000000001 /* Build configuration list for PBXProject "Shouxia" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -736,8 +1157,24 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B80000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (BC0000000000000000000001, BC0000000000000000000002, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
- S80000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (SC0000000000000000000001, SC0000000000000000000002, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B80000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC0000000000000000000001 /* Debug */,
+				BC0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		S80000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				SC0000000000000000000001 /* Debug */,
+				SC0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
 	rootObject = A40000000000000000000001 /* Project object */;

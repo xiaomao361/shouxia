@@ -27,6 +27,7 @@ struct SavePickupMessageIntent: AppIntent {
                 )
             )
             await PickupLiveActivityController.shared.refreshAndWait()
+            await PhoneWatchSyncController.shared.syncNow()
             if let message = result.partialMessage {
                 return .result(dialog: IntentDialog(stringLiteral: message))
             }

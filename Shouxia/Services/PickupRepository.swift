@@ -249,6 +249,39 @@ actor PickupRepository {
         return completed
     }
 
+    /// Validates record state before committing a Watch-originated completion.
+    /// Never overwrites handed-off, already completed, archived, or code-modified records.
+    func applyWatchCompletion(
+        id: UUID,
+        expectedCode: String,
+        expectedRecordVersion: String,
+        completedAt: Date
+    ) throws -> WatchOperationAck.Outcome {
+        var records = try loadRecords()
+        guard let index = records.firstIndex(where: { $0.id == id }) else {
+            return .recordDeleted
+        }
+
+        let current = records[index]
+        if current.isHandedOff {
+            return .alreadyHandedOff
+        }
+        if current.isCompleted {
+            return .alreadyCompleted
+        }
+        if current.isArchived {
+            return .alreadyArchived
+        }
+        if current.code != expectedCode {
+            return .recordModified
+        }
+
+        records[index].handedOffAt = nil
+        records[index].completedAt = max(current.createdAt, completedAt)
+        try save(records)
+        return .applied
+    }
+
     func handOff(ids: [UUID], at date: Date = Date()) throws -> [PickupRecord] {
         let requestedIDs = Set(ids)
         guard !requestedIDs.isEmpty, requestedIDs.count == ids.count else {
@@ -382,7 +415,10 @@ actor PickupRepository {
         refreshSurfaces(records)
         #if os(iOS)
         if publishesLiveActivity {
-            Task { @MainActor in PickupLiveActivityController.shared.refresh() }
+            Task { @MainActor in
+                PickupLiveActivityController.shared.refresh()
+                PhoneWatchSyncController.shared.scheduleSync()
+            }
         }
         #endif
     }
