@@ -16,6 +16,8 @@ struct InboxView: View {
     @State private var presentedSheet: PresentedSheet?
     @State private var selectedPickup: PickupRecord?
     @State private var completingID: UUID?
+    @State private var completingIDs: Set<UUID> = []
+    private var completingAll: Bool { !completingIDs.isEmpty }
     @State private var mood = (count: 0, copy: InboxMoodCopy.random(for: 0))
     @State private var selectedPhotos: [PhotosPickerItem] = []
     @State private var imageImportPhase: ImageImportPhase?
@@ -59,15 +61,17 @@ struct InboxView: View {
                             .listRowBackground(Color.clear)
                     }
                     if !pendingRecords.isEmpty {
-                        ForEach(pendingRecords) { record in
+                        ForEach(Array(pendingRecords.enumerated()), id: \.element.id) { index, record in
                             PickupCard(
                                 record: record,
-                                isCompleting: completingID == record.id,
+                                isCompleting: completingIDs.contains(record.id) || completingID == record.id,
                                 onOpen: {
                                     selectedPickup = record
                                 },
                                 onComplete: { complete(record) }
                             )
+                            .animation(reduceMotion ? nil : .easeOut(duration: 0.20)
+                                .delay(Double(min(index, 5)) * 0.035), value: completingAll)
                             .listRowInsets(
                                 EdgeInsets(top: 7, leading: 18, bottom: 7, trailing: 18)
                             )
@@ -108,6 +112,11 @@ struct InboxView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    if pendingRecords.count > 1 && store.loadState == .loaded {
+                        Button("选择") { presentedSheet = .batch(pendingRecords) }
+                    }
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if !store.pendingRecords.isEmpty {
                         Button {
@@ -134,13 +143,23 @@ struct InboxView: View {
                     .accessibilityLabel(store.loadState == .loaded ? "查看收下记录，共 \(store.historyRecords.count) 条" : "查看收下记录")
                 }
             }
+            .disabled(completingAll || store.savingCompletion || completingID != nil)
             .safeAreaInset(edge: .bottom) {
-                bottomMessage
+                VStack(spacing: 0) {
+                    bottomMessage
+                    if pendingRecords.count > 1 && store.loadState == .loaded {
+                        CompleteAllSlider(records: pendingRecords, onComplete: completeAll)
+                            .id(pendingRecords.map(\.id))
+                    }
+                }
+                .disabled(completingAll || store.savingCompletion || completingID != nil)
             }
             .sheet(item: $presentedSheet) { sheet in
                 switch sheet {
                 case .settings:
                     SettingsView()
+                case let .batch(records):
+                    PickupBatchView(records: records, store: store)
                 case .handoffCompose:
                     PickupHandoffComposeView(
                         records: store.pendingRecords,
@@ -182,6 +201,15 @@ struct InboxView: View {
             }
             .onChange(of: store.pendingRecords.count) { count in
                 mood = (count, InboxMoodCopy.random(for: count, excluding: mood.copy))
+            }
+            .task(id: store.lastCompleted?.completedAt) {
+                guard let record = store.lastCompleted else { return }
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-keep-undo-visible") { return }
+                #endif
+                try? await Task.sleep(for: .seconds(store.lastCompletion.count > 1 ? 10 : 5))
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeOut(duration: 0.2)) { store.dismissUndo(for: record.id) }
             }
             .task(id: selectedPhotos) {
                 guard !selectedPhotos.isEmpty else {
@@ -240,6 +268,7 @@ struct InboxView: View {
         case settings
         case automationSetup
         case handoffCompose
+        case batch([PickupRecord])
         case handoffReview(PickupHandoffPackage)
         case history
         case imageReview(ImageImportReview)
@@ -250,6 +279,8 @@ struct InboxView: View {
                 "settings"
             case .automationSetup:
                 "automationSetup"
+            case .batch:
+                "batch"
             case .handoffCompose:
                 "handoffCompose"
             case let .handoffReview(package):
@@ -470,8 +501,8 @@ struct InboxView: View {
                 .foregroundStyle(ShouxiaPalette.accentInk)
             Text(
                 reduceMotion
-                    ? "向右滑动，标记为已取到。"
-                    : "右滑标记已取到。"
+                    ? "向右滑动卡片，标记这一件已取到。"
+                    : "右滑卡片，标记这一件已取到。"
             )
             .font(.caption)
             .foregroundStyle(ShouxiaPalette.mutedInk)
@@ -483,19 +514,13 @@ struct InboxView: View {
 
     @ViewBuilder
     private var bottomMessage: some View {
-        if let lastCompleted = store.lastCompleted {
+        if store.lastCompleted != nil {
             HStack(spacing: 12) {
                 ShouxiaMark(showsBackground: true)
                 .frame(width: 36, height: 36)
 
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("已取到")
-                        .font(.subheadline.weight(.semibold))
-                    Text(lastCompleted.code)
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-
+                Text(store.completionLabel)
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
                 Spacer()
                 Button("撤销") {
                     Task { await store.undoLastCompletion() }
@@ -518,7 +543,8 @@ struct InboxView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
             .transition(.move(edge: .bottom).combined(with: .opacity))
-        } else if let notice = store.notice, notice != PickupStore.readFailureNotice {
+        }
+        if let notice = store.notice, notice != PickupStore.readFailureNotice {
             HStack(spacing: 10) {
                 Image(systemName: iconName(for: notice))
                     .foregroundStyle(noticeColor(for: notice))
@@ -541,8 +567,19 @@ struct InboxView: View {
         }
     }
 
+    private func completeAll(_ snapshot: [PickupRecord]) {
+        guard snapshot.count > 1, !completingAll, completingID == nil, !store.savingCompletion else { return }
+        completingIDs = Set(snapshot.map(\.id))
+        Task {
+            if !reduceMotion { try? await Task.sleep(for: .milliseconds(380)) }
+            let success = await store.completeSelection(snapshot)
+            completingIDs.removeAll()
+            if success { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        }
+    }
+
     private func complete(_ record: PickupRecord) {
-        guard completingID == nil else { return }
+        guard completingID == nil, !completingAll, !store.savingCompletion else { return }
 
         if reduceMotion {
             withAnimation(.easeOut(duration: 0.16)) {
@@ -562,7 +599,7 @@ struct InboxView: View {
                 store.beginCompletion(record)
                 completingID = nil
             }
-            await persistAndDismissUndo(record)
+            await store.persistCompletion(record)
         }
     }
 
@@ -714,22 +751,7 @@ struct InboxView: View {
     }
 
     private func persistCompletion(_ record: PickupRecord) {
-        Task {
-            await persistAndDismissUndo(record)
-        }
-    }
-
-    private func persistAndDismissUndo(_ record: PickupRecord) async {
-        await store.persistCompletion(record)
-#if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-keep-undo-visible") {
-            return
-        }
-#endif
-        try? await Task.sleep(for: .seconds(5))
-        withAnimation(.easeOut(duration: 0.2)) {
-            store.dismissUndo(for: record.id)
-        }
+        Task { await store.persistCompletion(record) }
     }
 
     private func iconName(for notice: PickupStore.Notice) -> String {

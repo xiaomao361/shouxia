@@ -177,3 +177,152 @@ final class PickupStoreTests: XCTestCase {
         XCTAssertEqual(store.notice, unrelatedNotice)
     }
 }
+
+extension PickupStoreTests {
+    func testCompleteAllDragRequiresDeliberateRightwardRelease() {
+        func drag(_ x: CGFloat, _ y: CGFloat = 0) -> CompleteAllDrag {
+            CompleteAllDrag(translation: CGSize(width: x, height: y), travel: 250)
+        }
+        XCTAssertFalse(drag(0).ready)
+        XCTAssertFalse(drag(-250).ready)
+        XCTAssertFalse(drag(209).ready)
+        XCTAssertFalse(drag(250, 100).ready)
+        XCTAssertTrue(drag(210, -15).ready)
+        XCTAssertTrue(drag(275).ready)
+        XCTAssertEqual(drag(275).offset, 250)
+        XCTAssertEqual(drag(-12).offset, 0)
+    }
+
+    @MainActor
+    func testCompleteAllUsesSwipeSnapshotAndUndoLeavesOtherHistoryAlone() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let store = PickupStore(repository: repo)
+        await store.importText("取件码 1001", source: .paste)
+        let previous = try XCTUnwrap(store.pendingRecords.first)
+        _ = try await repo.complete(id: previous.id)
+        await store.importText("取件码 2002", source: .paste)
+        await store.importText("取件码 3003", source: .paste)
+        let swipe = store.pendingRecords
+        XCTAssertEqual(swipe.count, 2)
+        _ = try await repo.importText("取件码 4004", source: .smsAutomation)
+        let success = await store.completeSelection(swipe)
+        XCTAssertTrue(success)
+        XCTAssertEqual(store.pendingRecords.map(\.code), ["4004"])
+        XCTAssertEqual(store.completionLabel, "已取到 2 件")
+        XCTAssertEqual(Set(store.lastCompletion.compactMap(\.completedAt)).count, 1)
+        let persisted = try await repo.records()
+        XCTAssertEqual(persisted, store.records)
+        XCTAssertEqual(store.historyRecords.count, 3)
+        await store.undoLastCompletion()
+        XCTAssertEqual(Set(store.pendingRecords.map(\.code)), ["2002", "3003", "4004"])
+        XCTAssertEqual(store.historyRecords.map(\.id), [previous.id])
+        XCTAssertNil(store.lastCompleted)
+        let restored = try await repo.records()
+        XCTAssertEqual(restored, store.records)
+    }
+
+    @MainActor
+    func testStaleSelectionCannotPartiallyCompleteOrUndo() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let store = PickupStore(repository: repo)
+        for code in ["1001", "2002", "3003"] {
+            await store.importText("取件码 \(code)", source: .paste)
+        }
+        let list = store.pendingRecords
+        let first = try XCTUnwrap(list.first)
+        _ = try await repo.complete(id: first.id)
+        let stale = await store.completeSelection(list)
+        XCTAssertFalse(stale)
+        XCTAssertEqual(store.pendingRecords.count, 2)
+        XCTAssertEqual(store.historyRecords.map(\.id), [first.id])
+        XCTAssertNil(store.lastCompleted)
+        XCTAssertEqual(store.notice, .error("待取包裹已变化，请重新核对"))
+        let remaining = store.pendingRecords
+        let success = await store.completeSelection(remaining)
+        XCTAssertTrue(success)
+        let changed = try XCTUnwrap(remaining.first)
+        _ = try await repo.undoCompletion(id: changed.id)
+        _ = try await repo.handOff(ids: [changed.id])
+        await store.undoLastCompletion()
+        XCTAssertTrue(store.pendingRecords.isEmpty)
+        XCTAssertEqual(store.historyRecords.filter(\.isHandedOff).map(\.id), [changed.id])
+        XCTAssertEqual(store.notice, .error("记录已变化，请到收下记录中恢复"))
+        XCTAssertNil(store.lastCompleted)
+    }
+
+    @MainActor
+    func testSelectionRejectsDuplicateEditedAndUnavailableInputs() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = root.appendingPathComponent("records.json")
+        let repo = PickupRepository(fileURL: file)
+        let store = PickupStore(repository: repo)
+        await store.importText("取件码 1001", source: .paste)
+        await store.importText("取件码 2002", source: .paste)
+        let items = store.pendingRecords
+        let first = try XCTUnwrap(items.first)
+        let duplicate = await store.completeSelection([first, first])
+        XCTAssertFalse(duplicate)
+        _ = try await repo.update(id: first.id, code: "9009", location: "东门")
+        let edited = await store.completeSelection(items)
+        XCTAssertFalse(edited)
+        XCTAssertEqual(store.pendingRecords.count, 2)
+        let data = Data("corrupt".utf8)
+        try data.write(to: file)
+        let unreadable = await store.completeSelection(store.pendingRecords)
+        XCTAssertFalse(unreadable)
+        XCTAssertTrue(store.loadFailed)
+        XCTAssertNil(store.lastCompleted)
+        XCTAssertFalse(store.savingCompletion)
+        XCTAssertEqual(try Data(contentsOf: file), data)
+    }
+
+    @MainActor
+    func testExplicitSubsetAndWidgetFailureAreIndependent() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"),
+                                    surfacePublisher: { _ in throw CocoaError(.fileWriteUnknown) })
+        let store = PickupStore(repository: repo)
+        for code in ["1001", "2002", "3003"] {
+            await store.importText("取件码 \(code)", source: .paste)
+        }
+        let selected = store.pendingRecords.filter { $0.code != "2002" }
+        let result = await store.completeSelection(selected)
+        XCTAssertTrue(result)
+        XCTAssertEqual(store.notice, .error("取件信息已保存，小组件暂时无法更新"))
+        XCTAssertEqual(store.pendingRecords.map(\.code), ["2002"])
+        XCTAssertEqual(store.lastCompletion.count, 2)
+        await store.undoLastCompletion()
+        XCTAssertEqual(store.pendingRecords.count, 3)
+    }
+
+    @MainActor
+    func testOnlyExplicitlySharedLocationPreselectsBatch() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let batch = UUID()
+        let a = try await repo.importText("取件码 1001", source: .paste, importBatchID: batch)
+        let b = try await repo.importText("取件码 2002", source: .paste, importBatchID: batch)
+        var first = try XCTUnwrap(a.addedRecords.first)
+        var second = try XCTUnwrap(b.addedRecords.first)
+        XCTAssertTrue(first.sharesPickupGroup(with: second))
+        XCTAssertFalse(PickupRecord.hasConfirmedSharedLocation([first, second]))
+        first.location = "北门"
+        first.locationSource = .recognized
+        XCTAssertEqual(PickupRecord.completionScope([first, second]), "1 件地点待确认")
+        second.location = "南门"
+        second.locationSource = .userEdited
+        XCTAssertFalse(PickupRecord.hasConfirmedSharedLocation([first, second]))
+        XCTAssertEqual(PickupRecord.completionScope([first, second]), "2 个地点")
+        second.location = " 北门 "
+        XCTAssertTrue(PickupRecord.hasConfirmedSharedLocation([first, second]))
+        second.locationSource = .commonDefault
+        XCTAssertFalse(PickupRecord.hasConfirmedSharedLocation([first, second]))
+    }
+}

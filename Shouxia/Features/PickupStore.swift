@@ -5,7 +5,14 @@ import Combine
 final class PickupStore: ObservableObject {
     @Published private(set) var records: [PickupRecord] = []
     @Published private(set) var notice: Notice?
-    @Published private(set) var lastCompleted: PickupRecord?
+    @Published private(set) var lastCompletion: [PickupRecord] = []
+    @Published private(set) var savingCompletion = false
+
+    var lastCompleted: PickupRecord? { lastCompletion.first }
+    var completionLabel: String {
+        if lastCompletion.count == 1, let first = lastCompleted { return "已取到 \(first.code)" }
+        return "已取到 \(lastCompletion.count) 件"
+    }
 
     enum LoadState: Equatable {
         case loading, loaded, failed
@@ -57,6 +64,9 @@ final class PickupStore: ObservableObject {
 
     private func reloadRecords() async throws {
         records = try await repository.records()
+        if !lastCompletion.isEmpty && !lastCompletion.allSatisfy(records.contains) {
+            lastCompletion = []
+        }
         loadState = .loaded
         if notice == Self.readFailureNotice { notice = nil }
     }
@@ -231,21 +241,50 @@ final class PickupStore: ObservableObject {
     }
 
     func beginCompletion(_ record: PickupRecord) {
-        var completed = record
-        completed.completedAt = Date()
-        lastCompleted = completed
+        savingCompletion = true
         records.removeAll { $0.id == record.id }
         notice = nil
     }
 
     func persistCompletion(_ record: PickupRecord) async {
+        _ = await changeCompletion(.complete, expected: [record])
+    }
+
+    @discardableResult
+    func completeSelection(_ selection: [PickupRecord]) async -> Bool {
+        guard !savingCompletion, loadState == .loaded, !selection.isEmpty else { return false }
+        savingCompletion = true
+        return await changeCompletion(.complete, expected: selection)
+    }
+
+    func undoLastCompletion() async {
+        guard !savingCompletion, !lastCompletion.isEmpty else { return }
+        savingCompletion = true
+        _ = await changeCompletion(.undo, expected: lastCompletion)
+    }
+
+    private func changeCompletion(_ change: PickupRepository.CompletionChange,
+                                  expected: [PickupRecord]) async -> Bool {
+        defer { savingCompletion = false }
         do {
-            lastCompleted = try await repository.complete(id: record.id)
-            try await reloadRecords()
+            let result = try await repository.changeCompletion(change, expected: expected)
+            records = result.records
+            loadState = .loaded
+            lastCompletion = change == .complete ? result.changed : []
+            notice = change == .undo ? .neutral("已设为待取") : nil
+            if result.surfaceFailed { notice = .error("取件信息已保存，小组件暂时无法更新") }
+            return true
         } catch {
-            try? await reloadRecords()
-            lastCompleted = nil
-            notice = .error("未能标记为已取到，请重试")
+            if error is PickupRepository.CompletionError {
+                if change == .undo { lastCompletion = [] }
+                notice = .error(change == .undo
+                    ? "记录已变化，请到收下记录中恢复"
+                    : "待取包裹已变化，请重新核对")
+            } else {
+                notice = .error(change == .undo ? "暂时无法撤销，请重试" : "未能标记为已取到，请重试")
+            }
+            await load()
+            return false
         }
     }
 
@@ -263,18 +302,6 @@ final class PickupStore: ObservableObject {
             try? await reloadRecords()
             notice = .error("这些包裹没有成功完成交接")
             return false
-        }
-    }
-
-    func undoLastCompletion() async {
-        guard let lastCompleted else { return }
-        do {
-            _ = try await repository.undoCompletion(id: lastCompleted.id)
-            try await reloadRecords()
-            self.lastCompleted = nil
-            notice = .neutral("已设为待取")
-        } catch {
-            notice = .error("暂时无法撤销")
         }
     }
 
@@ -337,7 +364,7 @@ final class PickupStore: ObservableObject {
 
     func dismissUndo(for id: UUID) {
         guard lastCompleted?.id == id else { return }
-        lastCompleted = nil
+        lastCompletion = []
     }
 
     enum Notice: Equatable {

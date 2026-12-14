@@ -77,6 +77,23 @@ struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
         return sharesPickupLocation(with: other)
     }
 
+    static func hasConfirmedSharedLocation(_ records: [PickupRecord]) -> Bool {
+        guard let location = records.first?.normalizedLocation else { return false }
+        return records.allSatisfy {
+            ($0.locationSource == .recognized || $0.locationSource == .userEdited)
+                && $0.normalizedLocation == location
+        }
+    }
+
+    static func completionScope(_ records: [PickupRecord]) -> String {
+        let locations = Set(records.compactMap(\.normalizedLocation))
+        let unknown = records.filter { $0.normalizedLocation == nil }.count
+        var parts: [String] = []
+        if locations.count > 1 { parts.append("\(locations.count) 个地点") }
+        if unknown > 0 { parts.append("\(unknown) 件地点待确认") }
+        return parts.joined(separator: " · ")
+    }
+
     static func groupDescription(for records: [PickupRecord]) -> String {
         guard let first = records.first, records.count > 1 else {
             return "把取件码给工作人员看"
@@ -84,10 +101,7 @@ struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
         if let batchID = first.importBatchID, records.allSatisfy({ $0.importBatchID == batchID }) {
             return "同批导入有 \(records.count) 个包裹"
         }
-        if let location = first.normalizedLocation, records.allSatisfy({
-            ($0.locationSource == .recognized || $0.locationSource == .userEdited)
-                && $0.normalizedLocation == location
-        }) {
+        if hasConfirmedSharedLocation(records) {
             return "同一地点有 \(records.count) 个包裹"
         }
         return "这一组有 \(records.count) 个包裹"

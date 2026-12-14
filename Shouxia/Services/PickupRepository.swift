@@ -249,6 +249,32 @@ actor PickupRepository {
         return completed
     }
 
+    enum CompletionChange { case complete, undo }
+    enum CompletionError: Error { case selectionChanged }
+
+    /// Validate the exact selection within the same actor turn as the atomic write.
+    /// An arrival after a swipe began must stay pending, even for "all".
+    func changeCompletion(_ change: CompletionChange, expected: [PickupRecord]) throws
+        -> (records: [PickupRecord], changed: [PickupRecord], surfaceFailed: Bool) {
+        let ids = Set(expected.map(\.id))
+        guard !ids.isEmpty, ids.count == expected.count else { throw CompletionError.selectionChanged }
+        var records = try loadRecords()
+        let snapshots = Dictionary(uniqueKeysWithValues: expected.map { ($0.id, $0) })
+        let indices = records.indices.filter { ids.contains(records[$0].id) }
+        guard indices.count == ids.count,
+              Set(indices.map { records[$0].id }) == ids,
+              indices.allSatisfy({ index in
+                  let current = records[index]
+                  return current == snapshots[current.id] && !current.isArchived && !current.isHandedOff
+                      && current.isCompleted == (change == .undo)
+              }) else { throw CompletionError.selectionChanged }
+
+        let date = change == .complete ? Date() : nil
+        for index in indices { records[index].completedAt = date }
+        try save(records)
+        return (records, indices.map { records[$0] }, surfaceRefreshFailed)
+    }
+
     /// Validates record state before committing a Watch-originated completion.
     /// Never overwrites handed-off, already completed, archived, or code-modified records.
     func applyWatchCompletion(

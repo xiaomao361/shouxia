@@ -25,6 +25,8 @@ Copy this demonstration text and tap Paste:
 
 The resulting code is `3-2-4012`, with location `北门驿站`. Open the card for large-code mode. Tap the pencil beside the location to edit the pickup location, or use the top pencil to edit the code. Mark the parcel collected and test undo. History supports a recent/all filter, restoration to pending and confirmed permanent deletion.
 
+For batch pickup on iPhone in 1.3.6, add a second copy of the sample with the code changed to `3-2-4013`. Drag the arrow at the bottom of the inbox to the right until it shows a checkmark and release. Tap “撤销” to restore both items. Use “选择” to mark a subset collected, or open a card and tap “查看全部” to display grouped codes.
+
 “请人帮取” offers plain-text copy and a `.shouxia` handoff file. Copying text leaves records pending. Successful file sharing marks selected records handed off; cancellation or error leaves them unchanged. There is no shared account or synchronized recipient state.
 
 ### Apple Watch (1.3.5 and later)
@@ -44,6 +46,8 @@ iOS 16 widgets show all pending items. iOS 17+ Home Screen widgets also support 
 收下无需账号或测试登录，在本机完成文字解析、图片 OCR、去重与存储，不包含广告、第三方统计或服务端。
 
 审核时可复制上方演示文本，点击“粘贴”，检查取件码、地点、大字取件、完成、撤销、历史筛选、恢复和确认删除。点大字取件页的地点可直接编辑地点，点右上角铅笔可编辑取件码。相册与系统分享支持最多 5 张图片。从相册选多张截图时，首页按钮会显示当前识别的张数。复杂结果进入核对，原图与无关 OCR 全文不保存。
+
+在 iPhone 版 1.3.6 中，将上方样例的取件码换成 `3-2-4013` 再添加一件。首页底部向右拖动箭头，出现勾号后松手，再点「撤销」恢复两件。点首页「选择」可只完成其中一件，点开卡片后用「查看全部」可一起出示同组取件码。
 
 短信自动导入依赖用户配置快捷指令，并将输入文本连接到“保存取件短信”的“短信内容”。iOS 27 在快捷指令内设置“信息”触发器；iOS 17、18、26 使用独立个人自动化；iOS 16 需确认运行。应用无法静默创建或查询自动化，不读取短信历史。iOS 27 提供内置离线教程。
 

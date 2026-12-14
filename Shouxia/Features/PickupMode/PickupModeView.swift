@@ -10,6 +10,7 @@ struct PickupModeView: View {
     let groupRecordIDs: [UUID]
     @State private var selectedRecordID: UUID
     @State private var editTarget: EditTarget?
+    @State private var showingBatch = false
 
     private struct EditTarget: Identifiable {
         let record: PickupRecord
@@ -71,6 +72,16 @@ struct PickupModeView: View {
             .padding(.bottom, 18)
         }
         .tint(ShouxiaPalette.ink)
+        .disabled(store.savingCompletion)
+        .sheet(isPresented: $showingBatch, onDismiss: {
+            if records.isEmpty {
+                dismiss()
+            } else if let current = selectedRecord {
+                selectedRecordID = current.id
+            }
+        }) {
+            PickupBatchView(records: records, store: store, fromPickupMode: true)
+        }
         .sheet(item: $editTarget) { target in
             PickupRecordEditView(record: target.record, store: store, initialField: target.initialField)
                 .presentationDetents([.medium, .large])
@@ -146,6 +157,12 @@ struct PickupModeView: View {
                     : "完成当前包裹并返回待取列表"
             )
 
+            if records.count > 1 {
+                Button("查看全部 \(records.count) 件") { showingBatch = true }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+
             completionFeedback
         }
         .padding(.horizontal, 20)
@@ -157,7 +174,7 @@ struct PickupModeView: View {
             HStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(ShouxiaPalette.accentInk)
-                Text("已取到 \(lastCompleted.code)")
+                Text(store.completionLabel)
                     .font(.subheadline.weight(.medium))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
@@ -179,7 +196,7 @@ struct PickupModeView: View {
             )
             .accessibilityElement(children: .contain)
             .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.98)))
-        } else {
+        } else if records.count <= 1 {
             Color.clear
                 .frame(height: 44)
                 .accessibilityHidden(true)
