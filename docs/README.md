@@ -4,7 +4,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [使用帮助](app-store/SUPPORT_ZH_HANS.md) | 添加取件信息、短信设置、Apple Watch 安装与记录管理 |
+| [使用帮助](app-store/SUPPORT_ZH_HANS.md) | 添加取件信息、短信设置、批量取件与撤销、Apple Watch 安装和记录管理 |
 | [普通文字与交接分享](PLAIN_TEXT_SHARING.md) | 分享内容、分组规则和记录状态 |
 | [系统分享导入](SHARE_IMAGE_IMPORT.md) | 文字、图片输入及本地接收队列 |
 | [短信设置视频](SHORTCUT_TUTORIALS.md) | 离线教程、播放行为和资源 |
