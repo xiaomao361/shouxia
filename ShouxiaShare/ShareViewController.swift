@@ -68,7 +68,7 @@ final class PickupShareModel: ObservableObject {
                 let thumbnail = try await Self.downsample(data)
                 guard !Task.isCancelled, phase == .loading else { return }
                 let lines = try await ImageTextRecognizer().recognize(in: thumbnail)
-                let found = try ImagePickupExtractor().candidates(from: lines)
+                let found = try await HybridPickupRecognizer().imageCandidates(lines)
                 guard !Task.isCancelled, phase == .loading else { return }
                 groups.append(found)
                 for candidate in found { sources[candidate.id] = .imageRecognition }
@@ -81,7 +81,7 @@ final class PickupShareModel: ObservableObject {
             guard !Task.isCancelled, phase == .loading else { return }
             do {
                 let text = try await sharedText(from: provider)
-                let found = try PickupSharedTextParser().candidates(from: text)
+                let found = try await HybridPickupRecognizer().sharedCandidates(text)
                 guard !Task.isCancelled, phase == .loading else { return }
                 groups.append(found)
                 for candidate in found { sources[candidate.id] = .sharedText }
@@ -93,7 +93,7 @@ final class PickupShareModel: ObservableObject {
         for text in inlineTexts {
             guard !Task.isCancelled, phase == .loading else { return }
             do {
-                let found = try PickupSharedTextParser().candidates(from: text)
+                let found = try await HybridPickupRecognizer().sharedCandidates(text)
                 guard !Task.isCancelled, phase == .loading else { return }
                 groups.append(found)
                 for candidate in found { sources[candidate.id] = .sharedText }
@@ -128,10 +128,7 @@ final class PickupShareModel: ObservableObject {
         do {
             let selected = try review.validatedSelection()
             guard !selected.isEmpty else { return }
-            let items = selected.map { item in
-                PickupImageShareBatch.Item(code: item.candidate.code, location: item.candidate.location,
-                                           platform: item.candidate.platform, source: item.source)
-            }
+            let items = selected.map(\.shareItem)
             phase = .saving
             try PickupImageShareQueue.shared().enqueue(PickupImageShareBatch(items: items))
             message = "已保存 \(items.count) 个取件码，下次打开收下时自动加入待取"
@@ -224,16 +221,20 @@ private struct PickupShareView: View {
                                                 .fixedSize(horizontal: false, vertical: true)
                                             Text(item.candidate.location ?? "地点未识别")
                                                 .font(.subheadline).foregroundStyle(ShouxiaPalette.supportingInk)
-                                            if let brand = item.candidate.platform {
-                                                ShouxiaBrandBadge(brand: PickupDirectory.displayLabel(for: brand))
+                                            if let brand = item.candidate.brandText {
+                                                ShouxiaBrandBadge(brand: brand)
+                                            }
+                                            if let summary = item.candidate.details?.summary {
+                                                Text(summary).font(.caption.monospacedDigit())
+                                                    .foregroundStyle(ShouxiaPalette.mutedInk)
+                                                    .fixedSize(horizontal: false, vertical: true)
                                             }
                                             if let hint = item.candidate.confirmationHint {
                                                 Label(hint, systemImage: "exclamationmark.circle").font(.caption).foregroundStyle(ShouxiaPalette.warningInk)
                                             }
                                         }
                                     }
-                                    .disabled(item.candidate.reviewIssue == .truncated || item.candidate.locationRequiresConfirmation)
-                                    .accessibilityLabel("取件码 \(item.candidate.code)，\(item.candidate.location ?? "地点未识别")")
+                                    .accessibilityLabel("取件码 \(item.candidate.code)，\(item.candidate.location ?? "地点未识别")，\(item.candidate.accessibilityDetails)")
                                     .accessibilityHint(item.candidate.confirmationHint ?? "取消选择后不会添加这条取件信息")
                                     Button("更正") { editingItem = item }
                                         .frame(minWidth: 44, minHeight: 44)
@@ -265,6 +266,10 @@ private struct PickupShareView: View {
                     .padding(20)
                 }
             }
+            .transientError(Binding(
+                get: { model.phase == .review && !model.message.isEmpty ? model.message : nil },
+                set: { if model.phase == .review { model.message = $0 ?? "" } }
+            ))
             .navigationTitle("收下")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

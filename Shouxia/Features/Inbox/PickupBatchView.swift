@@ -49,6 +49,7 @@ struct PickupBatchView: View {
                 .padding(.horizontal, 16)
             }
             .background(ShouxiaBackground())
+            .transientError($failure)
             .navigationTitle(fromPickupMode ? "取件码 · \(items.count) 件" : "选择包裹")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -134,6 +135,9 @@ private struct PickupSelectionRow: View {
                     }
                     VStack(alignment: .leading, spacing: 4) { code; brand }
                 }
+                if let summary = record.details?.summary {
+                    Text(summary).font(.caption.monospacedDigit()).foregroundStyle(ShouxiaPalette.mutedInk)
+                }
                 if showLocation {
                     Text(record.locationDisplayName)
                         .font(.caption)
@@ -160,8 +164,8 @@ private struct PickupSelectionRow: View {
     }
 
     @ViewBuilder private var brand: some View {
-        if let platform = record.platform {
-            ShouxiaBrandBadge(brand: PickupDirectory.displayLabel(for: platform))
+        if let brand = record.brandText {
+            ShouxiaBrandBadge(brand: brand)
         }
     }
 }

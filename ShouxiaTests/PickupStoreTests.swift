@@ -1,5 +1,8 @@
 import Combine
 import XCTest
+#if os(iOS)
+import UIKit
+#endif
 @testable import Shouxia
 
 final class PickupStoreTests: XCTestCase {
@@ -324,5 +327,44 @@ extension PickupStoreTests {
         XCTAssertTrue(PickupRecord.hasConfirmedSharedLocation([first, second]))
         second.locationSource = .commonDefault
         XCTAssertFalse(PickupRecord.hasConfirmedSharedLocation([first, second]))
+    }
+}
+
+extension PickupStoreTests {
+    @MainActor
+    func testTransientNoticesExpireAndIdenticalMessagesRestartTheirTimer() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let success = PickupStore(repository: repo)
+        let repeated = PickupStore(repository: repo)
+        let error = PickupStore(repository: repo)
+        let readFailure = PickupStore(repository: repo)
+        XCTAssertEqual(PickupStore.Notice.success("完成").dismissalDelay, .seconds(3))
+        XCTAssertEqual(PickupStore.Notice.neutral("重复").dismissalDelay, .seconds(3))
+        XCTAssertEqual(PickupStore.Notice.error("失败").dismissalDelay, .seconds(6))
+        XCTAssertNil(PickupStore.readFailureNotice.dismissalDelay)
+        #if os(iOS)
+        let voiceOver = UIAccessibility.isVoiceOverRunning
+        #else
+        let voiceOver = false
+        #endif
+        success.showNotice(.success("完成"))
+        repeated.showNotice(.neutral("重复"))
+        error.showNotice(.error("失败"))
+        readFailure.showNotice(PickupStore.readFailureNotice)
+        try await Task.sleep(for: .seconds(2))
+        repeated.showNotice(.neutral("重复"))
+        try await Task.sleep(for: .seconds(voiceOver ? 8.5 : 1.5))
+        XCTAssertNil(success.notice)
+        XCTAssertEqual(repeated.notice, .neutral("重复"))
+        XCTAssertEqual(error.notice, voiceOver ? nil : .error("失败"))
+        success.showNotice(.error("可关闭"))
+        success.dismissNotice()
+        XCTAssertNil(success.notice)
+        try await Task.sleep(for: .seconds(3))
+        XCTAssertNil(repeated.notice)
+        XCTAssertNil(error.notice)
+        XCTAssertEqual(readFailure.notice, PickupStore.readFailureNotice)
     }
 }

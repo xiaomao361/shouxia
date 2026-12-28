@@ -1,0 +1,33 @@
+id	channel	state	annotation
+errand-route.01	paste	valid	我取了车就走，你帮我顺路拿下：[PLACE:溪岸东街13号面馆隔壁]的码是[CODE:819046]，[PLACE@2:榕湾停车库入口小屋]那份是[CODE@2:56-719]。
+errand-route.02	paste	valid	从[PLACE:四季市场后门旧报亭]拿件报[CODE:00851]，回去经过[PLACE@2:陶然街南段钟表铺]再拿[CODE@2:J2941]那件。
+paired-lines.01	ocr	valid	待领清单\n[CODE:8139]  [CARRIER:申通快递]  [PLACE:绿湾新村3号门卫室]\n[CODE@2:5246]  [CARRIER@2:圆通]  [PLACE@2:石塘巷南口代收站]
+paired-lines.02	ocr	valid	附近包裹\n[PLACE:杏南花市北侧快递柜]（[CARRIER:顺丰]）提取号 [CODE:013299]\n[PLACE@2:晓风村2组村口药店]（[CARRIER@2:邮政]）提取号 [CODE@2:5-0-0148]
+mirrored.01	paste	valid	两个码刚好撞了，领[CARRIER:韵达]报[CODE:16508]去[PLACE:滨河路甲区文印室]；领[CARRIER@2:中通]报[CODE@2:16508]去[PLACE@2:滨河路乙区书摊]。
+mirrored.02	sms	valid	分站自提通知：【[SERVICE:丰巢]】[PLACE:桐花里北广场3号柜]，开箱码[CODE:920356]。【[SERVICE@2:菜鸟驿站]】[PLACE@2:桐花里南广场药房旁]，领件码[CODE@2:920356]。
+shared-counter.01	paste	valid	[PLACE:南湖社区西门外五金店]帮我收了[COUNT:两]份，报[CODE:00208]跟[CODE:73041]就给你，麻烦带上楼。
+shared-counter.02	ocr	valid	取货码明细\n[CODE:11-2078]、[CODE:14-3012]、[CODE:17-9504]\n统一领取窗口\n[PLACE:西栅弄青年公寓2号楼负一层]
+staggered.01	sms	valid	[PLACE:花圃路东口岗亭]有[COUNT:2]件，取货号[CODE:Z8249]和[CODE:0465]。还有[COUNT@2:1]件在[PLACE@2:印月家园9栋物业]，请出示[CODE@2:091354]。
+staggered.02	paste	valid	柜子里那个用[CODE:041796]，在[PLACE:百景苑C区儿童乐园旁柜机]。剩下的[CODE@2:8542]、[CODE@2:9150]全放[PLACE@2:百景苑西口值班室]了。
+unknown-stop.01	ocr	valid	[CODE:907842] [CARRIER:极兔]（网点未显示）\n[CODE@2:01294] [CARRIER@2:申通]（[PLACE@2:松塔街A区路口快递店]）
+unknown-stop.02	sms	valid	您有两份包裹。其一，提货口令[CODE:008231]，地址[PLACE:青石桥邮局对面车棚]。其二，提货口令[CODE@2:Q8710]，地址请查看物流详情。
+group-replace.01	paste	valid	[PLACE:松江路西侧便民站]那个[OLD:6684]已换成[CODE:6685]，而[PLACE@2:长风楼二层前台]那个还是[CODE@2:7491]。
+group-replace.02	sms	valid	包裹改送[PLACE:夏竹小区负二层柜机]，取件码保持[CODE:180651]；[PLACE@2:金丝巷园艺店]暂存的另一件凭[CODE@2:6-5836]取。
+split-forward.01	paste	valid	麻烦都取了。[CARRIER:中通]说“[CODE:44-1-306]，请来[PLACE:荷西街公交站后面文具店]取件”。[CARRIER@2:顺丰]说“[PLACE@2:水榕小区东门营业部]，领取用[CODE@2:073825]”。
+split-forward.02	paste	valid	今天有两件要领\n[PLACE:金桔里门口收件点]看[CODE:88130]\n[PLACE@2:白云大楼一层寄存处]看[CODE@2:20604]\n别忘了啊
+revoked.01	sms	valid	请删除前一条的开柜数字[OLD:701923]，再次投柜后只接受[CODE:019237]，地点[PLACE:木棉园东侧篮球场边快递柜]。
+revoked.02	paste	valid	[PLACE:钟楼后巷菜店]那个件改用[CODE:4027]取了，[OLD:2511]他们已经取消掉了。
+cross-auth.01	sms	valid	【[SERVICE:速递易]】为你保留柜中物品，开柜请输[CODE:056892]。账号安全检查另发动态密码[OTP:657811]，切勿在柜机输入。
+cross-auth.02	paste	valid	小程序身份认证刚用的[OTP:619003]。我快递的码才是[CODE:378014]，到[PLACE:诗园后门冷饮铺]报这个。
+numbers-mixed.01	ocr	valid	柜机序列号 [OTHER_CODE:7-26-0095]\n仓门 [COMPARTMENT:81]\n寄件查询号 [OTHER_CODE:T4826]\n自取密钥 [CODE:671649]\n[PLACE:塘西家园2号岗亭旁柜机]
+numbers-mixed.02	sms	valid	收件电话尾数[TAIL:1037]，单据编号[OTHER_CODE:MB9821]，请持提货号[CODE:0901]前往[PLACE:良木场北侧代收亭]。
+remains.01	sms	valid	提货码[CODE:122580]照用，变化的是领取窗口，从[OLD_PLACE:四海巷老粮站]迁到了[PLACE:四海巷口超市服务台]。
+remains.02	sms	partial	[PLACE:汀兰街门口综合柜]里有[COUNT:两]件，开箱密码分别是[CODE:307812]和[PARTIAL:30**29]，柜子编号[OTHER_CODE:HX7130]。
+order-pending.01	ocr	missing	物流自提\n业务订单 [OTHER_CODE:AX5829]\n[PLACE:枫港西区架空层寄存站]\n暂时查不到领取凭证
+order-pending.02	sms	missing	您的物品已送至[PLACE:银树园南侧柜机]。柜门序号[COMPARTMENT:23]，待开箱密码生成后通知您。
+cancelled-slip.01	sms	missing	快递被重新分拣，提货凭证[OLD:081629]现已关闭，请等候有效凭证下发。
+cancelled-slip.02	sms	negative	[OTHER_CODE:F64902]号退货已由司机收走，取件确认号[OTHER_CODE:049871]仅供查单。
+unrelated.01	sms	negative	恭喜您预约到店打印，排队凭条[OTHER_CODE:2-84-5920]，凭条仅限当日使用。
+unrelated.02	sms	negative	【[SERVICE:丰巢]】确认订阅包裹动态请填写[OTP:518073]，非本人操作请忽略。
+site-only.01	ocr	negative	快递服务网点查询\n设备 ID [OTHER_CODE:410833]\n当前排队号 [OTHER_CODE:0893]\n暂停收寄
+site-only.02	sms	negative	寄件折扣券[OTHER_CODE:7-58-6304]领取成功，快递员上门后请出示券码。

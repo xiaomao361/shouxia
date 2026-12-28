@@ -14,7 +14,7 @@ final class PickupRecognitionContractTests: XCTestCase {
         }
     }
 
-    func testConflictingAddressFieldsRequireCorrectionBeforeSelection() throws {
+    func testConflictingAddressFieldsAllowConfirmationWithoutChoosingAPlace() throws {
         for text in ["取件码1234，地址：北门驿站\n南门驿站", "取件码1234，取件地址：北门驿站\n取件地址：南门驿站"] {
             let blocks = PickupRecognitionCore().notifications(in: text)
             XCTAssertEqual(blocks.count, 1)
@@ -22,8 +22,13 @@ final class PickupRecognitionContractTests: XCTestCase {
             XCTAssertTrue(blocks[0].locationRequiresConfirmation)
             var review = PickupCandidateReview(candidates: try PickupSharedTextParser().candidates(from: text))
             let id = try XCTUnwrap(review.items.first?.id)
-            review.setSelected(true, id: id)
             XCTAssertEqual(review.selectedCount, 0)
+            review.setSelected(true, id: id)
+            let confirmed = try XCTUnwrap(review.validatedSelection().first?.candidate)
+            XCTAssertEqual(confirmed.code, "1234")
+            XCTAssertNil(confirmed.location)
+            XCTAssertTrue(confirmed.userConfirmed)
+            XCTAssertTrue(confirmed.locationRequiresConfirmation)
             try review.update(id: id, code: "1234", location: "北门驿站")
             XCTAssertEqual(try review.validatedSelection().first?.candidate.location, "北门驿站")
         }
@@ -914,7 +919,7 @@ final class PickupParserTests: XCTestCase {
         XCTAssertEqual(try review.validatedSelection().map { $0.candidate.code }, ["1111"])
     }
 
-    func testEllipsisAndBulletTruncationRequireCorrection() throws {
+    func testPossibleTruncationRequiresManualConfirmationOrCorrection() throws {
         for mark in ["…", "...", "••"] {
             let text = "【丰巢】取件码8291\(mark)，已到北门丰巢柜"
             XCTAssertThrowsError(try parser.parseAll(text, requiresLabel: true)) { error in
@@ -925,8 +930,15 @@ final class PickupParserTests: XCTestCase {
             XCTAssertFalse(candidate.shouldSelectByDefault)
             var review = PickupCandidateReview(candidates: [candidate])
             let id = try XCTUnwrap(review.items.first?.id)
-            review.setSelected(true, id: id)
             XCTAssertEqual(review.selectedCount, 0)
+            review.setSelected(true, id: id)
+            let checked = try XCTUnwrap(review.validatedSelection().first?.candidate)
+            XCTAssertEqual(checked.code, "8291")
+            XCTAssertEqual(checked.location, candidate.location)
+            XCTAssertTrue(checked.userConfirmed)
+            XCTAssertEqual(review.items.first?.candidate, candidate)
+            review.setSelected(false, id: id)
+            XCTAssertTrue(try review.validatedSelection().isEmpty)
             try review.update(id: id, code: "829146", location: "北门丰巢柜")
             XCTAssertEqual(try review.validatedSelection().first?.candidate.code, "829146")
         }

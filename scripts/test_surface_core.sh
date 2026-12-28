@@ -9,16 +9,17 @@ cat > "$test_root/Package.swift" <<'SWIFT'
 // swift-tools-version: 6.0
 import PackageDescription
 let package = Package(name: "ShouxiaSurfaceCore", platforms: [.macOS(.v14)], targets: [
-    .target(name: "Shouxia"),
-    .testTarget(name: "ShouxiaTests", dependencies: ["Shouxia"])
+    .target(name: "Shouxia", resources: [.copy("Pickup-0.1.0.sxmodel")]),
+    .testTarget(name: "ShouxiaTests", dependencies: ["Shouxia"], resources: [.copy("Shortcuts")])
 ])
 SWIFT
-for file in Shouxia/Models/PickupRecord.swift Shouxia/Models/PickupHandoffPackage.swift Shouxia/Services/PickupParser.swift Shouxia/Services/PickupRepository.swift Shouxia/Services/PickupLiveActivityController.swift Shouxia/Services/PhoneWatchSyncCoordinator.swift Shared/PickupSurfaceSnapshot.swift Shared/PickupActivitySession.swift Shared/SystemCapabilities.swift Shared/PickupImageShareQueue.swift Shared/PickupSharedTextParser.swift Shared/PickupRecognitionCore.swift Shared/WatchSync/WatchSyncModels.swift Shared/WatchSync/WatchLocalStores.swift Shared/WatchSync/WatchSyncEngines.swift Shouxia/Models/PickupShareText.swift Shouxia/Features/PickupStore.swift Shouxia/Features/Inbox/CompleteAllSlider.swift; do
+for file in Shouxia/Services/{EmbeddedPickupModel,HybridPickupRecognizer}.swift Shouxia/Models/PickupRecord.swift Shouxia/Models/PickupHandoffPackage.swift Shouxia/Services/PickupParser.swift Shouxia/Services/PickupRepository.swift Shouxia/Services/PickupLiveActivityController.swift Shouxia/Services/PhoneWatchSyncCoordinator.swift Shared/PickupSurfaceSnapshot.swift Shared/PickupActivitySession.swift Shared/SystemCapabilities.swift Shared/PickupImageShareQueue.swift Shared/PickupSharedTextParser.swift Shared/PickupRecognitionCore.swift Shared/WatchSync/WatchSyncModels.swift Shared/WatchSync/WatchLocalStores.swift Shared/WatchSync/WatchSyncEngines.swift Shouxia/Models/PickupShareText.swift Shouxia/Features/PickupStore.swift Shouxia/Features/Inbox/CompleteAllSlider.swift; do
     cp "$repo_root/$file" "$test_root/Sources/Shouxia/"
 done
 for file in PickupSurfaceTests PickupActivityTests PickupRepositoryTests PickupShareTextTests PickupStoreTests PickupImageShareTests WatchSyncTests; do
     cp "$repo_root/ShouxiaTests/$file.swift" "$test_root/Tests/ShouxiaTests/"
 done
+cp "$repo_root/scripts/pickup_bench/PickupComparison.swift" "$test_root/Tests/ShouxiaTests/"
 # Extract portable image parsing unchanged; UIKit decoding and live OCR are iOS-only.
 python3 - "$repo_root" "$test_root" <<'PYTEST'
 from pathlib import Path
@@ -38,4 +39,6 @@ share = "import Foundation\n" + share[share.index("struct HandoffShareContent"):
 (target / "Sources/Shouxia/HandoffShareContent.swift").write_text(share)
 print("Host tests exclude UIKit theme and 2 real OCR fixture tests; iOS build-for-testing checks those sources.")
 PYTEST
+cp "$repo_root"/Shouxia/Resources/Pickup-*.sxmodel "$test_root/Sources/Shouxia/"
+cp -R "$repo_root/Shouxia/Resources/Shortcuts" "$test_root/Tests/ShouxiaTests/"
 swift test --package-path "$test_root"

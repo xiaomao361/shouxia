@@ -8,7 +8,7 @@ enum PickupDirectory {
         let name: String
         let aliases: [String]
     }
-    static let version = 1
+    static let version = 2
     static let couriers: [Entry] = [
         Entry(id: "zto", name: "中通", aliases: ["中通快递", "中通"]),
         Entry(id: "yto", name: "圆通", aliases: ["圆通速递", "圆通快递", "圆通"]),
@@ -24,6 +24,7 @@ enum PickupDirectory {
     static let services: [Entry] = [
         Entry(id: "cainiao", name: "菜鸟", aliases: ["菜鸟驿站", "菜鸟"]),
         Entry(id: "fcbox", name: "丰巢", aliases: ["丰巢智能柜", "丰巢快递柜", "丰巢柜", "丰巢"]),
+        Entry(id: "huanmao", name: "欢猫智柜", aliases: ["欢猫智柜快递柜", "欢猫智柜"]),
         Entry(id: "mama", name: "妈妈驿站", aliases: ["妈妈驿站"]),
         Entry(id: "tuxi", name: "兔喜", aliases: ["兔喜生活", "兔喜驿站", "兔喜"]),
         Entry(id: "kuaibao", name: "快宝", aliases: ["快宝驿站", "快宝"]),
@@ -97,14 +98,15 @@ enum PickupIdentity {
 }
 
 enum PickupReviewIssue: String, Equatable, Hashable, Sendable {
-    case alternatives, truncated, uncertainNumbers, phoneLike, splitCode
+    case alternatives, truncated, uncertainNumbers, phoneLike, splitCode, deliveryStatus
 
     var message: String {
         switch self {
         case .alternatives: "存在备选码，请核对后只选择一个"
-        case .truncated: "取件码可能被截断，请更正后保存"
+        case .truncated: "取件码可能被截断，确认完整后可勾选"
         case .uncertainNumbers: "有多个用途不明的数字，请核对取件码后选择"
         case .phoneLike: "取件码格式与电话号码相似，请核对后选择"
+        case .deliveryStatus: "物流详情可能有旧码，已取件请取消勾选"
         case .splitCode: "取件码中间可能多了空格，请核对后选择"
         }
     }
@@ -247,17 +249,12 @@ struct PickupRecognitionCore: Sendable {
         }
     }
 
-    /// Signatures and independent pickup statements are hard context boundaries.
-    /// A newline alone is not a boundary: OCR often puts labels and values on different lines.
-    func blocks(in text: String) -> [String] {
-        let separated = text.replacingOccurrences(
-            of: #"(?<=[。；;])\s*(?=(?:您的?|你的?|包裹|快件|快递)?(?:已到|已存|已放|送至|请到|请凭))"#,
-            with: "\n", options: .regularExpression)
+    func signedSections(in text: String) -> [String] {
         // A quoted code is part of its label, not a sender signature.
         let signature = Self.regex(#"[【\[〖]([^】\]〗\n]{1,24})[】\]〗]"#)
-        var signed = separated
-        let original = separated as NSString
-        for match in signature.matches(in: separated, range: NSRange(location: 0, length: original.length)).reversed() {
+        var signed = text
+        let original = text as NSString
+        for match in signature.matches(in: text, range: NSRange(location: 0, length: original.length)).reversed() {
             let value = original.substring(with: match.range(at: 1))
             let prefix = original.substring(to: match.range.location)
             let quotedValue = Self.matches(#"^[A-Za-z0-9*×-]+$"#, in: value)
@@ -267,8 +264,19 @@ struct PickupRecognitionCore: Sendable {
                   let range = Range(match.range, in: signed) else { continue }
             signed.insert(contentsOf: "\n\u{001E}", at: range.lowerBound)
         }
+        return signed.components(separatedBy: "\u{001E}").map {
+            $0.trimmingCharacters(in: .whitespacesAndNewlines)
+        }.filter { !$0.isEmpty }
+    }
+
+    /// Signatures and independent pickup statements are hard context boundaries.
+    /// A newline alone is not a boundary: OCR often puts labels and values on different lines.
+    func blocks(in text: String) -> [String] {
+        let separated = text.replacingOccurrences(
+            of: #"(?<=[。；;])\s*(?=(?:您的?|你的?|包裹|快件|快递)?(?:已到|已存|已放|送至|请到|请凭))"#,
+            with: "\n", options: .regularExpression)
         var result: [String] = []
-        for section in signed.components(separatedBy: "\u{001E}") {
+        for section in signedSections(in: separated) {
             var current: [String] = []
             var currentHasCode = false
             var currentHasLabel = false
@@ -326,9 +334,7 @@ struct PickupRecognitionCore: Sendable {
         var observations: [Code] = []
         var issues: [AnalysisIssue] = []
         let rawToken = Self.observedToken
-        let context = ClassificationContext(numberRoles: numberRoleRanges(in: text), phones: phoneNumberRanges(in: text),
-            timestampDates: Self.regex(#"(?<![A-Za-z0-9-])[0-9]{1,2}[-/.][0-9]{1,2}(?=\s+[0-9]{1,2}[:：][0-9]{2})"#)
-                .matches(in: text, range: NSRange(location: 0, length: ns.length)).map(\.range))
+        let context = classificationContext(in: text)
         func offer(_ range: NSRange, explicit: Bool, rule: String) {
             guard !observations.contains(where: { $0.range == range }) else { return }
             observations.append(Code(value: ns.substring(with: range).uppercased(),
@@ -520,13 +526,19 @@ struct PickupRecognitionCore: Sendable {
         analyzeCodes(in: text, allowBareCode: allowBareCode).candidates
     }
 
-    private struct ClassificationContext {
+    func classificationContext(in text: String) -> ClassificationContext {
+        return ClassificationContext(numberRoles: numberRoleRanges(in: text), phones: phoneNumberRanges(in: text),
+            timestampDates: Self.regex(#"(?<![A-Za-z0-9-])[0-9]{1,2}[-/.][0-9]{1,2}(?=\s+[0-9]{1,2}[:：][0-9]{2})"#)
+                .matches(in: text, range: NSRange(location: 0, length: text.utf16.count)).map(\.range))
+    }
+
+    struct ClassificationContext {
         let numberRoles: [NSRange]
         let phones: [NSRange]
         let timestampDates: [NSRange]
     }
 
-    private func classify(_ observation: Code, in text: String, context: ClassificationContext) -> Code {
+    func classify(_ observation: Code, in text: String, context: ClassificationContext) -> Code {
         var code = observation
         let ns = text as NSString
         let after = ns.substring(from: NSMaxRange(code.range))
@@ -620,7 +632,7 @@ struct PickupRecognitionCore: Sendable {
 
     func location(in text: String) -> String? { resolveLocation(in: text).value }
 
-    private func resolveLocation(in text: String) -> (value: String?, ambiguous: Bool) {
+    func resolveLocation(in text: String) -> (value: String?, ambiguous: Bool) {
         let addressText = joiningAddressWraps(in: text)
         // Join physical OCR wraps inside a sentence; retain separate rows for address-label parsing.
         let joined = text.replacingOccurrences(of: "\n", with: "")

@@ -8,6 +8,8 @@ struct ImportPreferencesView: View {
     @State private var automaticClipboardImportEnabled: Bool
     @State private var commonPickupLocation: String
     @AppStorage("automationSetupCardHidden") private var automationSetupCardHidden = false
+    @AppStorage("automationSetupAutoHideHandled") private var automationSetupAutoHideHandled = false
+    private let automationEntry = AutomationSetupEntry.resolve()
     @State private var showsAutomationSetup = false
     @State private var validationMessage: String?
 
@@ -49,11 +51,21 @@ struct ImportPreferencesView: View {
                 Text("复制取件信息后，打开 App 自动添加。无关文字不保存；系统可能询问粘贴权限。")
             }
             Section {
-                Button("设置短信自动收码") {
-                    showsAutomationSetup = true
+                if automationEntry == .chooseSource {
+                    Button { showsAutomationSetup = true } label: {
+                        Label("短信自动收码", systemImage: "message.badge")
+                    }
+                    NavigationLink {
+                        NotificationSetupView()
+                    } label: {
+                        Label("通知自动收码", systemImage: "bell.badge")
+                    }
+                } else {
+                    Button("设置短信自动收码") { showsAutomationSetup = true }
                 }
                 if automationSetupCardHidden {
                     Button("重新显示首页设置入口") {
+                        automationSetupAutoHideHandled = true
                         automationSetupCardHidden = false
                     }
                 } else {
@@ -61,9 +73,13 @@ struct ImportPreferencesView: View {
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Text("短信自动收码")
+                Text(automationEntry.title)
             } footer: {
-                Text("隐藏首页入口不影响已配置的自动收码。")
+                if automationEntry == .chooseSource {
+                    Text("通知自动收码正在测试中。多个 App 可共用一条快捷指令。隐藏首页入口不影响自动收码。")
+                } else {
+                    Text("隐藏首页入口不影响已配置的自动收码。")
+                }
             }
         }
         .sheet(isPresented: $showsAutomationSetup) {
@@ -71,6 +87,7 @@ struct ImportPreferencesView: View {
         }
         .scrollContentBackground(.hidden)
         .background(ShouxiaBackground())
+        .transientError($validationMessage)
         .navigationTitle("导入设置")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

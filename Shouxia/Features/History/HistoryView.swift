@@ -105,7 +105,7 @@ private struct RecordRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ShouxiaLocationHeader(location: record.locationDisplayName, brand: record.platform.map { PickupDirectory.displayLabel(for: $0) },
+            ShouxiaLocationHeader(location: record.locationDisplayName, brand: record.brandText,
                                   status: record.isHandedOff ? "交给别人" : nil)
 
             Text(record.code)

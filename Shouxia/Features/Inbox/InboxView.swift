@@ -24,8 +24,9 @@ struct InboxView: View {
     @State private var isCheckingClipboard = false
     @State private var clipboardCheckRequestID = 0
 
+    private let automationEntry = AutomationSetupEntry.resolve()
     private let imageTextRecognizer = ImageTextRecognizer()
-    private let imagePickupExtractor = ImagePickupExtractor()
+    private let recognizer = HybridPickupRecognizer()
     private let imagePickupBatchMerger = ImagePickupBatchMerger()
 
     var body: some View {
@@ -174,6 +175,15 @@ struct InboxView: View {
                     .tint(ShouxiaPalette.mutedInk)
                 case .automationSetup:
                     AutomationSetupView()
+                case .notificationSetup:
+                    NavigationStack {
+                        NotificationSetupView()
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    Button("完成") { presentedSheet = nil }
+                                }
+                            }
+                    }
                 case let .imageReview(review):
                     ImageImportReviewView(
                         review: review,
@@ -256,7 +266,7 @@ struct InboxView: View {
         await store.load()
         guard store.loadState == .loaded else { return }
         await store.receiveSharedImages(defaultLocation: commonPickupLocation)
-        hideAutomationSetupAfterSMSImport()
+        hideAutomationSetupAfterFirstShortcutImport()
         clipboardCheckRequestID &+= 1
     }
 
@@ -267,6 +277,7 @@ struct InboxView: View {
     private enum PresentedSheet: Identifiable {
         case settings
         case automationSetup
+        case notificationSetup
         case handoffCompose
         case batch([PickupRecord])
         case handoffReview(PickupHandoffPackage)
@@ -279,6 +290,8 @@ struct InboxView: View {
                 "settings"
             case .automationSetup:
                 "automationSetup"
+            case .notificationSetup:
+                "notificationSetup"
             case .batch:
                 "batch"
             case .handoffCompose:
@@ -323,11 +336,14 @@ struct InboxView: View {
             importActionsLayout {
                 PasteButton(payloadType: String.self) { strings in
                     Task {
-                        await store.importText(
+                        if let candidates = await store.importText(
                             strings.joined(separator: "\n"),
                             source: .paste,
                             defaultLocation: normalizedCommonPickupLocation
-                        )
+                        ) {
+                            presentedSheet = .imageReview(ImageImportReview(candidates: candidates, imageCount: 0,
+                                                                           failedImageCount: 0, source: .paste))
+                        }
                     }
                 }
                 .controlSize(.large)
@@ -376,43 +392,58 @@ struct InboxView: View {
             : AnyLayout(HStackLayout(spacing: 10))
     }
 
-    private var automationSetupCard: some View {
-        HStack(spacing: 10) {
-            Button {
-                presentedSheet = .automationSetup
-            } label: {
-                HStack(spacing: 14) {
-                ZStack {
-                    Circle()
-                        .fill(
-                            ShouxiaPalette.warmPaper
-                        )
-                    Image(systemName: "message.badge")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(ShouxiaPalette.ink)
-                }
+    private var automationSetupLabel: some View {
+        HStack(spacing: 14) {
+            Image(systemName: automationEntry == .chooseSource ? "bolt.fill" : "message.badge")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(ShouxiaPalette.ink)
                 .frame(width: 42, height: 42)
+                .background(ShouxiaPalette.warmPaper, in: Circle())
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("短信自动收码")
+            VStack(alignment: .leading, spacing: 3) {
+                Text(automationEntry.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(ShouxiaPalette.ink)
 
-                    Text(SMSAutomationFlow.current.inboxDescription)
+                Text(automationEntry.inboxDescription)
                     .font(.caption)
                     .foregroundStyle(ShouxiaPalette.mutedInk)
-                }
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(ShouxiaPalette.softInk)
-                }
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("为自己的快递开启短信自动收码")
-            .accessibilityHint("打开适用于当前系统的短信自动收码设置说明")
+
+            Spacer(minLength: 8)
+
+            Image(systemName: automationEntry == .chooseSource ? "chevron.down" : "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(ShouxiaPalette.softInk)
+        }
+        .contentShape(Rectangle())
+    }
+
+    private var automationSetupCard: some View {
+        HStack(spacing: 10) {
+            if automationEntry == .chooseSource {
+                Menu {
+                    Button { presentedSheet = .automationSetup } label: {
+                        Label("短信自动收码", systemImage: "message.badge")
+                    }
+                    Button { presentedSheet = .notificationSetup } label: {
+                        Label("通知自动收码", systemImage: "bell.badge")
+                    }
+                } label: {
+                    automationSetupLabel
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("自动收码")
+                .accessibilityHint("选择设置短信或 App 通知自动收码")
+            } else {
+                Button { presentedSheet = .automationSetup } label: {
+                    automationSetupLabel
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("短信自动收码")
+                .accessibilityHint("打开适用于当前系统的短信自动收码设置说明")
+            }
 
             Button {
                 automationSetupCardHidden = true
@@ -423,7 +454,7 @@ struct InboxView: View {
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("隐藏短信自动收码设置入口")
+            .accessibilityLabel("隐藏首页自动收码入口")
         }
         .padding(14)
         .background(
@@ -617,7 +648,7 @@ struct InboxView: View {
         persistCompletion(record)
     }
 
-    private func hideAutomationSetupAfterSMSImport() {
+    private func hideAutomationSetupAfterFirstShortcutImport() {
         guard !ProcessInfo.processInfo.arguments.contains("-screenshot-mode"),
               !automationSetupAutoHideHandled,
               store.records.contains(where: { $0.source == .smsAutomation })
@@ -673,7 +704,7 @@ struct InboxView: View {
 
         var candidateGroups: [[ImagePickupCandidate]] = []
         var failedImageCount = 0
-        var lastRecognitionError: ImagePickupRecognitionError?
+        var lastRecognitionError: String?
 
         for (index, item) in items.enumerated() {
             guard !Task.isCancelled else { return }
@@ -685,12 +716,15 @@ struct InboxView: View {
                 try Task.checkCancellation()
                 let lines = try await imageTextRecognizer.recognize(in: data)
                 try Task.checkCancellation()
-                candidateGroups.append(try imagePickupExtractor.candidates(from: lines))
+                candidateGroups.append(try await recognizer.imageCandidates(lines))
             } catch is CancellationError {
                 return
             } catch let error as ImagePickupRecognitionError {
                 failedImageCount += 1
-                lastRecognitionError = error
+                lastRecognitionError = error.localizedDescription
+            } catch let error as PickupImportError {
+                failedImageCount += 1
+                lastRecognitionError = error.localizedDescription
             } catch {
                 failedImageCount += 1
             }
@@ -701,14 +735,14 @@ struct InboxView: View {
         guard !candidates.isEmpty else {
             store.showNotice(
                 .error(
-                    lastRecognitionError?.localizedDescription
+                    lastRecognitionError
                         ?? "图片没有识别成功，请换一张再试"
                 )
             )
             return
         }
 
-        if items.count == 1, candidates.count == 1, candidates[0].isHighConfidence {
+        if items.count == 1, candidates.count == 1, candidates[0].isHighConfidence, candidates[0].unresolvedNotificationCount == 0 {
             imageImportPhase = .saving
             await store.importImageCandidates(
                 candidates,

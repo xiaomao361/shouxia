@@ -1,0 +1,25 @@
+id	channel	state	annotation
+notice-a.01	sms	valid	【[SERVICE:菜鸟驿站]】请凭[CODE:3-11-7632]到[PLACE:滨江城北区西门店]取[CARRIER:中通]包裹，取件截止[TIME:21:30]。
+notice-b.01	sms	valid	【[CARRIER:申通]】快递已送达[PLACE:东明路45号好邻居超市]。取件码[CODE:7168]，请您及时取件。
+notice-c.01	sms	valid	【[SERVICE:丰巢]】取件码[CODE:061854]，您的[CARRIER:顺丰]快件已存至[PLACE:松江花城9号楼北侧快递柜]。
+notice-d.01	sms	valid	【[CARRIER:邮政]】请凭取件码[CODE:0632]至[PLACE:长海路邮政营业厅]领取邮件。取件时间[TIME:9:00-18:00]。
+notice-e.01	sms	valid	【[SERVICE:兔喜生活]】尾号[TAIL:4729]，您的包裹已入库，取件地址[PLACE:红星路西段文具店]，取件码[CODE:2-8136]。
+notice-f.01	sms	valid	【[CARRIER:圆通]】[PLACE:滨湖一村西街快递站]已代收，取件码[CODE:8-5-3158]，有疑问请致电[PHONE:000-0000000]。
+notice-g.01	sms	valid	【[SERVICE:妈妈驿站]】取件码[CODE:0693]。请尽快领取您在[PLACE:文昌里南门小卖部]的快件。
+notice-h.01	sms	valid	【[SERVICE:速递易]】您有一件快递待领取，请输入开箱码[CODE:483706]完成取件。
+notice-i.01	sms	valid	【[CARRIER:韵达]】快件在[PLACE:枫丹苑西门便利店]等待领取，请凭码[CODE:83-0425]提货。
+notice-j.01	sms	valid	【[SERVICE:菜鸟驿站]】[COUNT:2]件快递待领取，地址[PLACE:新江小区东门店]，取件码[CODE:4-5028]、[CODE:1-2687]。点击查看详情。
+notice-k.01	sms	valid	【[CARRIER:极兔]】快件取件码为[CODE:8205]，请于今天[TIME:20点]前到[PLACE:碧水园社区服务中心]取件。
+notice-l.01	sms	valid	【[SERVICE:丰巢]】您的包裹即将超时，取件码[CODE:718264]，取件地址：[PLACE:云溪公寓地下车库电梯旁1号柜]。
+notice-m.01	sms	negative	【[SERVICE:菜鸟驿站]】您本次登录验证码为[OTP:357210]，请勿告诉他人。
+notice-n.01	sms	negative	【[SERVICE:丰巢]】验证码是[OTP:817032]，用于验证您的身份。
+notice-o.01	sms	negative	【[CARRIER:中通]】运单尾号[WAYBILL:3587]的包裹已签收，感谢您的使用。
+notice-p.01	sms	missing	【[CARRIER:韵达]】您有包裹正在入库，手机尾号[TAIL:9157]，请等待取件短信。
+list-a.01	ocr	valid	我的包裹\n待取件 [COUNT:2]\n[CARRIER:申通]  [CODE:1057]  [PLACE:碧溪巷口文具铺]\n[CARRIER@2:圆通]  [CODE@2:4381]  [PLACE@2:西江里东门驿站]
+list-b.01	ocr	valid	快递自提\n[PLACE:文华路北门店]\n共 [COUNT:2] 个包裹\n取件码 [CODE:10-4829]、[CODE:6-0931]
+list-c.01	ocr	valid	[CARRIER:中通]　取件码 [CODE:2461]\n驿站地址　[PLACE:西南村南街水果店]\n[CARRIER@2:韵达]　取件码 [CODE@2:7205]\n驿站地址　[PLACE@2:安平里北门店]
+list-d.01	ocr	valid	包裹列表\n[PLACE:新苑二期物业前台]　[CODE:8517]\n[PLACE@2:南山街福兴超市]　[CODE@2:8517]
+list-e.01	ocr	valid	待领取（[COUNT:2]）\n[CARRIER:申通] 取件码 [CODE:9038]\n[CARRIER@2:顺丰] 取件码 [CODE@2:528476]\n柜机地址 [PLACE@2:南城公寓大堂自提柜]
+list-f.01	ocr	valid	[CARRIER:极兔] 待自提\n[CODE:3-5-2981] 复制\n取件门店 [PLACE:学林街12号店]\n查看路线
+list-g.01	ocr	negative	已签收包裹\n[CARRIER:圆通] 尾号 [WAYBILL:1841]\n签收时间 [TIME:14:37]
+list-h.01	ocr	missing	入库中\n[CARRIER:中通] 运单号 [WAYBILL:000000594625]\n取件码待生成\n网点 [PLACE:嘉福园南门驿站]

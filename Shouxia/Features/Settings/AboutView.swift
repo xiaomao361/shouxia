@@ -106,7 +106,7 @@ struct AboutView: View {
                         PrivacyRow(
                             icon: "message",
                             title: "不读取短信历史",
-                            detail: "只处理你导入的文字或快捷指令传来的短信，不读取其他 App 通知。"
+                            detail: "只处理你导入或快捷指令传来的文字，不能主动读取通知中心。"
                         )
                         PrivacyDivider()
                         PrivacyRow(

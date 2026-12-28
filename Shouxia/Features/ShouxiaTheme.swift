@@ -414,3 +414,18 @@ struct ShouxiaEmptyState: View {
         .foregroundStyle(ShouxiaPalette.mutedInk)
     }
 }
+
+
+extension View {
+    /// Local save failures should not be copied into a permanent second banner.
+    func transientError(_ message: Binding<String?>) -> some View {
+        let current = message.wrappedValue
+        return task(id: current) { @MainActor in
+            guard let current else { return }
+            do { try await Task.sleep(for: .seconds(UIAccessibility.isVoiceOverRunning ? 10 : 6)) }
+            catch { return }
+            guard !Task.isCancelled, message.wrappedValue == current else { return }
+            message.wrappedValue = nil
+        }
+    }
+}

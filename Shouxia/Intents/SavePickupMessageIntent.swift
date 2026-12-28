@@ -3,12 +3,12 @@ import Foundation
 
 struct SavePickupMessageIntent: AppIntent {
     static let title: LocalizedStringResource = "保存取件短信"
-    static let description = IntentDescription("从快捷指令接收取件短信，提取并保存取件码。")
+    static let description = IntentDescription("从快捷指令接收取件短信或通知文字，提取并保存取件码。")
     static let openAppWhenRun = false
 
     @Parameter(
         title: "短信内容",
-        description: "“收下自动收码”快捷指令提供的完整取件短信",
+        description: "快捷指令提供的完整取件信息",
         inputConnectionBehavior: .connectToPreviousIntentResult
     )
     var text: String
@@ -35,7 +35,7 @@ struct SavePickupMessageIntent: AppIntent {
             case let .added(record):
                 return .result(dialog: "已添加取件码 \(record.code)")
             case .duplicate:
-                return .result(dialog: "这条取件短信已添加")
+                return .result(dialog: "这条取件信息已添加")
             case let .batch(added, duplicateCount, _):
                 let message = added.isEmpty ? "这些取件码已添加"
                     : (duplicateCount > 0

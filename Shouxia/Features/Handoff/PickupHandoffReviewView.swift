@@ -80,6 +80,7 @@ struct PickupHandoffReviewView: View {
                 }
                 .scrollIndicators(.hidden)
             }
+            .transientError($importError)
             .navigationTitle("收下交接包")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.hidden, for: .navigationBar)

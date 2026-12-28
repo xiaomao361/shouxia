@@ -22,6 +22,7 @@ struct ImagePickupCandidate: Equatable, Hashable, Identifiable, Sendable {
     var alternativeGroup: String? = nil
     var userConfirmed = false
     var locationRequiresConfirmation = false
+    var details: PickupDetails?
 
     var id: String {
         PickupIdentity.key(code: code, location: location, platform: platform)
@@ -39,15 +40,20 @@ struct ImagePickupCandidate: Equatable, Hashable, Identifiable, Sendable {
         return parts.joined(separator: "，")
     }
 
-    // Review is an opt-out batch workflow. OCR confidence and missing location
-    // remain visible hints, not reasons to make the user select every parcel.
+    // Preselection in the review sheet never grants permission to auto-import.
+    var requiresReview: Bool {
+        reviewIssue != nil || locationRequiresConfirmation || (alternativeGroup != nil && !userConfirmed)
+    }
+
     var shouldSelectByDefault: Bool {
-        reviewIssue == nil && !locationRequiresConfirmation
-            && (alternativeGroup == nil || userConfirmed)
+        !requiresReview || (reviewIssue == .deliveryStatus && !locationRequiresConfirmation && alternativeGroup == nil)
     }
 
     var confirmationHint: String? {
-        if locationRequiresConfirmation { return "取件地点有歧义，请先点“更正”核对" }
+        if locationRequiresConfirmation {
+            if reviewIssue == .truncated { return "取件码可能被截断，确认完整后可勾选，地点将留空" }
+            return "地点有冲突，勾选后地点留空，也可点“更正”填写"
+        }
         if let reviewIssue { return reviewIssue.message }
         if confidence < 0.8 { return "文字可能不清晰，请核对取件码" }
         if !isLabelled { return "请核对取件码" }
@@ -60,6 +66,22 @@ struct ImagePickupCandidate: Equatable, Hashable, Identifiable, Sendable {
     }
 }
 
+extension PickupRecord {
+    var brandText: String? {
+        details?.brandText ?? platform.map { PickupDirectory.displayLabel(for: $0) }
+    }
+}
+
+extension ImagePickupCandidate {
+    var brandText: String? {
+        details?.brandText ?? platform.map { PickupDirectory.displayLabel(for: $0) }
+    }
+
+    var accessibilityDetails: String {
+        [brandText, details?.summary].compactMap { $0 }.joined(separator: "，")
+    }
+}
+
 /// One review model for the app and share extension. IDs survive edits; source does too.
 struct PickupCandidateReview: Sendable {
     struct Item: Identifiable, Equatable, Sendable {
@@ -67,6 +89,11 @@ struct PickupCandidateReview: Sendable {
         var candidate: ImagePickupCandidate
         let source: PickupSource
         var selected: Bool
+
+        var shareItem: PickupImageShareBatch.Item {
+            .init(code: candidate.code, location: candidate.location, platform: candidate.platform,
+                  source: source, details: candidate.details, keepLocationEmpty: candidate.locationRequiresConfirmation)
+        }
     }
     private(set) var items: [Item]
 
@@ -81,33 +108,27 @@ struct PickupCandidateReview: Sendable {
 
     mutating func setSelected(_ selected: Bool, id: UUID) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }
-        // A truncated token isn't a usable code until the user replaces it.
-        guard !selected || (items[index].candidate.reviewIssue != .truncated && !items[index].candidate.locationRequiresConfirmation) else { return }
         if selected, let group = items[index].candidate.alternativeGroup {
             for other in items.indices where other != index && items[other].candidate.alternativeGroup == group {
                 items[other].selected = false
             }
         }
         items[index].selected = selected
-        if selected { items[index].candidate.userConfirmed = true }
     }
 
     mutating func update(id: UUID, code: String, location: String) throws {
         guard let index = items.firstIndex(where: { $0.id == id }) else { throw PickupCandidateReviewError.missingItem }
         let normalizedCode = PickupRecognitionCore.normalize(code).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let normalizedLocation = location.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard PickupRecognitionCore.validCode(normalizedCode) else { throw PickupCandidateReviewError.invalidCode }
-        guard normalizedLocation.count <= 80,
-              normalizedLocation.rangeOfCharacter(from: .controlCharacters) == nil,
-              !PickupRecognitionCore.matches(#"\d{10,}|电话|手机|快递员"#, in: normalizedLocation) else {
-            throw PickupCandidateReviewError.invalidLocation
-        }
+        try Self.validateFields(code: normalizedCode, location: normalizedLocation)
         let original = items[index].candidate
         let candidate = ImagePickupCandidate(
             code: normalizedCode, location: normalizedLocation.isEmpty ? nil : normalizedLocation,
             platform: original.platform, confidence: original.confidence, isLabelled: original.isLabelled,
             unresolvedNotificationCount: original.unresolvedNotificationCount,
-            alternativeGroup: original.alternativeGroup, userConfirmed: true)
+            alternativeGroup: original.alternativeGroup, userConfirmed: true,
+            details: normalizedCode == original.code && normalizedLocation == (original.location ?? "")
+                ? original.details : original.details?.brandsOnly)
         guard !items.contains(where: { $0.id != id && $0.selected && $0.candidate.id == candidate.id }) else {
             throw PickupCandidateReviewError.duplicateSelection
         }
@@ -116,8 +137,27 @@ struct PickupCandidateReview: Sendable {
         setSelected(true, id: id)
     }
 
+    private static func validateFields(code: String, location: String) throws {
+        guard PickupRecognitionCore.validCode(code) else { throw PickupCandidateReviewError.invalidCode }
+        guard location.count <= 80,
+              location.rangeOfCharacter(from: .controlCharacters) == nil,
+              !PickupRecognitionCore.matches(#"\d{10,}|电话|手机|快递员"#, in: location) else {
+            throw PickupCandidateReviewError.invalidLocation
+        }
+    }
+
     func validatedSelection() throws -> [Item] {
-        let selected = items.filter(\.selected)
+        var selected = items.filter(\.selected)
+        // Only an explicit submission confirms checked rows. Keep the recognition
+        // flags on the draft so cancelling or retrying never changes its defaults.
+        for index in selected.indices where selected[index].candidate.requiresReview {
+            let candidate = selected[index].candidate
+            if candidate.reviewIssue == .truncated || candidate.locationRequiresConfirmation {
+                try Self.validateFields(code: candidate.code, location: candidate.location ?? "")
+            }
+            if candidate.reviewIssue == .truncated { selected[index].candidate.reviewIssue = nil }
+            selected[index].candidate.userConfirmed = true
+        }
         try Self.validate(selected.map(\.candidate))
         return selected
     }
@@ -125,10 +165,10 @@ struct PickupCandidateReview: Sendable {
     static func validate(_ candidates: [ImagePickupCandidate]) throws {
         if !candidates.isEmpty {
             _ = try PickupImageShareBatch(items: candidates.map {
-                .init(code: $0.code, location: $0.location, platform: $0.platform)
+                .init(code: $0.code, location: $0.location, platform: $0.platform, details: $0.details)
             }).validated()
         }
-        guard !candidates.contains(where: { $0.locationRequiresConfirmation || $0.reviewIssue == .truncated || ($0.reviewIssue != nil && !$0.userConfirmed) }) else {
+        guard !candidates.contains(where: { $0.reviewIssue == .truncated || ($0.requiresReview && !$0.userConfirmed) }) else {
             throw PickupCandidateReviewError.confirmationRequired
         }
         guard Set(candidates.map(\.id)).count == candidates.count else {
@@ -265,26 +305,11 @@ struct ImagePickupExtractor: Sendable {
     func candidates(from lines: [RecognizedTextLine]) throws -> [ImagePickupCandidate] {
         guard !lines.isEmpty else { throw ImagePickupRecognitionError.noText }
         let core = PickupRecognitionCore()
-        // Preserve real spatial gaps as hard boundaries. Zero-height test/legacy rows
-        // use semantic boundaries only; a fixed number of neighboring rows isn't evidence.
-        var groups: [[RecognizedTextLine]] = [[]]
-        for line in notificationRows(in: lines) {
-            // A fresh courier/tracking header after a pickup code starts a new card.
-            if courierHeader(in: line.text) != nil,
-               groups.last?.contains(where: { PickupRecognitionCore.matches(PickupRecognitionCore.label, in: $0.text) }) == true {
-                groups.append([])
-            }
-            if let previous = groups.last?.last,
-               line.height > 0, previous.height > 0,
-               abs(previous.midY - line.midY) > max(previous.height, line.height) * 3 {
-                groups.append([])
-            }
-            groups[groups.count - 1].append(line)
-        }
+        let groups = cardGroups(from: lines)
         var candidates: [ImagePickupCandidate] = []
         var unresolvedCount = 0
         for group in groups {
-            let text = addressRows(in: pickupCardRows(in: group)).joined(separator: "\n")
+            let text = cardText(group)
             guard text.utf8.count <= 64 * 1024 else { throw PickupImportError.tooLong }
             let blocks = core.notifications(in: text)
             unresolvedCount += blocks.filter(\.unresolved).count
@@ -308,6 +333,30 @@ struct ImagePickupExtractor: Sendable {
             candidate.unresolvedNotificationCount = unresolvedCount
             return candidate
         }
+    }
+
+    func cardGroups(from lines: [RecognizedTextLine]) -> [[RecognizedTextLine]] {
+        // Preserve real spatial gaps as hard boundaries. Zero-height test/legacy rows
+        // use semantic boundaries only; a fixed number of neighboring rows isn't evidence.
+        var groups: [[RecognizedTextLine]] = [[]]
+        for line in notificationRows(in: lines) {
+            // A fresh courier/tracking header after a pickup code starts a new card.
+            if courierHeader(in: line.text) != nil,
+               groups.last?.contains(where: { PickupRecognitionCore.matches(PickupRecognitionCore.label, in: $0.text) }) == true {
+                groups.append([])
+            }
+            if let previous = groups.last?.last,
+               line.height > 0, previous.height > 0,
+               abs(previous.midY - line.midY) > max(previous.height, line.height) * 3 {
+                groups.append([])
+            }
+            groups[groups.count - 1].append(line)
+        }
+        return groups.filter { !$0.isEmpty }
+    }
+
+    func cardText(_ group: [RecognizedTextLine]) -> String {
+        addressRows(in: pickupCardRows(in: group)).joined(separator: "\n")
     }
 
     /// Logistics status and a protected recipient address are not pickup notifications.
@@ -348,23 +397,29 @@ struct ImagePickupExtractor: Sendable {
             if let value = courierHeader(in: row.text) {
                 rows[index] = replacingText(of: row, with: value)
             }
-            guard index >= 2, row.height > 0, row.width > 0,
-                  PickupRecognitionCore.matches(PickupRecognitionCore.label, in: row.text) else { continue }
-            let detail = lines[index - 1], title = lines[index - 2]
-            guard detail.height > 0, detail.width > 0, title.height > 0, title.width > 0,
-                  title.midY > detail.midY, detail.midY > row.midY,
-                  title.midY - row.midY <= max(row.height, title.height) * 4.5,
-                  abs(title.minX - row.minX) <= row.height,
-                  abs(detail.minX - title.minX) <= max(title.height, detail.height),
-                  PickupRecognitionCore.matches(#"^[\p{Han}A-Za-z0-9（）()·-]{4,60}(?:店|驿站|代收点|快递柜)$"#, in: title.text),
-                  PickupRecognitionCore.matches(#"(?:路|街|巷|村|小区|园|区|楼).*[0-9]"#, in: detail.text),
-                  !PickupRecognitionCore.matches(#"取件|取货|包裹|收件|收货|旗舰|商品|订单|电话|地址|物流"#, in: title.text + detail.text)
-            else { continue }
+            guard let shop = alignedShopTitle(in: lines, at: index) else { continue }
             // Geometry has already established the title's field boundary.
             // Mark it explicitly so later SMS wrap joining cannot append the detail row.
-            rows[index - 2] = replacingText(of: title, with: "取件地点：" + title.text + "，")
+            rows[index - 2] = replacingText(of: lines[index - 2], with: "取件地点：" + shop + "，")
         }
         return rows
+    }
+
+    func alignedShopTitle(in lines: [RecognizedTextLine], at index: Int) -> String? {
+        let row = lines[index]
+        guard index >= 2, row.height > 0, row.width > 0,
+              PickupRecognitionCore.matches(PickupRecognitionCore.label, in: row.text) else { return nil }
+        let detail = lines[index - 1], title = lines[index - 2]
+        guard detail.height > 0, detail.width > 0, title.height > 0, title.width > 0,
+              title.midY > detail.midY, detail.midY > row.midY,
+              title.midY - row.midY <= max(row.height, title.height) * 4.5,
+              abs(title.minX - row.minX) <= row.height,
+              abs(detail.minX - title.minX) <= max(title.height, detail.height),
+              PickupRecognitionCore.matches(#"^[\p{Han}A-Za-z0-9（）()·-]{4,60}(?:店|驿站|代收点|快递柜)$"#, in: title.text),
+              PickupRecognitionCore.matches(#"(?:路|街|巷|村|小区|园|区|楼).*[0-9]"#, in: detail.text),
+              !PickupRecognitionCore.matches(#"取件|取货|包裹|收件|收货|旗舰|商品|订单|电话|地址|物流"#, in: title.text + detail.text)
+        else { return nil }
+        return title.text
     }
 
     private func courierHeader(in text: String) -> String? {

@@ -5,14 +5,17 @@ actor PickupRepository {
 
     private let fileURL: URL
     private let automaticClipboardSuppressionsURL: URL
+    private let recognizer: HybridPickupRecognizer
     private let parser: PickupParser
     private let surfacePublisher: (@Sendable (PickupSurfaceSnapshot) throws -> Void)?
     private let publishesLiveActivity: Bool
     private(set) var surfaceRefreshFailed = false
 
     init(fileURL: URL? = nil, parser: PickupParser = PickupParser(),
+         recognizer: HybridPickupRecognizer = HybridPickupRecognizer(),
          surfacePublisher: (@Sendable (PickupSurfaceSnapshot) throws -> Void)? = nil) {
         self.parser = parser
+        self.recognizer = recognizer
         self.publishesLiveActivity = fileURL == nil
         #if os(iOS)
         self.surfacePublisher = surfacePublisher ?? (fileURL == nil ? PickupSurfacePublisher.publish : nil)
@@ -47,7 +50,12 @@ actor PickupRepository {
         importBatchID: UUID? = nil,
         defaultLocation: String? = nil
     ) throws -> PickupImportResult {
-        let parsed = try parser.parseAll(text, requiresLabel: source == .smsAutomation)
+        let result = try recognizer.recognize(text, channel: source == .smsAutomation ? .automatic : .manual)
+        if source == .smsAutomation && result.status == .review {
+            return .batch(added: [], duplicateCount: 0, unresolvedCount: max(1, result.unresolved))
+        }
+        if source == .paste && result.status == .review { throw PasteReview(candidates: result.candidates) }
+        let parsed = try result.parsed(text, parser: parser)
         return try importParsedPickups(
             parsed,
             source: source,
@@ -60,7 +68,8 @@ actor PickupRepository {
         _ text: String,
         defaultLocation: String? = nil
     ) throws -> PickupImportResult? {
-        let parsed = try parser.parseAll(text, requiresLabel: true)
+        let result = try recognizer.recognize(text, channel: .automatic)
+        let parsed = try result.parsed(text, parser: parser)
         let suppressions = try loadAutomaticClipboardSuppressions()
         let allowed = parsed.filter { !suppressions.contains($0.fingerprint) }
         guard !allowed.isEmpty else { return nil }
@@ -71,8 +80,12 @@ actor PickupRepository {
         )
     }
 
+    struct PasteReview: Error {
+        let candidates: [ImagePickupCandidate]
+    }
+
     /// Reviewed fields are data, not a new SMS to parse. Validate all items before one commit.
-    func importImageCandidates(_ candidates: [ImagePickupCandidate], defaultLocation: String? = nil) throws -> PickupImportResult {
+    func importImageCandidates(_ candidates: [ImagePickupCandidate], source: PickupSource = .imageRecognition, defaultLocation: String? = nil) throws -> PickupImportResult {
         guard !candidates.isEmpty else { throw PickupImportError.missingCode }
         try PickupCandidateReview.validate(candidates)
         let parsed = candidates.map { candidate in
@@ -80,9 +93,9 @@ actor PickupRepository {
                          location: candidate.location, platform: candidate.platform,
                          fingerprint: parser.fingerprint(for: candidate.sanitizedImportText),
                          unresolvedNotificationCount: candidate.unresolvedNotificationCount,
-                         locationRequiresConfirmation: candidate.locationRequiresConfirmation)
+                         locationRequiresConfirmation: candidate.locationRequiresConfirmation, details: candidate.details)
         }
-        return try importParsedPickups(parsed, source: .imageRecognition, importBatchID: UUID(), defaultLocation: defaultLocation)
+        return try importParsedPickups(parsed, source: source, importBatchID: UUID(), defaultLocation: defaultLocation)
     }
 
     private func importParsedPickups(
@@ -141,6 +154,7 @@ actor PickupRepository {
             code: parsed.code,
             location: location,
             platform: parsed.platform,
+            details: parsed.details,
             createdAt: Date(),
             source: source,
             fingerprint: parsed.fingerprint,
@@ -208,7 +222,7 @@ actor PickupRepository {
             do {
                 let batch = try queue.read(file)
                 var records = try loadRecords()
-                let parsed = try batch.items.map { item in
+                let parsed = batch.items.map { item in
                     let identity = parser.fingerprint(for: "取件码 \(item.code)\n分享批次 \(batch.id.uuidString)\n分享条目 \(item.id)")
                     // Version-1 batches written by 1.2.7(17) used code-only retry identity.
                     // Those batches guaranteed one item per code. Preserve retry suppression
@@ -218,7 +232,8 @@ actor PickupRepository {
                         && records.contains { $0.fingerprint == legacy }
                     return ParsedPickup(rawText: item.sanitizedText, code: item.code,
                                         location: item.location, platform: item.platform,
-                                        fingerprint: legacyMatch ? legacy : identity)
+                                        fingerprint: legacyMatch ? legacy : identity,
+                                        locationRequiresConfirmation: item.keepLocationEmpty == true, details: item.details)
                 }
                 let results = zip(parsed, batch.items).map { pickup, item in
                     importParsedPickup(pickup, source: item.effectiveSource, importBatchID: batch.id,
@@ -371,6 +386,9 @@ actor PickupRepository {
         var records = try loadRecords()
         guard let index = records.firstIndex(where: { $0.id == id }) else {
             return nil
+        }
+        if records[index].code != normalizedCode || (records[index].location ?? "") != (normalizedLocation ?? "") {
+            records[index].details = records[index].details?.brandsOnly
         }
         records[index].code = normalizedCode
         records[index].location = normalizedLocation?.isEmpty == false

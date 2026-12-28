@@ -24,6 +24,43 @@ final class WatchSyncTests: XCTestCase {
 
     // MARK: - 2. Multiple Pending Records, Sorting, Status Separation & Privacy
 
+    func testReviewedConflictAndPhoneOnlyDetailsKeepWatchSnapshotCompatible() async throws {
+        let env = try TestSyncEnvironment()
+        defer { env.cleanup() }
+
+        let candidate = ImagePickupCandidate(code: "7-3-9012", location: nil, platform: "中通",
+                                             confidence: 0.96, isLabelled: true, locationRequiresConfirmation: true)
+        var review = PickupCandidateReview(candidates: [candidate])
+        XCTAssertEqual(review.selectedCount, 0)
+        review.setSelected(true, id: review.items[0].id)
+        _ = try await env.repository.importImageCandidates(
+            review.validatedSelection().map(\.candidate), defaultLocation: "常用驿站"
+        )
+        let imported = try await env.repository.records()
+        var record = try XCTUnwrap(imported.first)
+        let original = record.toWatchPickupItem()
+        record.details = PickupDetails(carrier: "中通", service: "菜鸟驿站", compartment: "0512",
+                                       schedule: .init(kind: .deadline, value: "18:30"), notificationCount: 2)
+        XCTAssertEqual(record.toWatchPickupItem(), original)
+        try env.seedRecords([record])
+        await env.startBoth(reachable: true)
+        await env.pump()
+
+        let state = await env.watchEngine.currentState()
+        let snapshot = try XCTUnwrap(state.snapshot)
+        XCTAssertEqual(snapshot.items, [original])
+        XCTAssertEqual(snapshot.statusCounts, .zero)
+        XCTAssertEqual(original.code, candidate.code)
+        XCTAssertEqual(original.brandLabel, "中通")
+        XCTAssertEqual(original.locationKey, "")
+        XCTAssertFalse(original.usesCommonLocation)
+        XCTAssertTrue(original.location.contains("地点待确认"))
+        let encoded = String(decoding: try JSONEncoder().encode(snapshot), as: UTF8.self)
+        for field in ["details", "compartment", "notificationCount", "schedule", "菜鸟驿站", "常用驿站"] {
+            XCTAssertFalse(encoded.contains(field), field)
+        }
+    }
+
     func testMultiplePendingRecordsSortFilterStatusesAndExcludePrivateFields() async throws {
         let env = try TestSyncEnvironment()
         defer { env.cleanup() }

@@ -49,8 +49,8 @@ struct PickupCodePage: View {
                             .foregroundStyle(ShouxiaPalette.mutedInk)
                     }
 
-                    if let platform = record.platform {
-                        ShouxiaBrandBadge(brand: PickupDirectory.displayLabel(for: platform))
+                    if let brand = record.brandText {
+                        ShouxiaBrandBadge(brand: brand)
                     }
 
                     if record.locationSource == .commonDefault {
@@ -62,6 +62,7 @@ struct PickupCodePage: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("取件地点，\(record.locationDisplayName)")
+            .accessibilityValue(record.brandText ?? "")
             .accessibilityHint("双击更正取件地点")
 
             Spacer(minLength: 24)
@@ -92,6 +93,14 @@ struct PickupCodePage: View {
             .frame(maxWidth: .infinity)
 
             Spacer(minLength: 24)
+
+            if let summary = record.details?.summary {
+                Text(summary)
+                    .font(.subheadline.weight(.medium).monospacedDigit())
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(ShouxiaPalette.ink)
+                    .padding(.bottom, 10)
+            }
 
             Label("请核对地点后出示", systemImage: "shippingbox")
                 .font(.caption.weight(.medium))

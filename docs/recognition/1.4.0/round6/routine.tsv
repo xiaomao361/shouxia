@@ -1,0 +1,41 @@
+id	channel	state	annotation
+parcel-table.01	ocr	valid	待取件列表\n快递公司  取件码  取件地点\n[CARRIER:中通]  [CODE:7518]  [PLACE:天河苑北门便利店]\n[CARRIER@2:圆通]  [CODE@2:0602]  [PLACE@2:吉祥路代收点]
+parcel-table.02	ocr	valid	待取件列表\n快递公司  取件码  取件地点\n[CARRIER:韵达]  [CODE:7-2016]  [PLACE:西桥村超市]\n[CARRIER@2:极兔]  [CODE@2:1065]  [PLACE@2:东桥村收发室]\n[CARRIER@3:申通]  [CODE@3:8504]  [PLACE@3:南桥路文具店]
+table-location.01	ocr	valid	待取件明细\n自提点  承运商  取件码\n[PLACE:惠新里东门店]  [CARRIER:圆通]  [CODE:7524]\n[PLACE@2:惠新里西门店]  [CARRIER@2:申通]  [CODE@2:0964]
+table-location.02	ocr	valid	待取件明细\n自提点  承运商  取件码\n[PLACE:九峰路书店]  [CARRIER:极兔]  [CODE:2219]\n[PLACE@2:南城路便利店]  [CARRIER@2:中通]  [CODE@2:2219]
+table-blanks.01	ocr	valid	待领取 [COUNT:2] 件\n取件码  快递公司  网点\n[CODE:8539]  [CARRIER:申通]  [PLACE:学府路南门寄存点]\n[CODE@2:1025]  [CARRIER@2:韵达]  —
+table-blanks.02	ocr	valid	待领取 [COUNT:2] 件\n取件码  快递公司  网点\n[CODE:5291]  [CARRIER:圆通]  —\n[CODE@2:0087]  [CARRIER@2:中通]  [PLACE@2:新桂路花店]
+brief-courier.01	ocr	valid	待领快递\n[CARRIER:申通]　[CODE:0714]\n[CARRIER@2:中通]　[CODE@2:7812]　[PLACE@2:安南街口便利店]
+brief-courier.02	ocr	valid	待领快递\n[CARRIER:韵达]　[CODE:6283]　[PLACE:和兴新村门卫室]\n[CARRIER@2:极兔]　[CODE@2:7095]
+pending-short.01	ocr	valid	包裹取件码\n[CARRIER:圆通]  [CODE:0831]\n[CARRIER@2:申通]  [CODE@2:2067]\n[CARRIER@3:韵达]  [CODE@3:2473]
+pending-short.02	ocr	valid	包裹取件码\n[CARRIER:极兔]  [CODE:5-2739]\n[CARRIER@2:中通]  [CODE@2:3-8921]
+stacked-pickup.01	ocr	valid	待取件（[COUNT:2]）\n[PLACE:和兴路菜店]\n[CARRIER:申通] 取货码 [CODE:6-0352]\n[PLACE@2:云山街北门店]\n[CARRIER@2:圆通] 取货码 [CODE@2:0396]
+stacked-pickup.02	ocr	valid	待取件（[COUNT:2]）\n[PLACE:向东村小卖部]\n[CARRIER:韵达] 取货码 [CODE:9625]\n[PLACE@2:柳杨街鲜花店]\n[CARRIER@2:中通] 取货码 [CODE@2:0674]
+store-stack.01	ocr	valid	取件地址：[PLACE:万安里西门店]\n有[COUNT:3]个包裹待取\n[CODE:7402]\n[CODE:6024]\n[CODE:0935]\n一键复制
+store-stack.02	ocr	valid	取件地址：[PLACE:青林路口便利店]\n有[COUNT:2]个包裹待取\n[CODE:6-3-0094]\n[CODE:6-3-0982]\n一键复制
+grid-multistop.01	ocr	valid	[PLACE:月桂园二期西门驿站]\n取件码 [CODE:6428]、[CODE:0915]\n[PLACE@2:松林街北口超市]\n取件码 [CODE@2:8742]
+grid-multistop.02	ocr	valid	[PLACE:万家巷水果店]\n取件码 [CODE:7039]\n[PLACE@2:万家巷东口文印店]\n取件码 [CODE@2:8091]、[CODE@2:0036]
+card-copy.01	ocr	valid	[CODE:07-3-0728]\n点击复制取件码\n取件点 [PLACE:如意里南门超市]\n[CARRIER:韵达] 运单尾号 [WAYBILL:7516]
+card-copy.02	ocr	valid	[CODE:065031]\n点击复制取件码\n取件点 [PLACE:新桥大厦大堂快递柜]\n[CARRIER:顺丰] 运单尾号 [WAYBILL:1956]
+locker-slot.01	ocr	valid	[SERVICE:丰巢] 待取件\n柜机 [PLACE:湖滨苑东门自提柜]\n格口号 [COMPARTMENT:0512]\n取件码 [CODE:395780]
+locker-slot.02	ocr	valid	[SERVICE:速递易] 待取件\n柜机 [PLACE:桦林公寓一楼快递柜]\n格口号 [COMPARTMENT:2904]\n取件码 [CODE:083412]
+notice-due.01	sms	valid	【[SERVICE:菜鸟驿站]】您的[CARRIER:中通]包裹还未领取，请于[TIME:20:00]前到[PLACE:新乐里东门店]取件，取件码[CODE:5-06-7314]。
+notice-due.02	sms	valid	【[SERVICE:妈妈驿站]】您的[CARRIER:韵达]包裹还未领取，请于[TIME:21:00]前到[PLACE:阳新巷便利店]取件，取件码[CODE:0758]。
+unclaimed-pin.01	sms	valid	【[CARRIER:圆通]】您有[COUNT:1]件快递待取，取件码[CODE:0-47-3062]，取件网点[PLACE:五柳路超市]，请及时领取。
+unclaimed-pin.02	sms	valid	【[CARRIER:极兔]】您有[COUNT:1]件快递待取，取件码[CODE:8427]，取件网点[PLACE:铜山村北门店]，请及时领取。
+valid-window.01	sms	valid	【[SERVICE:丰巢]】开柜码[CODE:703918]将于[TIME:18:30]失效，请尽快至[PLACE:飞虹公寓大堂快递柜]取件。
+valid-window.02	sms	valid	【[SERVICE:速递易]】开柜码[CODE:081452]将于[TIME:19:30]失效，请尽快至[PLACE:裕丰路北口自提柜]取件。
+reroute-kept.01	sms	valid	【[SERVICE:兔喜生活]】您的包裹已转至[PLACE:常安街东口花店]，取件码仍为[CODE:3182]，请按原码领取。
+reroute-kept.02	sms	valid	【[SERVICE:菜鸟驿站]】您的包裹已转至[PLACE:天成园门卫室]，取件码仍为[CODE:9-1542]，请按原码领取。
+extended-time.01	sms	valid	【[CARRIER:申通]】保管期限已延长至[DATE:12月21日]，您的取件码[CODE:7420]继续有效，取件点[PLACE:宁安路便民店]。
+extended-time.02	sms	valid	【[CARRIER:中通]】保管期限已延长至[DATE:12月23日]，您的取件码[CODE:4-0365]继续有效，取件点[PLACE:桃园路东门店]。
+code-reminder.01	sms	valid	【[SERVICE:菜鸟驿站]】提醒您凭[CODE:08-1-2149]尽快领取[PLACE:东阳街西门书店]的[CARRIER:中通]包裹，咨询电话[PHONE:000-0000000]。
+code-reminder.02	sms	valid	【[SERVICE:快宝驿站]】提醒您凭[CODE:0578]尽快领取[PLACE:保安巷南口超市]的[CARRIER:圆通]包裹，咨询电话[PHONE:000-0000000]。
+closed-locker.01	ocr	negative	已取出\n[SERVICE:丰巢] 柜格 [COMPARTMENT:6903]\n原取件码 [OLD:620517]\n取出时间 [TIME:12:13]
+closed-locker.02	ocr	negative	已取出\n[SERVICE:速递易] 柜格 [COMPARTMENT:0134]\n原取件码 [OLD:309802]\n取出时间 [TIME:16:30]
+inbound-table.01	ocr	missing	待入库列表\n快递公司 运单尾号\n[CARRIER:申通] [WAYBILL:8175]\n[CARRIER@2:中通] [WAYBILL@2:0274]\n取件码生成中
+inbound-table.02	ocr	missing	待入库列表\n快递公司 运单尾号\n[CARRIER:极兔] [WAYBILL:2517]\n[CARRIER@2:圆通] [WAYBILL@2:9673]\n取件码生成中
+login-reminder.01	sms	negative	【[SERVICE:丰巢]】验证码[OTP:031459]，用于开通取件提醒服务，请勿转发。
+login-reminder.02	sms	negative	【[SERVICE:菜鸟驿站]】验证码[OTP:897354]，用于开通取件提醒服务，请勿转发。
+closed-due.01	sms	missing	【[SERVICE:丰巢]】开柜码[OLD:106827]已于[TIME:13:30]失效，请在小程序重新获取。
+closed-due.02	sms	missing	【[SERVICE:速递易]】开柜码[OLD:491826]已于[TIME:18:00]失效，请在小程序重新获取。

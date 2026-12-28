@@ -25,6 +25,7 @@ struct PickupImageShareReceipt: Equatable, Sendable {
 enum PickupShareFeedback {
     static func recognitionFailure(_ error: Error, isImage: Bool) -> String {
         if let error = error as? PickupImageShareError { return error.localizedDescription }
+        if let error = error as? PickupImportError { return error.localizedDescription }
         if let error = error as? PickupSharedTextParser.SharedTextError { return error.localizedDescription }
         if let error = error as? ImagePickupRecognitionError { return error.localizedDescription }
         return isImage ? "图片暂时无法读取或识别，请换一张清晰截图再试"
@@ -63,13 +64,19 @@ struct PickupImageShareBatch: Codable, Equatable, Sendable {
         let platform: String?
         /// Missing in existing image batches; these remain image-recognition records.
         let source: PickupSource?
+        let details: PickupDetails?
+        // Missing in older batches. Only a reviewed conflict skips the common location.
+        let keepLocationEmpty: Bool?
         var id: String { PickupIdentity.key(code: code, location: location, platform: platform) }
 
-        init(code: String, location: String?, platform: String?, source: PickupSource? = nil) {
+        init(code: String, location: String?, platform: String?, source: PickupSource? = nil,
+             details: PickupDetails? = nil, keepLocationEmpty: Bool = false) {
             self.code = code
             self.location = location
             self.platform = platform
             self.source = source
+            self.details = details
+            self.keepLocationEmpty = keepLocationEmpty && location == nil ? true : nil
         }
 
         var effectiveSource: PickupSource { source ?? .imageRecognition }
@@ -96,11 +103,22 @@ struct PickupImageShareBatch: Codable, Equatable, Sendable {
                   item.code.range(of: #"^[A-Z0-9]+(?:-[A-Z0-9]+){0,4}$"#, options: .regularExpression) != nil,
                   !(item.code.allSatisfy(\.isNumber) && item.code.count > 8),
                   [.imageRecognition, .sharedText].contains(item.effectiveSource),
+                  validDetails(item.details),
                   validField(item.location, limit: 80), validField(item.platform, limit: 20) else {
                 throw PickupImageShareError.invalidBatch
             }
         }
         return self
+    }
+
+    private func validDetails(_ details: PickupDetails?) -> Bool {
+        guard let details else { return true }
+        if let carrier = details.carrier, !PickupDirectory.couriers.contains(where: { $0.name == carrier }) { return false }
+        if let service = details.service, service != "速递易",
+           !PickupDirectory.services.contains(where: { $0.name == service || $0.aliases.contains(service) }) { return false }
+        if let compartment = details.compartment, !PickupDetails.validCompartment(compartment) { return false }
+        if let count = details.notificationCount, !(2...100).contains(count) { return false }
+        return details.schedule?.isValid ?? true
     }
 
     private func validField(_ value: String?, limit: Int) -> Bool {

@@ -1,0 +1,21 @@
+id	channel	state	annotation
+itinerary.01	paste	valid	今天要跑两趟，先到[PLACE:蓝泉里外街警务室旁报刊亭]报[CODE:6518]，再拿[CODE@2:0943]去[PLACE@2:禾塘小区西侧收发处]。
+itinerary.02	paste	valid	先替我领[PLACE:纸坊巷口的花坊]那份（[CODE:X-4711]），然后去[PLACE@2:玉盘路幼儿园对面小卖铺]取[CODE@2:31-801]。
+twins.01	sms	valid	同号提醒：[CARRIER:极兔]在[PLACE:北埠街口自提柜]用[CODE:8863]；[CARRIER@2:邮政]在[PLACE@2:九里桥东门车库]也用[CODE@2:8863]。
+twins.02	ocr	valid	[PLACE:静湖一区南门岗亭] / [CODE:00179] / [CARRIER:中通]\n[PLACE@2:静湖二区北门岗亭] / [CODE@2:00179] / [CARRIER@2:圆通]
+bundle.01	sms	valid	合并通知：以下取货凭证均在[PLACE:雨藤广场B2层电梯厅左侧]使用，分别为[CODE:312097]与[CODE:72-08-03]。
+bundle.02	paste	valid	[PLACE:栖竹苑小南门菜店]那儿有我的[COUNT:3]份，取件号都给你了：[CODE:8591] / [CODE:2437] / [CODE:00-812]。
+orphan.01	paste	valid	[PLACE:白帆居西侧门房]取[CODE:1168]就行。还有条[CARRIER@2:顺丰]短信只写了提货码[CODE@2:8290]，没说在哪。
+orphan.02	ocr	partial	已入柜 [PLACE:木兰坊2号楼内柜] [CODE:700428]\n待核实 [PLACE@2:望江巷北口书店] 码[PARTIAL@2:07××]
+redirect.01	sms	valid	包裹转交[PLACE:西岑路8号文具店]，请用[CODE:578931]领取。[OLD_PLACE:兰圃菜场门房]不再代收。
+redirect.02	sms	valid	误发的[OLD:405889]无法开门，正确的开柜密码是[CODE:405899]，柜子在[PLACE:鹿角里4号院负一楼]。
+across.01	ocr	valid	代收门店\n[PLACE:高槐村二组19号院\n东厢房附楼一层快递综合服务点]\n自提凭证 [CODE:28-6071]
+across.02	sms	valid	[PLACE:寒星小区12号楼南侧（原木工房）西边第三间]已代收[CARRIER:韵达]包裹，领件请提供[CODE:903241]，最晚[TIME:21时]。
+barrier.01	sms	valid	本次取件请提供[CODE:174286]，地点[PLACE:斜阳巷理发店]。切勿告知他人账户动态验证码[OTP:024168]。
+barrier.02	paste	valid	验证手机号用[OTP:888931]，包裹要凭[CODE:931865]去[PLACE:岚江花园门口水果铺]拿。
+deferred.01	sms	missing	[PLACE:飞鸥家园3号楼大堂柜]网络中断，取件号码待恢复后补送。单号后六位[WAYBILL:761844]。
+deferred.02	ocr	missing	未领取\n取件码 [PARTIAL:38**61]\n取件点 [PLACE:柳杉街旧钟楼西门]\n柜门 [COMPARTMENT:46]
+fees.01	sms	negative	余额变动通知，驿站寄存订单[OTHER_CODE:PX72804]已结清，付款验证码[OTP:233609]。
+fees.02	sms	negative	您已取消寄件服务，预约编号[OTHER_CODE:512088]。快递员不会再上门。
+access-only.01	sms	negative	门卫已登记访客，出示访客二维码或输临时密码[OTP:609517]入园。
+access-only.02	paste	negative	[OTHER_CODE:16-08-207]是今天的排队号，叫到号去办寄件手续。

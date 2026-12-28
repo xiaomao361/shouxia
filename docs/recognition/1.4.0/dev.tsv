@@ -1,0 +1,25 @@
+id	channel	state	annotation
+forward.01	paste	valid	帮忙带回来吧，去[PLACE:落星广场保安室]，快递的号是[CODE:05613]，别忘了。
+forward.02	paste	valid	顺路帮我拿快递呀，[CODE:B0-810]是领包裹用的，在[PLACE:柳溪西街花店]。
+forward.03	paste	valid	到[PLACE:麓山桥底报刊亭]帮取[COUNT:2]个件，报[CODE:3012]和[CODE:3055]，谢谢啦。
+receipt.01	ocr	valid	📦 自提信息\n[CODE:05-2-7106]\n以上为取件码\n网点名称 [PLACE:桥北四季果铺]\n物流公司 [CARRIER:申通]
+receipt.02	ocr	valid	[CODE:090817]\n长按复制取件码\n取件网点：[PLACE:青麦路11号\n大堂西侧柜机]\n运单 [WAYBILL:000000691700]
+receipt.03	ocr	valid	[CODE:Ｄ７０５]\n出示上方取货码\n[PLACE:江堤小区1栋南侧]\n营业 [TIME:8:00至20:00]
+mixed-source.01	paste	valid	登录验证码[OTP:90771]，注意保密。\n快件另附自提信息：[PLACE@2:三叶路五号院]，口令[CODE@2:001836]。
+mixed-source.02	paste	valid	[SERVICE:丰巢]取件码[CODE:021764]，地点[PLACE:百草西园中庭]。\n登录[SERVICE@2:丰巢]的验证码是[OTP@2:043712]。
+mixed-source.03	paste	partial	第一件在[PLACE:花栖路打字店]，领取编号[CODE:60173]；第二件的取件码只看得清[PARTIAL@2:19**]，在[PLACE@2:洋槐园大堂]。
+reminder.01	sms	valid	还有[COUNT:1]件没领。请尽早使用[CODE:706136]在[PLACE:柠檬街书报亭]提取快件，保管至[DATE:11月07日]。
+reminder.02	sms	valid	【[SERVICE:菜鸟驿站]】到期提醒：请出示[CODE:03-2-0137]领取寄存在[PLACE:鹿湾东门文印店]的[CARRIER:中通]包裹，电话[PHONE:000-0000-0000]。
+reminder.03	sms	valid	今天是最后保管日，携取件号[CODE:1713]到[PLACE:秋叶楼3单元门口]自提，别跑错到收货地址[ADDRESS:秋叶楼2单元1713室]。
+reissue.01	sms	valid	上条短信开柜码[OLD:626105]请丢弃。去[PLACE:蓝鲸湾南门柜机]取包裹时只认[CODE:611231]，格口[COMPARTMENT:2-11]。
+reissue.02	sms	missing	系统重发后请忽略提货码[OLD:0938]。目前有效的号码为[PARTIAL:**92]。
+reissue.03	sms	valid	取件码[CODE:0603]继续有效，原网点[OLD_PLACE:云汀二店]已停用。新的代收点是[PLACE:云汀一店]。
+pending.01	sms	missing	尾号[TAIL:0874]您好，包裹到[PLACE:海潮路快递屋]了，等机柜通电后再给您发码。
+pending.02	ocr	missing	等待生成取件码\n订单号 [OTHER_CODE:TEST7012]\n代收地址 [PLACE:晨露东区服务台]
+pending.03	sms	missing	[PLACE:冬青路10号]有快递，请刷身份证自提。收件手机后四位[TAIL:0706]。
+false-positive.01	sms	negative	【演示物流】派送异常，运单[WAYBILL:000000987123]，核对地址[ADDRESS:北湖苑6单元1602室]后重新派送。
+false-positive.02	sms	negative	[DATE:周三][TIME:10:20]快递员已接单，预约上门取件成功。寄件校验码[OTHER_CODE:041875]。
+false-positive.03	sms	negative	快递柜设备[OTHER_CODE:03-2-0481]正在维护，预计[TIME:19:00]恢复服务。
+nonparcel.01	sms	negative	自提订单已退款，原订单号[OTHER_CODE:331679]，无需到店。
+nonparcel.02	sms	negative	用[OTP:097201]验证您的取件提醒订阅，若未申请请忽略。
+nonparcel.03	ocr	negative	自助取票\n凭取票码[OTHER_CODE:208519]领取电影票\n影厅[OTHER_CODE:09]

@@ -5,6 +5,7 @@ struct ImageImportReview: Identifiable {
     let candidates: [ImagePickupCandidate]
     let imageCount: Int
     let failedImageCount: Int
+    var source: PickupSource = .imageRecognition
 }
 
 
@@ -59,7 +60,7 @@ struct ImageImportReviewView: View {
                                         ImageCandidateRow(candidate: item.candidate, isSelected: item.selected)
                                     }
                                     .buttonStyle(.plain)
-                                    .disabled(item.candidate.reviewIssue == .truncated || item.candidate.locationRequiresConfirmation || isSaving)
+                                    .disabled(isSaving)
                                     Button("更正") { editingItem = item }
                                         .disabled(isSaving)
                                         .frame(minWidth: 44, minHeight: 44)
@@ -68,7 +69,7 @@ struct ImageImportReviewView: View {
                             }
                         }
 
-                        Text("不保存原图和未选中的文字。")
+                        Text(review.source == .paste ? "只保存勾选的取件信息。" : "不保存原图和未选中的文字。")
                             .font(.caption)
                             .foregroundStyle(ShouxiaPalette.softInk)
                             .multilineTextAlignment(.center)
@@ -95,7 +96,7 @@ struct ImageImportReviewView: View {
                                 saveMessage = nil
                                 do {
                                     let selected = try candidateReview.validatedSelection().map(\.candidate)
-                                    let saved = await store.importImageCandidates(selected, defaultLocation: normalizedCommonPickupLocation)
+                                    let saved = await store.importImageCandidates(selected, source: review.source, defaultLocation: normalizedCommonPickupLocation)
                                     if saved { dismiss() }
                                     else if case let .error(message)? = store.notice { saveMessage = message }
                                     else { saveMessage = "暂时无法保存，请重试" }
@@ -123,6 +124,7 @@ struct ImageImportReviewView: View {
                 }
                 .scrollIndicators(.hidden)
             }
+            .transientError($saveMessage)
             .navigationTitle("核对取件码")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.hidden, for: .navigationBar)
@@ -149,7 +151,7 @@ struct ImageImportReviewView: View {
         if review.failedImageCount > 0 { parts.append("\(review.failedImageCount) 张图片没有识别成功，请单独核对。") }
         let unresolved = review.candidates.map(\.unresolvedNotificationCount).max() ?? 0
         if unresolved > 0 { parts.append("另有 \(unresolved) 条通知未找到明确取件码，请单独核对。") }
-        parts.append("默认选中可添加的取件码，可取消不需要的项目。")
+        parts.append("核对无误可直接勾选，需要修改时再点“更正”。")
         return parts.joined(separator: "\n")
     }
 
@@ -195,8 +197,13 @@ private struct ImageCandidateRow: View {
                     .font(.caption)
                     .foregroundStyle(ShouxiaPalette.mutedInk)
                     .fixedSize(horizontal: false, vertical: true)
-                if let brand = candidate.platform {
-                    ShouxiaBrandBadge(brand: PickupDirectory.displayLabel(for: brand))
+                if let brand = candidate.brandText {
+                    ShouxiaBrandBadge(brand: brand)
+                }
+                if let summary = candidate.details?.summary {
+                    Text(summary).font(.caption.monospacedDigit())
+                        .foregroundStyle(ShouxiaPalette.mutedInk)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -217,7 +224,7 @@ private struct ImageCandidateRow: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            "\(isSelected ? "已选择" : "未选择")，取件码 \(candidate.code)，\(candidate.location ?? "地点未识别")，\(candidate.confirmationHint ?? "")"
+            "\(isSelected ? "已选择" : "未选择")，取件码 \(candidate.code)，\(candidate.location ?? "地点未识别")，\(candidate.accessibilityDetails)，\(candidate.confirmationHint ?? "")"
         )
     }
 }

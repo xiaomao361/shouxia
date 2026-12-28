@@ -175,8 +175,113 @@ final class PickupActivityTests: XCTestCase {
             XCTAssertEqual(SMSAutomationFlow.resolve(majorVersion: version), .personalAutomation)
         }
         XCTAssertEqual(SMSAutomationFlow.resolve(majorVersion: 27), .inlineAutomation)
-        XCTAssertTrue(SMSAutomationFlow.resolve(majorVersion: 16).verification.contains("确认"))
-        XCTAssertFalse(SMSAutomationFlow.resolve(majorVersion: 27).introduction.contains("确认"))
+        XCTAssertTrue(SMSAutomationFlow.resolve(majorVersion: 16).setupInstruction.contains("确认"))
+        XCTAssertFalse(SMSAutomationFlow.resolve(majorVersion: 27).setupInstruction.contains("确认"))
+    }
+
+    func testAutomationEntryOffersOnlySupportedSources() {
+        let legacy = AutomationSetupEntry.resolve(majorVersion: 16)
+        XCTAssertEqual(legacy, .smsOnly(.confirmationRequired))
+        XCTAssertTrue(legacy.inboxDescription.contains("确认"))
+        for version in [17, 18, 26] {
+            let entry = AutomationSetupEntry.resolve(majorVersion: version)
+            XCTAssertEqual(entry, .smsOnly(.personalAutomation))
+            XCTAssertEqual(entry.title, "短信自动收码")
+            XCTAssertFalse(entry.inboxDescription.contains("通知"))
+        }
+        for version in [27, 28] {
+            let entry = AutomationSetupEntry.resolve(majorVersion: version)
+            XCTAssertEqual(entry, .chooseSource)
+            XCTAssertEqual(entry.title, "自动收码")
+            XCTAssertTrue(entry.inboxDescription.contains("短信"))
+            XCTAssertTrue(entry.inboxDescription.contains("App 通知"))
+        }
+    }
+
+    func testBundledShortcutFallbacksAndNotificationAvailability() throws {
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
+        let bundle = Bundle.main
+        #endif
+        for version in [16, 17, 18, 26, 27, 28] {
+            let flow = SMSAutomationFlow.resolve(majorVersion: version)
+            let file = try XCTUnwrap(flow.templateFile(in: bundle))
+            XCTAssertEqual(try Data(contentsOf: file).prefix(4), Data("AEA1".utf8))
+            XCTAssertEqual(NotificationShortcut.isAvailable(majorVersion: version), version >= 27)
+        }
+        let backup = try XCTUnwrap(NotificationShortcut.file(in: bundle))
+        XCTAssertEqual(backup.lastPathComponent, "收下通知收码.shortcut")
+        XCTAssertEqual(try Data(contentsOf: backup).prefix(4), Data("AEA1".utf8))
+        XCTAssertNil(bundle.url(forResource: "ShoppingApps", withExtension: "json", subdirectory: "Shortcuts"))
+        let templates = try FileManager.default.contentsOfDirectory(atPath: backup.deletingLastPathComponent().path)
+        XCTAssertEqual(templates.filter { $0.hasSuffix(".shortcut") }.sorted(), [
+            "收下自动收码.shortcut", "收下短信自动收码（多关键词）.shortcut", "收下通知收码.shortcut"
+        ].sorted())
+    }
+
+    func testNamedShortcutKeepsSignatureAndIsolatesSameNameAttempts() throws {
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
+        let bundle = Bundle.main
+        #endif
+        let template = try XCTUnwrap(NotificationShortcut.file(in: bundle))
+        let bytes = try Data(contentsOf: template)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let title = "我的提醒 · 📦 + #1 & 2"
+        let first = try NotificationShortcut.makeImportFile(named: " \(title) ", in: bundle, temporaryDirectory: root)
+        let second = try NotificationShortcut.makeImportFile(named: title, in: bundle, temporaryDirectory: root)
+        XCTAssertEqual(first.lastPathComponent, title + ".shortcut")
+        XCTAssertNotEqual(first, second)
+        for url in [template, first, second] {
+            XCTAssertEqual(try Data(contentsOf: url), bytes)
+        }
+    }
+
+    func testNotificationImportNameRejectsInvalidFilenames() throws {
+        for invalid in ["", "  ", ".", "..", ".hidden", "../x", "a/b", "a\\b", "x:y",
+                        "abc.", "a\nb", "x.SHORTCUT", String(repeating: "码", count: 83)] {
+            XCTAssertThrowsError(try NotificationShortcut.importName(invalid), invalid)
+        }
+        XCTAssertEqual(try NotificationShortcut.importName("   北门  "), "北门")
+        XCTAssertEqual(try NotificationShortcut.importName("A.B"), "A.B")
+    }
+
+    func testCustomEditorURLUsesOneEncodedNameWithoutRunning() throws {
+        XCTAssertNil(ShortcutEditor.url(named: "  "))
+        let name = "北门 + 1 & #2 ?📦"
+        let url = try XCTUnwrap(ShortcutEditor.url(named: name))
+        XCTAssertEqual(url.host, "open-shortcut")
+        XCTAssertTrue(url.absoluteString.contains("%2B"))
+        XCTAssertEqual(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+                       [URLQueryItem(name: "name", value: name)])
+    }
+
+    func testSMSTemplateAndSetupRouteMatchSystem() {
+        for version in [16, 17, 18, 26, 27, 28] {
+            let flow = SMSAutomationFlow.resolve(majorVersion: version)
+            if version >= 27 {
+                XCTAssertEqual(flow.templateName, "收下短信自动收码（多关键词）")
+                XCTAssertEqual(flow.templateURL?.absoluteString, "https://www.icloud.com/shortcuts/da183f4b6c9d478fa4523d09412639ed")
+                XCTAssertEqual(flow.settingsURL?.host, "open-shortcut")
+                XCTAssertEqual(flow.settingsURL.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems },
+                               [URLQueryItem(name: "name", value: flow.templateName)])
+                XCTAssertTrue(flow.setupInstruction.contains("关键词"))
+                XCTAssertTrue(flow.setupInstruction.contains("蓝色圆圈箭头"))
+                XCTAssertTrue(flow.setupInstruction.contains("打开“自动化”"))
+                XCTAssertEqual(flow.keywords, ["取件", "包裹", "快件", "取货", "提货", "自提", "开柜", "驿站"])
+            } else {
+                XCTAssertEqual(flow.templateName, "收下自动收码")
+                XCTAssertEqual(flow.templateURL?.absoluteString, "https://www.icloud.com/shortcuts/cd785f47a8244d32b1cf3c7c6f4dad8a")
+                XCTAssertEqual(flow.settingsURL?.absoluteString, "shortcuts://")
+                XCTAssertFalse(flow.setupInstruction.contains("蓝色圆圈箭头"))
+                XCTAssertEqual(flow.setupInstruction.contains("立即运行"), version >= 17)
+                XCTAssertEqual(flow.keywords, ["取件"])
+            }
+        }
     }
 
     func testStateUsesAllPendingIncludesNewArrivalsAndAlwaysShowsCode() {

@@ -48,8 +48,8 @@ struct PickupCard: View {
                 if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
 
                 VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: 4) {
-                    if let platform = record.platform {
-                        Text(PickupDirectory.displayLabel(for: platform))
+                    if let brand = record.brandText {
+                        Text(brand)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Label { Text(record.createdAt, style: .relative) } icon: { Image(systemName: "clock") }
@@ -57,6 +57,12 @@ struct PickupCard: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(ShouxiaPalette.supportingInk)
+            }
+            if let summary = record.details?.summary {
+                Text(summary)
+                    .font(.caption.weight(.medium).monospacedDigit())
+                    .foregroundStyle(ShouxiaPalette.mutedInk)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, 14)

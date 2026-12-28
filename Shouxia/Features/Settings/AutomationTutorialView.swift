@@ -5,13 +5,21 @@ import SwiftUI
 enum AutomationTutorial: String, Identifiable {
     case smsTrigger = "sms-trigger-ios27"
     case manualCreation = "manual-creation-ios27"
+    case smsKeywords = "sms-keywords-ios27"
+    case notificationApps = "notification-apps-ios27"
 
     var id: String { rawValue }
+
+    static var isAvailableOnCurrentSystem: Bool {
+        ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 27
+    }
 
     var title: String {
         switch self {
         case .smsTrigger: "看操作演示"
         case .manualCreation: "看完整创建演示"
+        case .smsKeywords: "短信多关键词收码演示"
+        case .notificationApps: "多 App 通知收码演示"
         }
     }
 
@@ -19,6 +27,8 @@ enum AutomationTutorial: String, Identifiable {
         switch self {
         case .smsTrigger: "约 10 秒 · 离线可看"
         case .manualCreation: "约 28 秒 · 离线可看"
+        case .smsKeywords: "约 30 秒 · 离线可看"
+        case .notificationApps: "约 36 秒 · 离线可看"
         }
     }
 
@@ -26,6 +36,8 @@ enum AutomationTutorial: String, Identifiable {
         switch self {
         case .smsTrigger: "设置短信触发条件"
         case .manualCreation: "手动创建快捷指令"
+        case .smsKeywords: "设置短信自动收码"
+        case .notificationApps: "设置多 App 通知收码"
         }
     }
 
@@ -33,6 +45,24 @@ enum AutomationTutorial: String, Identifiable {
         bundle.url(
             forResource: rawValue, withExtension: fileExtension, subdirectory: "Tutorials"
         )
+    }
+}
+
+struct AutomationTutorialButton: View {
+    let tutorial: AutomationTutorial
+    var play: () -> Void
+
+    var body: some View {
+        Button(action: play) {
+            Label("视频演示", systemImage: "play.circle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(ShouxiaPalette.accentInk)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(tutorial.title)，\(tutorial.detail)")
+        .accessibilityHint("在应用内全屏播放，可暂停、拖动和重播")
     }
 }
 
@@ -94,11 +124,11 @@ struct AutomationTutorialCard: View {
 }
 
 @MainActor
-final class AutomationTutorialPlayback: ObservableObject {
+final class AutomationTutorialPlayback: ObservableObject, Identifiable {
     let player = AVPlayer()
     @Published private(set) var failure: String?
 
-    private let tutorial: AutomationTutorial
+    let tutorial: AutomationTutorial
     private let bundle: Bundle
     private var prepared = false
     private var statusObservation: NSKeyValueObservation?
@@ -220,7 +250,7 @@ struct AutomationTutorialPlayerView: View {
                     .foregroundStyle(ShouxiaPalette.ink)
                 } else {
                     GeometryReader { proxy in
-                        // Both bundled videos are 9:16. Match the actual video
+                        // Bundled videos are 9:16. Match the actual video
                         // bounds so rounded corners don't reveal letterboxing.
                         let width = max(0, min(proxy.size.width, proxy.size.height * 9 / 16))
                         AutomationTutorialNativePlayer(player: playback.player)

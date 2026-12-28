@@ -60,6 +60,7 @@ struct PickupRecordEditView: View {
             .scrollContentBackground(.hidden)
             .background(ShouxiaBackground())
             .scrollDismissesKeyboard(.interactively)
+            .transientError($validationMessage)
             .navigationTitle("更正取件信息")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

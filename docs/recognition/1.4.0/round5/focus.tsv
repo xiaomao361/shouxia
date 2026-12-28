@@ -1,0 +1,41 @@
+id	channel	state	annotation
+depot-direct.01	sms	valid	【[CARRIER:韵达]】您的快递暂存[PLACE:和安路东口便民店]，取件码：[CODE:6-7245]，请及时取件。
+depot-direct.02	sms	valid	【[CARRIER:申通]】您的快递暂存[PLACE:向荣小区南门保安室]，取件码：[CODE:8139]，请及时取件。
+shop-id.01	sms	valid	【[SERVICE:菜鸟驿站]】[CARRIER:中通]包裹已到[PLACE:中兴街18号院西门店]，取件码[CODE:4-28-0194]，营业至[TIME:21:00]。
+shop-id.02	sms	valid	【[SERVICE:妈妈驿站]】[CARRIER:圆通]包裹已到[PLACE:百汇花园二期北门便利店]，取件码[CODE:9-1052]，营业至[TIME:20:30]。
+tower-locker.01	sms	valid	【[SERVICE:丰巢]】快件已入柜，请使用取件码[CODE:031689]前往[PLACE:和顺里3栋负一楼电梯口快递柜]取件。
+tower-locker.02	sms	valid	【[SERVICE:速递易]】快件已入柜，请使用取件码[CODE:392051]前往[PLACE:北辰大厦B座大堂2号柜]取件。
+staff-room.01	sms	valid	【[CARRIER:邮政]】您的邮件由[PLACE:天湖佳苑北门收发室]代收，请凭取件码[CODE:7013]领取。
+staff-room.02	sms	valid	【[CARRIER:邮政]】您的邮件由[PLACE:新和街道东区物业服务中心]代收，请凭取件码[CODE:0536]领取。
+branch-code.01	ocr	valid	包裹待领取\n取件地址：[PLACE:到家超市新乐路二店]\n取件码：[CODE:3-5-0619]\n营业时间 [TIME:09:00-21:00]
+branch-code.02	ocr	valid	包裹待领取\n取件地址：[PLACE:向北路88号金秋便利店]\n取件码：[CODE:0039]\n营业时间 [TIME:08:30-20:00]
+contact-after.01	sms	valid	【[CARRIER:极兔]】凭[CODE:3156]至[PLACE:和平新村东门口报刊亭]领取包裹，网点电话[PHONE:000-0000000]。
+contact-after.02	sms	valid	【[CARRIER:中通]】凭[CODE:1-2578]至[PLACE:上新路口生鲜超市]领取包裹，网点电话[PHONE:000-0000000]。
+pickup-cutoff.01	sms	valid	【[SERVICE:兔喜生活]】取件提醒：您的包裹在[PLACE:金桂苑7幢南侧快递驿站]，请于[TIME:19:30]前凭[CODE:2750]取件。
+pickup-cutoff.02	sms	valid	【[SERVICE:快宝驿站]】取件提醒：您的包裹在[PLACE:西湖街道文化路口门店]，请于[TIME:20:00]前凭[CODE:5-11-3508]取件。
+split-card.01	ocr	valid	待取件 [CARRIER:顺丰]\n开柜码 [CODE:091062]\n柜机位置 [PLACE:星川园5号楼\n地下车库入口自提柜]\n导航
+split-card.02	ocr	valid	待取件 [CARRIER:申通]\n开柜码 [CODE:512793]\n柜机位置 [PLACE:和平广场负一层\n东区电梯旁3号柜]\n导航
+joined-storage.01	sms	valid	【[CARRIER:韵达]】快递已暂存[PLACE:天瑞路代收点]，取件码[CODE:7682]。\n【[CARRIER@2:申通]】快递已暂存[PLACE@2:向东里西门岗亭]，取件码[CODE@2:0635]。
+joined-storage.02	sms	valid	【[CARRIER:圆通]】快递已暂存[PLACE:华景社区东门便利店]，取件码[CODE:4751]。\n【[CARRIER@2:中通]】快递已暂存[PLACE@2:华景社区南门驿站]，取件码[CODE@2:4751]。
+counter-batch.01	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:新月里二期东门店]有[COUNT:2]件包裹待取，取件码为[CODE:7-1823]和[CODE:3-7062]。
+counter-batch.02	sms	valid	【[SERVICE:妈妈驿站]】[PLACE:和美路西侧超市]有[COUNT:2]件包裹待取，取件码为[CODE:8503]和[CODE:2946]。
+collected-note.01	sms	negative	【[SERVICE:丰巢]】取件码[OLD:195072]对应的快件已于[TIME:18:32]取出，感谢使用。
+collected-note.02	sms	negative	【[SERVICE:速递易]】取件码[OLD:508612]对应的快件已于[TIME:09:01]取出，感谢使用。
+return-closed.01	sms	negative	【[CARRIER:申通]】您的快件已退回，原取件码[OLD:8072]不再有效，请联系商家。
+return-closed.02	sms	negative	【[CARRIER:中通]】您的快件已退回，原取件码[OLD:3-0153]不再有效，请联系商家。
+pending-recode.01	sms	missing	【[SERVICE:丰巢]】原开柜码[OLD:304788]已停用，新开柜码将通过短信发送。
+pending-recode.02	sms	missing	【[SERVICE:速递易]】原开柜码[OLD:019307]已停用，新开柜码将通过短信发送。
+void-card.01	ocr	negative	包裹详情\n已取件\n取件码 [OLD:7-8001]（已失效）\n[CARRIER:圆通]
+void-card.02	ocr	negative	包裹详情\n已取件\n取件码 [OLD:0418]（已失效）\n[CARRIER:极兔]
+new-at-store.01	sms	valid	【[SERVICE:妈妈驿站]】[PLACE:上林路口便利店]取件码已更新，原码[OLD:2107]作废，现凭[CODE:2109]取件。
+new-at-store.02	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:新榕苑南门店]取件码已更新，原码[OLD:8-7021]作废，现凭[CODE:2-0557]取件。
+replace-last.01	sms	valid	【[SERVICE:丰巢]】请用新开柜码[CODE:809762]到[PLACE:湖畔公寓中庭快递柜]取件，原开柜码[OLD:460851]已失效。
+replace-last.02	sms	valid	【[SERVICE:速递易]】请用新开柜码[CODE:030895]到[PLACE:向阳街西口自提柜]取件，原开柜码[OLD:030894]已失效。
+locker-repeat.01	sms	valid	【[SERVICE:丰巢]】请忽略上一条短信的取件码[OLD:652182]。本次取件码[CODE:731806]，柜机地址：[PLACE:科创园A区一层大厅]。
+locker-repeat.02	sms	valid	【[SERVICE:速递易]】请忽略上一条短信的取件码[OLD:582914]。本次取件码[CODE:021504]，柜机地址：[PLACE:和宁小区北门快递柜]。
+changed-card.01	ocr	valid	取件码变更\n原取件码 [OLD:1-5920] 已作废\n新取件码 [CODE:4-8107]\n取件点 [PLACE:中和街东门超市]
+changed-card.02	ocr	valid	取件码变更\n原取件码 [OLD:5290] 已作废\n新取件码 [CODE:0130]\n取件点 [PLACE:上河村西口代收点]
+pin-renewed.01	sms	valid	【[CARRIER:申通]】您的包裹已延长保管时间，原取件码[CODE:9703]仍可使用，取件地址[PLACE:明园南门便民店]。
+pin-renewed.02	sms	valid	【[CARRIER:中通]】您的包裹已延长保管时间，原取件码[CODE:8-2714]仍可使用，取件地址[PLACE:河滨路花店]。
+store-moved.01	sms	valid	【[SERVICE:菜鸟驿站]】取件地点已变更至[PLACE:同福里北门文具店]，取件码[CODE:9-2608]保持不变。
+store-moved.02	sms	valid	【[SERVICE:妈妈驿站]】取件地点已变更至[PLACE:锦河路西口超市]，取件码[CODE:0147]保持不变。

@@ -1,10 +1,16 @@
 import Foundation
 import Combine
+#if os(iOS)
+import UIKit
+#endif
 
 @MainActor
 final class PickupStore: ObservableObject {
     @Published private(set) var records: [PickupRecord] = []
-    @Published private(set) var notice: Notice?
+    @Published private(set) var notice: Notice? {
+        didSet { scheduleNoticeDismissal() }
+    }
+    private var noticeDismissal: Task<Void, Never>?
     @Published private(set) var lastCompletion: [PickupRecord] = []
     @Published private(set) var savingCompletion = false
 
@@ -22,7 +28,7 @@ final class PickupStore: ObservableObject {
 
     var loadFailed: Bool { loadState == .failed }
 
-    static let readFailureNotice = Notice.error("暂时无法读取本地取件信息")
+    nonisolated static let readFailureNotice = Notice.error("暂时无法读取本地取件信息")
 
     private let repository: PickupRepository
     private nonisolated(unsafe) var watchSyncObserver: NSObjectProtocol?
@@ -41,6 +47,7 @@ final class PickupStore: ObservableObject {
     }
 
     deinit {
+        noticeDismissal?.cancel()
         if let watchSyncObserver {
             NotificationCenter.default.removeObserver(watchSyncObserver)
         }
@@ -92,11 +99,12 @@ final class PickupStore: ObservableObject {
         }
     }
 
+    @discardableResult
     func importText(
         _ text: String,
         source: PickupSource,
         defaultLocation: String? = nil
-    ) async {
+    ) async -> [ImagePickupCandidate]? {
         do {
             let result = try await repository.importText(
                 text,
@@ -116,11 +124,14 @@ final class PickupStore: ObservableObject {
                         : "已添加 \(added.count) 个取件码"))
             }
             if let message = result.partialMessage { notice = .error(message) }
+        } catch let review as PickupRepository.PasteReview {
+            return review.candidates
         } catch let error as PickupImportError {
             notice = .error(error.localizedDescription)
         } catch {
             notice = .error("添加失败，请重试")
         }
+        return nil
     }
 
     func receiveSharedImages(defaultLocation: String? = nil) async {
@@ -161,6 +172,12 @@ final class PickupStore: ObservableObject {
             notice = .success(added.count == 1
                 ? "已添加取件码 \(added[0].code)"
                 : "已添加 \(added.count) 个取件码")
+        } catch let error as PickupImportError where error == .ambiguousCode || error == .modelUnavailable {
+            notice = .error(error.localizedDescription)
+        } catch PickupImportError.modelLength {
+            if PickupRecognitionCore.hasPickupContext(in: String(text.prefix(512))) {
+                notice = .error(PickupImportError.modelLength.localizedDescription)
+            }
         } catch is PickupImportError {
             // Automatic checks stay quiet when the clipboard is unrelated.
         } catch {
@@ -171,12 +188,13 @@ final class PickupStore: ObservableObject {
     @discardableResult
     func importImageCandidates(
         _ candidates: [ImagePickupCandidate],
+        source: PickupSource = .imageRecognition,
         defaultLocation: String? = nil
     ) async -> Bool {
         guard !candidates.isEmpty else { return false }
 
         do {
-            let result = try await repository.importImageCandidates(candidates, defaultLocation: defaultLocation)
+            let result = try await repository.importImageCandidates(candidates, source: source, defaultLocation: defaultLocation)
             let addedCodes = result.addedRecords.map(\.code)
             let duplicateCount: Int
             switch result {
@@ -210,7 +228,7 @@ final class PickupStore: ObservableObject {
             notice = .error(error.localizedDescription)
             return false
         } catch {
-            notice = .error("图片导入失败，请重试")
+            notice = .error("导入失败，请重试")
             return false
         }
     }
@@ -358,6 +376,23 @@ final class PickupStore: ObservableObject {
         }
     }
 
+    // One task per presentation, even when two consecutive messages have identical text.
+    private func scheduleNoticeDismissal() {
+        noticeDismissal?.cancel()
+        noticeDismissal = nil
+        guard let notice, let delay = notice.dismissalDelay else { return }
+        #if os(iOS)
+        let duration = UIAccessibility.isVoiceOverRunning ? max(delay, .seconds(10)) : delay
+        #else
+        let duration = delay
+        #endif
+        noticeDismissal = Task { [weak self] in
+            do { try await Task.sleep(for: duration) } catch { return }
+            guard !Task.isCancelled else { return }
+            self?.dismissNotice()
+        }
+    }
+
     func dismissNotice() {
         notice = nil
     }
@@ -367,10 +402,18 @@ final class PickupStore: ObservableObject {
         lastCompletion = []
     }
 
-    enum Notice: Equatable {
+    enum Notice: Equatable, Sendable {
         case success(String)
         case neutral(String)
         case error(String)
+
+        var dismissalDelay: Duration? {
+            guard self != PickupStore.readFailureNotice else { return nil }
+            switch self {
+            case .success, .neutral: return .seconds(3)
+            case .error: return .seconds(6)
+            }
+        }
 
         var message: String {
             switch self {

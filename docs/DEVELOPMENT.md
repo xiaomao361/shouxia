@@ -17,7 +17,7 @@ Shouxia/
   Features/            首页、取件、历史、设置、导入与交接界面
   Intents/             保存取件短信 App Intent
   Models/              取件记录与分享模型
-  Resources/           图标、隐私清单和离线教程
+  Resources/           本机模型、签名快捷指令、隐私清单与离线教程
   Services/            解析、存储、OCR 和系统展示发布
 Shared/                识别核心、分享队列、系统快照与会话模型
   WatchSync/           手表通信协议、快照、离线队列和同步引擎
@@ -28,9 +28,11 @@ ShouxiaTests/          解析、存储、分享、状态与主题测试
 scripts/               主机测试、识别回放和素材处理
 ```
 
-`PickupRecognitionCore` 负责共用识别逻辑，`PickupRepository` 负责主记录的读写与去重。分享扩展只向 App Group 接收队列写入最小字段；主应用接收后统一入库，并发布供小组件读取的快照。不同导入入口的核对策略见[识别机制](RECOGNITION.md)。
+`HybridPickupRecognizer` 负责实际导入，`PickupRecognitionCore` 提供共用校验及原规则基线，`PickupRepository` 负责主记录的读写与去重。分享扩展只向 App Group 接收队列写入最小字段；主应用接收后统一入库，并发布供小组件读取的快照。不同导入入口的核对策略见[识别机制](RECOGNITION.md)。
 
 ## 构建
+
+请从最新的 `main` 同步完整资源。内置模型只随 iPhone 主应用和分享扩展分发，无需本地训练。手表适配请先阅读 [1.4.2 联调清单](WATCH_1.4.2.md)。
 
 在仓库根目录执行无需签名的通用 iOS 构建：
 
@@ -67,9 +69,10 @@ xcodebuild build \
 
 ```sh
 bash scripts/test_surface_core.sh
+python3 scripts/test_notification_shortcut.py
 ```
 
-脚本将可移植 Swift 源码复制到临时 Swift Package，执行解析、存储、分享队列、交接、系统快照、实时活动状态、Store 和手表同步测试。它不启动模拟器、不操作设备，也不执行 UIKit 主题测试或两个可选真实图片 OCR 测试。
+第二条命令离线验证通知模板的触发器、关键词和动作，不会安装或运行快捷指令。第一条脚本将可移植 Swift 源码复制到临时 Swift Package，执行解析、存储、分享队列、交接、系统快照、实时活动状态、Store 和手表同步测试。它不启动模拟器、不操作设备，也不执行 UIKit 主题测试或两个可选真实图片 OCR 测试。
 
 ### 识别回归
 
@@ -79,7 +82,14 @@ bash scripts/test_surface_core.sh
 bash scripts/check_recognition.sh /tmp/shouxia-recognition-check
 ```
 
-该命令先运行主机测试，再编译实际 Swift 源码，对文字、自动导入、文字分享和图片标注行执行断言回放。失败返回非零退出码；输出目录包含摘要与诊断结果。
+该命令先检查[实体语料](recognition/1.4.0/README.md)和主机测试，再编译实际 Swift 源码，对文字、自动导入、文字分享和图片标注行执行断言回放。失败返回非零退出码。输出目录包含摘要与诊断结果。
+
+主机测试使用同一模型资源，覆盖真实仓库保存、疑义核对、故障注入和同批分段隔离。5,357 个历史断言固定比较原规则入口。修改混合识别后另跑三路对照，输出到新建的本机目录。见[结果与口径](recognition/1.4.0/embedded/HYBRID.md)和[1.4.1 展示回归](recognition/1.4.1/README.md)。
+
+```sh
+mkdir -p .private
+bash scripts/benchmark_pickup.sh ".private/bench-$(date +%Y%m%d-%H%M%S)"
+```
 
 单独运行断言或查看候选证据：
 

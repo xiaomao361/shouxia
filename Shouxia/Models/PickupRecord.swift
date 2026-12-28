@@ -1,11 +1,66 @@
 import Foundation
 
+/// Display-only fields. Never part of deduplication, completion or the external handoff format.
+struct PickupDetails: Codable, Hashable, Sendable {
+    enum TimeKind: String, Codable, Sendable {
+        case deadline, opening, collection
+
+        var title: String {
+            switch self {
+            case .deadline: "取件截止"
+            case .opening: "营业时间"
+            case .collection: "取件时间"
+            }
+        }
+    }
+
+    struct Schedule: Codable, Hashable, Sendable {
+        let kind: TimeKind
+        let value: String
+
+        var isValid: Bool {
+            let clock = #"(?:[01]?[0-9]|2[0-3])[:：][0-5][0-9]"#
+            let pattern = kind == .deadline ? clock : clock + #"[-至~～]"# + clock
+            return value.range(of: "^" + pattern + #"\z"#, options: .regularExpression) != nil
+        }
+    }
+
+    let carrier: String?
+    let service: String?
+    var compartment: String?
+    var schedule: Schedule?
+    var notificationCount: Int?
+
+    var brandText: String? {
+        let values = [service, carrier].compactMap { $0 }
+        return values.isEmpty ? nil : values.joined(separator: " · ")
+    }
+
+    var summary: String? {
+        let fields = [
+            compartment.map { "格口 \($0)" },
+            schedule.map { "\($0.kind.title) \($0.value)" },
+            notificationCount.map { "通知共 \($0) 件" }
+        ].compactMap { $0 }
+        return fields.isEmpty ? nil : fields.joined(separator: "  ·  ")
+    }
+
+    static func validCompartment(_ value: String) -> Bool {
+        value.range(of: #"^(?=.{1,8}\z)[A-Za-z]?[0-9]+(?:-[0-9]+)?\z"#, options: .regularExpression) != nil
+    }
+
+    var brandsOnly: Self? {
+        brandText == nil ? nil : Self(carrier: carrier, service: service)
+    }
+}
+
 struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
     let id: UUID
     let rawText: String
     var code: String
     var location: String?
     let platform: String?
+    var details: PickupDetails?
     let createdAt: Date
     let source: PickupSource
     let fingerprint: String
@@ -21,6 +76,7 @@ struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
         code: String,
         location: String?,
         platform: String?,
+        details: PickupDetails? = nil,
         createdAt: Date,
         source: PickupSource,
         fingerprint: String,
@@ -35,6 +91,7 @@ struct PickupRecord: Codable, Equatable, Identifiable, Sendable {
         self.code = code
         self.location = location
         self.platform = platform
+        self.details = details
         self.createdAt = createdAt
         self.source = source
         self.fingerprint = fingerprint
@@ -153,7 +210,7 @@ enum PickupSource: String, Codable, Sendable {
         case .paste:
             "剪贴板"
         case .smsAutomation:
-            "短信自动化"
+            "快捷指令"
         case .imageRecognition:
             "图片识别"
         case .sharedText:
@@ -194,6 +251,7 @@ struct ParsedPickup: Equatable, Sendable {
     let fingerprint: String
     var unresolvedNotificationCount = 0
     var locationRequiresConfirmation = false
+    var details: PickupDetails?
 }
 
 enum PickupImportResult: Equatable, Sendable {
@@ -216,6 +274,7 @@ enum PickupImportResult: Equatable, Sendable {
 
     var partialMessage: String? {
         guard case let .batch(added, duplicates, unresolved) = self, unresolved > 0 else { return nil }
+        if added.isEmpty && duplicates == 0 { return "取件信息需要核对，未自动添加。请在收下中粘贴通知核对。" }
         var parts: [String] = []
         if !added.isEmpty { parts.append("已添加 \(added.count) 个取件码") }
         if duplicates > 0 { parts.append("\(duplicates) 个取件码已存在") }
@@ -229,10 +288,16 @@ enum PickupImportError: LocalizedError, Equatable {
     case emptyText
     case missingCode
     case tooLong
-    case ambiguousCode
+    case ambiguousCode, rejectedCode, modelUnavailable, modelLength
 
     var errorDescription: String? {
         switch self {
+        case .rejectedCode:
+            "未找到有效的取件码，请核对通知里的完整取件码"
+        case .modelUnavailable:
+            "本机模型暂时不可用，备用规则也没有找到有效取件码"
+        case .modelLength:
+            "通知超过 512 个字符，请分段粘贴或分开截图"
         case .ambiguousCode:
             "取件码需要核对或更正，请粘贴单独的完整取件码"
         case .tooLong:

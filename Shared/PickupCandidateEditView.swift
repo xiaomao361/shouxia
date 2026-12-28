@@ -44,6 +44,7 @@ struct PickupCandidateEditView: View {
             }
             .scrollContentBackground(.hidden)
             .background(ShouxiaBackground())
+            .transientError($validationMessage)
             .navigationTitle("更正取件信息")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

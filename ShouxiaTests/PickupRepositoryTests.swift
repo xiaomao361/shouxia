@@ -2,6 +2,61 @@ import XCTest
 @testable import Shouxia
 
 final class PickupRepositoryTests: XCTestCase {
+    func testNotificationShortcutTextUsesAutomaticRecognitionAndDeduplication() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repository = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let input = "京东物流\n包裹待取\n您的快件已到北门驿站，取件码 3-2-4012"
+        let first = try await repository.importText(input, source: .smsAutomation)
+        XCTAssertEqual(first.addedRecords.map(\.code), ["3-2-4012"])
+        let repeated = try await repository.importText(input, source: .smsAutomation)
+        XCTAssertTrue(repeated.addedRecords.isEmpty)
+        do {
+            _ = try await repository.importText("京东\n\n包裹已发货，请关注物流进度", source: .smsAutomation)
+            XCTFail("No pickup code in shipping update")
+        } catch let error as PickupImportError { XCTAssertEqual(error, .missingCode) }
+        let records = try await repository.records()
+        XCTAssertEqual(records.count, 1)
+    }
+
+    func testAutomationMatchesDifferentWordingButKeepsSameCodeAtAnotherLocation() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repository = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let first = try await repository.importText(
+            "丰巢 待取件\n柜机 1号柜\n取件码 829146", source: .smsAutomation
+        )
+        let record = try XCTUnwrap(first.addedRecords.first)
+        XCTAssertEqual(record.location, "1号柜")
+        let repeated = try await repository.importText(
+            "【丰巢】\n柜机 1号柜\n取件码 829146，请及时领取。", source: .smsAutomation
+        )
+        XCTAssertEqual(repeated, .duplicate(record))
+        let another = try await repository.importText(
+            "丰巢 待取件\n柜机 2号柜\n取件码 829146", source: .smsAutomation
+        )
+        XCTAssertEqual(another.addedRecords.first?.location, "2号柜")
+        XCTAssertEqual(another.addedRecords.first?.code, record.code)
+    }
+
+    func testAutomationDoesNotMergeSameCodeWhenOneLocationIsMissing() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repository = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let first = try await repository.importText(
+            "【丰巢】取件码829146，请及时领取。", source: .smsAutomation
+        )
+        let sms = try XCTUnwrap(first.addedRecords.first)
+        XCTAssertNil(sms.location)
+        let second = try await repository.importText(
+            "丰巢 待取件\n柜机 1号柜\n取件码 829146", source: .smsAutomation
+        )
+        let notification = try XCTUnwrap(second.addedRecords.first)
+        XCTAssertEqual(notification.code, sms.code)
+        XCTAssertEqual(notification.platform, sms.platform)
+        XCTAssertEqual(notification.location, "1号柜")
+    }
+
     func testLocationConflictDoesNotBecomeAnAutomaticCommonDefault() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -601,5 +656,223 @@ final class PickupRepositoryTests: XCTestCase {
             completedAt: nil,
             archivedAt: nil
         )
+    }
+}
+
+final class HybridPickupRecognitionTests: XCTestCase {
+    private let live = HybridPickupRecognizer()
+    private let missing = HybridPickupRecognizer(load: { throw EmbeddedPickupModel.Failure.asset })
+    private let broken = HybridPickupRecognizer(load: { { _ in throw EmbeddedPickupModel.Failure.numerical } })
+    private let empty = HybridPickupRecognizer(load: { { _ in .init(entities: [], parcels: []) } })
+
+    func testNormalEmptyDoesNotResurrectRuleMatches() throws {
+        let valid = "取件码1234"
+        XCTAssertEqual(try PickupParser().parse(valid).code, "1234")
+        let result = try empty.recognize(valid, channel: .automatic)
+        XCTAssertEqual(result.route, .model)
+        XCTAssertEqual(result.status, .empty)
+        XCTAssertFalse(result.fallback)
+        for text in [
+            "【丰巢】取件码195072对应的快件已于18:32取出，感谢使用。",
+            "【速递易】取件码508612对应的快件已于09:01取出，感谢使用。",
+            "包裹详情\n已取件\n取件码 7-8001（已失效）\n圆通",
+            "包裹详情\n已取件\n取件码 0418（已失效）\n极兔"
+        ] {
+            XCTAssertNoThrow(try PickupParser().parse(text))
+            let output = try live.recognize(text, channel: .automatic)
+            XCTAssertEqual(output.route, .model)
+            XCTAssertTrue(output.candidates.isEmpty)
+            XCTAssertTrue(try broken.recognize(text, channel: .automatic).candidates.isEmpty)
+        }
+    }
+
+    func testOnlyTechnicalFailuresUseRules() throws {
+        let text = "【中通】您的包裹已到北门驿站，取件码1234"
+        for engine in [missing, broken] {
+            let output = try engine.recognize(text, channel: .automatic)
+            XCTAssertTrue(output.fallback)
+            XCTAssertEqual(output.status, .accepted)
+            XCTAssertEqual(output.candidates.first?.code, "1234")
+            XCTAssertEqual(output.candidates.first?.location, "北门驿站")
+            XCTAssertThrowsError(try engine.recognize(String(repeating: "件", count: 513) + text, channel: .manual)) {
+                XCTAssertEqual($0 as? PickupImportError, .modelLength)
+            }
+        }
+        XCTAssertEqual(try missing.recognize(text, channel: .automatic).route, .loadFailure)
+        XCTAssertEqual(try broken.recognize(text, channel: .automatic).route, .inferenceFailure)
+        let cancelled = HybridPickupRecognizer(load: { { _ in throw CancellationError() } })
+        XCTAssertThrowsError(try cancelled.recognize(text, channel: .automatic)) { XCTAssertTrue($0 is CancellationError) }
+        XCTAssertEqual(try live.recognize("【中通】包裹已到北门驿站，取件码13800138000", channel: .automatic).status, .rejected)
+    }
+
+    func testAutomaticPathsDoNotCommitUncertainOrUnrelatedNumbers() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for engine in [live, missing, broken] {
+            let file = root.appendingPathComponent("records.json")
+            let repo = PickupRepository(fileURL: file, recognizer: engine)
+            for text in ["829146", "取件码1234或5678", "取件码1234，更正为56****",
+                         "已到北门驿站，已到南门便利店，取件码1234", "【菜鸟】登录验证码583920，客服电话951966。",
+                         "取件码 010-12345678", "【丰巢】已取件，取件码1234", "取件码1234已过期",
+                         "包裹已到北门驿站，https://example.invalid/829146", "取件码12****",
+                         "包裹已到北门驿站，柜格号0812，请及时取件", "快递已到，运单尾号1234",
+                         "取件码1234" + String(repeating: "件", count: 513)] {
+                do { _ = try await repo.importText(text, source: .smsAutomation) } catch is PickupImportError {}
+                do { _ = try await repo.importAutomaticClipboardText(text) } catch is PickupImportError {}
+                XCTAssertFalse(FileManager.default.fileExists(atPath: file.path), text)
+            }
+        }
+    }
+
+    func testModelPairingAndBarePaste() async throws {
+        let result = try live.recognize("【菜鸟驿站】请凭3-11-7632到滨江城北区西门店取中通包裹，取件截止21:30。", channel: .automatic)
+        XCTAssertEqual(result.route, .model)
+        XCTAssertEqual(result.candidates.first?.platform, "中通")
+        XCTAssertEqual(result.candidates.first?.location, "滨江城北区西门店")
+        let shared = try await live.sharedCandidates("待领取（2）\n申通 取件码 9038\n顺丰 取件码 528476\n柜机地址 南城公寓大堂自提柜")
+        XCTAssertEqual(shared.map(\.location), [nil, "南城公寓大堂自提柜"])
+        let list = "包裹列表\n新苑二期物业前台　8517\n南山街福兴超市　8517"
+        let lines = list.components(separatedBy: "\n").map {
+            RecognizedTextLine(text: $0, confidence: 0.72, minX: 0, midY: 0)
+        }
+        let image = try await live.imageCandidates(lines)
+        XCTAssertEqual(image.map(\.code), ["8517", "8517"])
+        XCTAssertEqual(image.map(\.location), ["新苑二期物业前台", "南山街福兴超市"])
+        XCTAssertFalse(image.contains(where: \.isHighConfidence))
+        let bare = try empty.recognize("０５－３－１８４６", channel: .manual)
+        XCTAssertEqual(bare.route, .bare)
+        XCTAssertEqual(bare.candidates.first?.code, "05-3-1846")
+    }
+
+    @MainActor
+    func testPasteNeedsReviewBeforeWritingAndKeepsSource() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = root.appendingPathComponent("records.json")
+        let store = PickupStore(repository: PickupRepository(fileURL: file))
+        let items = await store.importText("取件码1234或5678", source: .paste)
+        var review = PickupCandidateReview(candidates: try XCTUnwrap(items))
+        XCTAssertEqual(review.selectedCount, 0)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        for item in review.items { review.setSelected(true, id: item.id) }
+        XCTAssertEqual(review.selectedCount, 1)
+        let saved = await store.importImageCandidates(try review.validatedSelection().map(\.candidate), source: .paste)
+        XCTAssertTrue(saved)
+        XCTAssertEqual(store.records.map(\.source), [.paste])
+        XCTAssertFalse(try XCTUnwrap(store.records.first).rawText.contains("或"))
+    }
+}
+
+extension HybridPickupRecognitionTests {
+    func testFailureOnOneMessageDoesNotReplayEmptySibling() throws {
+        let engine = HybridPickupRecognizer(load: { { text in
+            if text.contains("圆通") { throw EmbeddedPickupModel.Failure.numerical }
+            return .init(entities: [], parcels: [])
+        } })
+        let text = "【中通】取件码1234\n【圆通】取件码5678"
+        let output = try engine.recognize(text, channel: .automatic)
+        XCTAssertEqual(output.route, .inferenceFailure)
+        XCTAssertEqual(output.candidates.map(\.code), ["5678"])
+        XCTAssertEqual(output.unresolved, 1)
+        let records = try output.parsed(text, parser: PickupParser())
+        XCTAssertEqual(records.map(\.rawText), ["【圆通】取件码5678"])
+    }
+
+    func testClippedAndMissingPlacesDoNotCrossMessages() throws {
+        let text = "【中通快递】您有2个包裹在老六号楼（新4号楼）二单元106妈妈驿站，取货码9-4-0178、5-1-2889\n【申通】您的取件码为0394。"
+        let result = try live.recognize(text, channel: .automatic)
+        let location = "老六号楼（新4号楼）二单元106妈妈驿站"
+        XCTAssertEqual(result.candidates.map(\.location), [location, location, nil])
+        XCTAssertEqual(result.candidates.map(\.platform), ["中通", "中通", "申通"])
+    }
+}
+
+final class PickupDetailTests: XCTestCase {
+    private let engine = HybridPickupRecognizer()
+    private let message = "【菜鸟驿站】请凭3-11-7632到滨江城北区西门店取中通包裹，取件截止21:30。"
+    private let locker = "丰巢 待取件\n柜机 湖滨苑东门自提柜\n格口号 0512\n取件码 395780"
+
+    func testDetailsSurviveReloadWithoutChangingDuplicateIdentity() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = root.appendingPathComponent("records.json")
+        let repo = PickupRepository(fileURL: file)
+        let first = try await repo.importText(message, source: .smsAutomation)
+        let record = try XCTUnwrap(first.addedRecords.first)
+        XCTAssertEqual(record.platform, "中通")
+        XCTAssertEqual(record.brandText, "菜鸟驿站 · 中通")
+        XCTAssertEqual(record.details?.summary, "取件截止 21:30")
+        let reloaded = try await PickupRepository(fileURL: file).records()
+        XCTAssertEqual(reloaded, [record])
+        let duplicate = try await repo.importAutomaticClipboardText(message)
+        XCTAssertEqual(duplicate, .duplicate(record))
+        let updated = try await repo.update(id: record.id, code: "4567", location: "新取件点")
+        XCTAssertNil(updated?.details?.schedule)
+        XCTAssertEqual(updated?.platform, record.platform)
+    }
+
+    func testExplicitHoursAreNotDeadlinesAndMixedCodesDoNotBorrowFields() throws {
+        let opening = try engine.recognize("【中通】您的包裹已到北门驿站，取件码1234，营业时间09:00-18:00。", channel: .automatic)
+        XCTAssertEqual(opening.candidates.first?.details?.summary, "营业时间 09:00-18:00")
+        let collection = try engine.recognize("【邮政】请凭取件码0632至长海路邮政营业厅领取邮件。取件时间9:00-18:00。", channel: .automatic)
+        XCTAssertEqual(collection.candidates.first?.details?.summary, "取件时间 9:00-18:00")
+        let mixed = try engine.recognize("【丰巢】取件码1234、5678，格口号0512，取件截止21:30。", channel: .manual)
+        XCTAssertEqual(mixed.candidates.count, 2)
+        XCTAssertTrue(mixed.candidates.allSatisfy { $0.details?.summary == nil })
+        let batch = try engine.recognize("【菜鸟驿站】2件快递待领取，地址新江小区东门店，取件码4-5028、1-2687。点击查看详情。", channel: .automatic)
+        XCTAssertEqual(batch.candidates.map { $0.details?.notificationCount }, [2, 2])
+        let separate = try engine.recognize(message + "\n【申通】您的取件码为0394。", channel: .automatic)
+        XCTAssertEqual(separate.candidates.map { $0.details?.schedule?.value }, ["21:30", nil])
+        XCTAssertFalse(PickupDetails.Schedule(kind: .deadline, value: "26:80").isValid)
+        XCTAssertFalse(PickupDetails.Schedule(kind: .opening, value: "08:30").isValid)
+    }
+
+    func testReissuedCodeBeforeSeparateSlotStillRequiresReview() throws {
+        let text = "上条短信开柜码626105请丢弃。去蓝鲸湾南门柜机取包裹时只认611231，格口2-11。"
+        let result = try engine.recognize(text, channel: .automatic)
+        XCTAssertEqual(result.status, .review)
+        XCTAssertEqual(result.candidates.map(\.code), ["611231"])
+        XCTAssertNil(result.candidates.first?.details?.compartment)
+        XCTAssertThrowsError(try result.parsed(text, parser: PickupParser())) { error in
+            XCTAssertEqual(error as? PickupImportError, .ambiguousCode)
+        }
+    }
+
+    func testLockerSurvivesImageReviewAndSharedQueueButNotEditing() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"))
+        let lines = locker.components(separatedBy: "\n").map {
+            RecognizedTextLine(text: $0, confidence: 0.9, minX: 0, midY: 0)
+        }
+        let items = try await engine.imageCandidates(lines)
+        let item = try XCTUnwrap(items.first)
+        XCTAssertEqual(item.details?.compartment, "0512")
+        let queue = PickupImageShareQueue(directory: root.appendingPathComponent("queue"))
+        try queue.enqueue(.init(items: [.init(code: item.code, location: item.location,
+                                               platform: item.platform, source: .imageRecognition, details: item.details)]))
+        _ = try await repo.receiveSharedImages(from: queue)
+        let loaded = try await repo.records()
+        XCTAssertEqual(loaded.first?.details?.summary, "格口 0512")
+        XCTAssertFalse(try XCTUnwrap(loaded.first).rawText.contains("0512"))
+        var review = PickupCandidateReview(candidates: items)
+        let id = try XCTUnwrap(review.items.first?.id)
+        try review.update(id: id, code: item.code, location: "新地点")
+        XCTAssertNil(review.items.first?.candidate.details?.compartment)
+        let unsafe = PickupDetails(carrier: "联系电话", service: nil, compartment: "13800138000")
+        XCTAssertThrowsError(try PickupImageShareBatch(items: [
+            .init(code: item.code, location: nil, platform: nil, details: unsafe)
+        ]).validated())
+    }
+
+    func testComparisonShowsRawEntityTypesEvenWithoutParcels() async throws {
+        let trial = try await PickupComparison.Runner().compare("已签收包裹\n圆通 尾号 1841\n签收时间 14:37", channel: .list)
+        XCTAssertTrue(trial.hybrid.items.isEmpty)
+        XCTAssertEqual(trial.entities.map(\.title), ["承运商", "运单号或尾号", "时间"])
+        XCTAssertEqual(trial.entities.map(\.displayValue), ["圆通", "已隐藏", "14:37"])
+        for label in ["PHONE", "OTP", "OLD", "OTHER_CODE", "PARTIAL", "ADDRESS", "TAIL"] {
+            let entity = PickupComparison.Entity(.init(label: label, start: 0, end: 4, value: "1234"))
+            XCTAssertEqual(entity.displayValue, "已隐藏")
+        }
     }
 }

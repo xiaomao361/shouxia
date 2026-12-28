@@ -1,0 +1,397 @@
+id	channel	state	annotation
+temp-branch.01	sms	valid	【[CARRIER:邮政]】快件暂存[PLACE:和光园北门超市]，凭取件码[CODE:6142]领取。
+temp-branch.02	sms	valid	【[CARRIER:圆通]】快件暂存[PLACE:新华公寓7幢后门文具店]，凭取件码[CODE:4-6346]领取。
+temp-branch.03	sms	valid	【[CARRIER:申通]】快件暂存[PLACE:和泰社区西门门房]，凭取件码[CODE:7-27-0775]领取。
+temp-branch.04	sms	valid	【[CARRIER:中通]】快件暂存[PLACE:紫云小区北门便利店]，凭取件码[CODE:3680]领取。
+temp-branch.05	sms	valid	【[CARRIER:顺丰]】快件暂存[PLACE:天成里A座南门文印店]，凭取件码[CODE:9-5598]领取。
+temp-branch.06	sms	valid	【[CARRIER:韵达]】快件暂存[PLACE:万福园后门快递点]，凭取件码[CODE:6-92-0919]领取。
+temp-branch.07	sms	valid	【[CARRIER:极兔]】包裹暂存[PLACE:天河街大堂快递驿站]，取件码为[CODE:0983]。
+temp-branch.08	sms	valid	【[CARRIER:圆通]】包裹暂存[PLACE:阳光花园二期西侧快递点]，取件码为[CODE:4-0559]。
+temp-branch.09	sms	valid	【[CARRIER:圆通]】包裹暂存[PLACE:向南路北侧文具店]，取件码为[CODE:0-54-0018]。
+temp-branch.10	sms	valid	【[CARRIER:申通]】包裹暂存[PLACE:银杏社区东门店]，取件码为[CODE:8955]。
+temp-branch.11	sms	valid	【[CARRIER:申通]】包裹暂存[PLACE:上清小区6号楼路口快递驿站]，取件码为[CODE:3-3242]。
+temp-branch.12	sms	valid	【[CARRIER:极兔]】包裹暂存[PLACE:新民村路口门卫室]，取件码为[CODE:7-75-1632]。
+temp-branch.13	sms	valid	您的[CARRIER:邮政]包裹已暂存[PLACE:柳青花园北门保安室]，请出示取件码[CODE:9520]。
+temp-branch.14	sms	valid	您的[CARRIER:极兔]包裹已暂存[PLACE:松林里3栋南门文具店]，请出示取件码[CODE:2-6017]。
+temp-branch.15	sms	valid	您的[CARRIER:圆通]包裹已暂存[PLACE:东湖村南门外便民店]，请出示取件码[CODE:6-38-7801]。
+temp-branch.16	sms	valid	您的[CARRIER:圆通]包裹已暂存[PLACE:阳光社区北门便利店]，请出示取件码[CODE:4995]。
+temp-branch.17	sms	valid	您的[CARRIER:申通]包裹已暂存[PLACE:和平公寓18号北侧店]，请出示取件码[CODE:9-3631]。
+temp-branch.18	sms	valid	您的[CARRIER:申通]包裹已暂存[PLACE:西风新村路口门店]，请出示取件码[CODE:2-91-2994]。
+branch-date.01	sms	valid	【[SERVICE:妈妈驿站]】您的包裹已送达[PLACE:西风里路口水果店]，请于[TIME:20:00]前凭取件码[CODE:1507]自提。
+branch-date.02	sms	valid	【[SERVICE:快宝驿站]】您的包裹已送达[PLACE:紫云小区16号院北侧便民店]，请于[TIME:17:30]前凭取件码[CODE:6-5958]自提。
+branch-date.03	sms	valid	【[SERVICE:妈妈驿站]】您的包裹已送达[PLACE:西风公寓南门书店]，请于[TIME:17:30]前凭取件码[CODE:4-29-8741]自提。
+branch-date.04	sms	valid	【[SERVICE:兔喜生活]】您的包裹已送达[PLACE:向海花园大堂便利店]，请于[TIME:18:45]前凭取件码[CODE:3614]自提。
+branch-date.05	sms	valid	【[SERVICE:菜鸟驿站]】您的包裹已送达[PLACE:河西里7幢西门门卫室]，请于[TIME:20:00]前凭取件码[CODE:7-7610]自提。
+branch-date.06	sms	valid	【[SERVICE:兔喜生活]】您的包裹已送达[PLACE:上清花园东门文具店]，请于[TIME:22:00]前凭取件码[CODE:4-79-1136]自提。
+branch-date.07	sms	valid	【[SERVICE:兔喜生活]】[CARRIER:顺丰]已入库[PLACE:春江社区西侧快递点]，提货码[CODE:2189]，今日营业至[TIME:20:00]。
+branch-date.08	sms	valid	【[SERVICE:快宝驿站]】[CARRIER:顺丰]已入库[PLACE:西风公寓6号楼北侧文印店]，提货码[CODE:0-2688]，今日营业至[TIME:22:00]。
+branch-date.09	sms	valid	【[SERVICE:妈妈驿站]】[CARRIER:极兔]已入库[PLACE:松林里西侧便利店]，提货码[CODE:2-17-7365]，今日营业至[TIME:22:00]。
+branch-date.10	sms	valid	【[SERVICE:菜鸟驿站]】[CARRIER:顺丰]已入库[PLACE:玉泉花园北侧超市]，提货码[CODE:7937]，今日营业至[TIME:22:00]。
+branch-date.11	sms	valid	【[SERVICE:快宝驿站]】[CARRIER:圆通]已入库[PLACE:松月家园二期南门门房]，提货码[CODE:2-0487]，今日营业至[TIME:21:30]。
+branch-date.12	sms	valid	【[SERVICE:菜鸟驿站]】[CARRIER:申通]已入库[PLACE:天水街西门书店]，提货码[CODE:2-59-5496]，今日营业至[TIME:22:00]。
+agent-signed.01	sms	valid	【[CARRIER:顺丰]】您的包裹由[PLACE:天水小区大堂文印店]代收，取件码为[CODE:5248]。
+agent-signed.02	sms	valid	【[CARRIER:申通]】您的包裹由[PLACE:和新街3栋正门口文具店]代收，取件码为[CODE:7-3491]。
+agent-signed.03	sms	valid	【[CARRIER:极兔]】您的包裹由[PLACE:新民村南门书店]代收，取件码为[CODE:8-09-3621]。
+agent-signed.04	sms	valid	【[CARRIER:极兔]】您的包裹由[PLACE:天河里西侧快递点]代收，取件码为[CODE:4849]。
+agent-signed.05	sms	valid	【[CARRIER:邮政]】您的包裹由[PLACE:银杏街2号楼西侧快递驿站]代收，取件码为[CODE:8-5567]。
+agent-signed.06	sms	valid	【[CARRIER:申通]】您的包裹由[PLACE:中山公寓西侧超市]代收，取件码为[CODE:5-50-7736]。
+agent-signed.07	sms	valid	您的[CARRIER:中通]快递由[PLACE:新民公寓西门门店]签收，请持[CODE:1425]到店取件。
+agent-signed.08	sms	valid	您的[CARRIER:邮政]快递由[PLACE:到顺家园9栋西侧便利店]签收，请持[CODE:8-6984]到店取件。
+agent-signed.09	sms	valid	您的[CARRIER:圆通]快递由[PLACE:新民街西侧便利店]签收，请持[CODE:8-66-7535]到店取件。
+agent-signed.10	sms	valid	您的[CARRIER:圆通]快递由[PLACE:和新园西侧快递点]签收，请持[CODE:1860]到店取件。
+agent-signed.11	sms	valid	您的[CARRIER:邮政]快递由[PLACE:中南花园18号大堂收发室]签收，请持[CODE:4-2078]到店取件。
+agent-signed.12	sms	valid	您的[CARRIER:中通]快递由[PLACE:向海家园西侧书店]签收，请持[CODE:4-90-3907]到店取件。
+phone-stop.01	sms	valid	【[CARRIER:申通]】您的快件存放在[PLACE:柳青社区路口快递点]，联系电话[PHONE:000-0000000]，取件码[CODE:2684]。
+phone-stop.02	sms	valid	【[CARRIER:邮政]】您的快件存放在[PLACE:和平社区9栋西门便民店]，联系电话[PHONE:000-0000000]，取件码[CODE:3-5658]。
+phone-stop.03	sms	valid	【[CARRIER:邮政]】您的快件存放在[PLACE:金海村大堂收发室]，联系电话[PHONE:000-0000000]，取件码[CODE:9-23-2365]。
+phone-stop.04	sms	valid	【[CARRIER:申通]】您的快件存放在[PLACE:天河街北侧收发室]，联系电话[PHONE:000-0000000]，取件码[CODE:2133]。
+phone-stop.05	sms	valid	【[CARRIER:顺丰]】您的快件存放在[PLACE:中南小区3栋东门水果店]，联系电话[PHONE:000-0000000]，取件码[CODE:4-9763]。
+phone-stop.06	sms	valid	【[CARRIER:中通]】您的快件存放在[PLACE:长宁街北侧保安室]，联系电话[PHONE:000-0000000]，取件码[CODE:7-39-3146]。
+phone-stop.07	sms	valid	取件码[CODE:2321]，地址：[PLACE:金海路南门便民店]，电话：[PHONE:000-0000-0000]。
+phone-stop.08	sms	valid	取件码[CODE:8-8465]，地址：[PLACE:天成花园6号楼东门收发室]，电话：[PHONE:000-0000-0000]。
+phone-stop.09	sms	valid	取件码[CODE:4-83-1320]，地址：[PLACE:西风家园北门水果店]，电话：[PHONE:000-0000-0000]。
+phone-stop.10	sms	valid	取件码[CODE:5277]，地址：[PLACE:向西社区北门门卫室]，电话：[PHONE:000-0000-0000]。
+phone-stop.11	sms	valid	取件码[CODE:9-5021]，地址：[PLACE:长宁园2号楼西门便民店]，电话：[PHONE:000-0000-0000]。
+phone-stop.12	sms	valid	取件码[CODE:7-04-7991]，地址：[PLACE:和泰公寓东门门房]，电话：[PHONE:000-0000-0000]。
+stop-before.01	sms	valid	【[SERVICE:兔喜生活]】[PLACE:天泽路后门文印店]已代收您的[CARRIER:韵达]快递，请凭[CODE:3408]尽快领取。
+stop-before.02	sms	valid	【[SERVICE:妈妈驿站]】[PLACE:北新村3栋大堂代收点]已代收您的[CARRIER:顺丰]快递，请凭[CODE:7-7635]尽快领取。
+stop-before.03	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:青松新村南门外门卫室]已代收您的[CARRIER:极兔]快递，请凭[CODE:6-88-2061]尽快领取。
+stop-before.04	sms	valid	【[SERVICE:快宝驿站]】[PLACE:和平花园西侧代收站]已代收您的[CARRIER:邮政]快递，请凭[CODE:6912]尽快领取。
+stop-before.05	sms	valid	【[SERVICE:快宝驿站]】[PLACE:北苑街A座路口快递点]已代收您的[CARRIER:韵达]快递，请凭[CODE:0-7936]尽快领取。
+stop-before.06	sms	valid	【[SERVICE:兔喜生活]】[PLACE:和光里西侧便利店]已代收您的[CARRIER:圆通]快递，请凭[CODE:9-06-5757]尽快领取。
+stop-before.07	sms	valid	[PLACE:南园街北门便利店]到件提醒：凭取件码[CODE:1020]领取您的[CARRIER:申通]包裹。
+stop-before.08	sms	valid	[PLACE:荣华园18号南门超市]到件提醒：凭取件码[CODE:5-5042]领取您的[CARRIER:韵达]包裹。
+stop-before.09	sms	valid	[PLACE:和平花园路口文印店]到件提醒：凭取件码[CODE:3-93-5637]领取您的[CARRIER:中通]包裹。
+stop-before.10	sms	valid	[PLACE:西风家园北门代收站]到件提醒：凭取件码[CODE:4574]领取您的[CARRIER:极兔]包裹。
+stop-before.11	sms	valid	[PLACE:松月花园18号后门店]到件提醒：凭取件码[CODE:3-8238]领取您的[CARRIER:申通]包裹。
+stop-before.12	sms	valid	[PLACE:天泽里南门便利店]到件提醒：凭取件码[CODE:3-34-6648]领取您的[CARRIER:圆通]包裹。
+present-branch.01	sms	valid	【[CARRIER:顺丰]】请持取件码[CODE:4661]至[PLACE:玉泉里西门便利店]取件，营业至[TIME:17:30]。
+present-branch.02	sms	valid	【[CARRIER:极兔]】请持取件码[CODE:1-3188]至[PLACE:金海社区2号楼南门外店]取件，营业至[TIME:18:45]。
+present-branch.03	sms	valid	【[CARRIER:中通]】请持取件码[CODE:6-49-0462]至[PLACE:河西村西侧快递点]取件，营业至[TIME:20:00]。
+present-branch.04	sms	valid	【[CARRIER:中通]】请持取件码[CODE:1211]至[PLACE:向南里东门门店]取件，营业至[TIME:18:45]。
+present-branch.05	sms	valid	【[CARRIER:极兔]】请持取件码[CODE:4-6099]至[PLACE:天成路18号西门书店]取件，营业至[TIME:17:30]。
+present-branch.06	sms	valid	【[CARRIER:顺丰]】请持取件码[CODE:7-23-6383]至[PLACE:东湖街正门口便利店]取件，营业至[TIME:22:00]。
+present-branch.07	sms	valid	【[SERVICE:快宝驿站]】凭[CODE:8897]至[PLACE:玉泉小区路口快递点]取快递。请妥善保管取件码。
+present-branch.08	sms	valid	【[SERVICE:妈妈驿站]】凭[CODE:7-5724]至[PLACE:南园新村9栋路口门卫室]取快递。请妥善保管取件码。
+present-branch.09	sms	valid	【[SERVICE:兔喜生活]】凭[CODE:1-19-8934]至[PLACE:东湖新村后门收发室]取快递。请妥善保管取件码。
+present-branch.10	sms	valid	【[SERVICE:妈妈驿站]】凭[CODE:0729]至[PLACE:紫云花园北门店]取快递。请妥善保管取件码。
+present-branch.11	sms	valid	【[SERVICE:菜鸟驿站]】凭[CODE:8-8553]至[PLACE:荣华小区5单元东门书店]取快递。请妥善保管取件码。
+present-branch.12	sms	valid	【[SERVICE:菜鸟驿站]】凭[CODE:8-10-7554]至[PLACE:白石社区大堂书店]取快递。请妥善保管取件码。
+tail-station.01	sms	valid	【[CARRIER:中通]】尾号[TAIL:7964]，您的快递已送至[PLACE:玉泉园南门外文印店]，取件码[CODE:4119]。
+tail-station.02	sms	valid	【[CARRIER:申通]】尾号[TAIL:2830]，您的快递已送至[PLACE:和泰村7幢东门门卫室]，取件码[CODE:4-3547]。
+tail-station.03	sms	valid	【[CARRIER:中通]】尾号[TAIL:5359]，您的快递已送至[PLACE:青松村正门口门房]，取件码[CODE:7-60-6249]。
+tail-station.04	sms	valid	【[CARRIER:韵达]】尾号[TAIL:6269]，您的快递已送至[PLACE:长宁园南门快递驿站]，取件码[CODE:2898]。
+tail-station.05	sms	valid	【[CARRIER:申通]】尾号[TAIL:0351]，您的快递已送至[PLACE:澄江村9栋西门便利店]，取件码[CODE:6-1233]。
+tail-station.06	sms	valid	【[CARRIER:申通]】尾号[TAIL:2527]，您的快递已送至[PLACE:中山花园西侧便利店]，取件码[CODE:6-84-5491]。
+locker-branch.01	sms	valid	【[SERVICE:速递易]】您的[CARRIER:圆通]快件已放入[PLACE:松云广场A座大堂快递柜]，开柜码为[CODE:644887]，请及时领取。
+locker-branch.02	sms	valid	【[SERVICE:速递易]】您的[CARRIER:中通]快件已放入[PLACE:春晖公寓6号楼北侧取件柜]，开柜码为[CODE:212766]，请及时领取。
+locker-branch.03	sms	valid	【[SERVICE:丰巢]】您的[CARRIER:极兔]快件已放入[PLACE:阳春广场B区大堂取件柜]，开柜码为[CODE:480705]，请及时领取。
+locker-branch.04	sms	valid	【[SERVICE:丰巢]】您的[CARRIER:极兔]快件已放入[PLACE:瑞景广场A座地库入口快递柜]，开柜码为[CODE:879415]，请及时领取。
+locker-branch.05	sms	valid	【[SERVICE:丰巢]】您的[CARRIER:圆通]快件已放入[PLACE:中和花园3栋北侧自提柜]，开柜码为[CODE:055170]，请及时领取。
+locker-branch.06	sms	valid	【[SERVICE:速递易]】您的[CARRIER:申通]快件已放入[PLACE:瑞景小区西区地库入口3号快递柜]，开柜码为[CODE:785400]，请及时领取。
+locker-branch.07	sms	valid	【[SERVICE:丰巢]】快递已到[PLACE:天锦里一期门口取件柜]，请凭取件码[CODE:445606]开柜。
+locker-branch.08	sms	valid	【[SERVICE:速递易]】快递已到[PLACE:中和广场南门门口智能柜]，请凭取件码[CODE:684959]开柜。
+locker-branch.09	sms	valid	【[SERVICE:速递易]】快递已到[PLACE:嘉林苑3栋一楼东侧2号柜]，请凭取件码[CODE:049081]开柜。
+locker-branch.10	sms	valid	【[SERVICE:丰巢]】快递已到[PLACE:松云小区B区负一楼取件柜]，请凭取件码[CODE:737661]开柜。
+locker-branch.11	sms	valid	【[SERVICE:速递易]】快递已到[PLACE:松云苑南门电梯旁快递柜]，请凭取件码[CODE:747621]开柜。
+locker-branch.12	sms	valid	【[SERVICE:丰巢]】快递已到[PLACE:中和小区南门门口自提柜]，请凭取件码[CODE:336475]开柜。
+locker-lead.01	sms	valid	【[SERVICE:丰巢]】开柜码[CODE:109196]，请前往[PLACE:向荣花园西区门口自提柜]领取您的[CARRIER:中通]包裹。
+locker-lead.02	sms	valid	【[SERVICE:速递易]】开柜码[CODE:731743]，请前往[PLACE:阳春小区B区负一楼智能柜]领取您的[CARRIER:极兔]包裹。
+locker-lead.03	sms	valid	【[SERVICE:丰巢]】开柜码[CODE:353071]，请前往[PLACE:和雅小区6号楼地库入口快递柜]领取您的[CARRIER:极兔]包裹。
+locker-lead.04	sms	valid	【[SERVICE:丰巢]】开柜码[CODE:034692]，请前往[PLACE:恒丰广场A座一楼东侧2号柜]领取您的[CARRIER:申通]包裹。
+locker-lead.05	sms	valid	【[SERVICE:速递易]】开柜码[CODE:887893]，请前往[PLACE:星湖苑南门负一楼自提柜]领取您的[CARRIER:圆通]包裹。
+locker-lead.06	sms	valid	【[SERVICE:丰巢]】开柜码[CODE:995378]，请前往[PLACE:云松小区3栋大堂自提柜]领取您的[CARRIER:中通]包裹。
+locker-lead.07	sms	valid	【[SERVICE:速递易]】请用[CODE:540799]至[PLACE:恒丰公寓B区北侧取件柜]取件，保管至[TIME:22:00]。
+locker-lead.08	sms	valid	【[SERVICE:速递易]】请用[CODE:301469]至[PLACE:春晖广场2幢架空层智能柜]取件，保管至[TIME:19:00]。
+locker-lead.09	sms	valid	【[SERVICE:速递易]】请用[CODE:600252]至[PLACE:松云园南门地库入口智能柜]取件，保管至[TIME:17:30]。
+locker-lead.10	sms	valid	【[SERVICE:丰巢]】请用[CODE:386336]至[PLACE:新都园B区地库入口快递柜]取件，保管至[TIME:20:00]。
+locker-lead.11	sms	valid	【[SERVICE:速递易]】请用[CODE:426934]至[PLACE:恒丰广场B区电梯旁取件柜]取件，保管至[TIME:20:00]。
+locker-lead.12	sms	valid	【[SERVICE:丰巢]】请用[CODE:523899]至[PLACE:向荣花园西区北侧快递柜]取件，保管至[TIME:20:00]。
+pin-card-branch.01	ocr	valid	快递详情\n取件码 [CODE:6587]\n取件网点 [PLACE:玉泉社区南门外便利店]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.02	ocr	valid	快递详情\n取件码 [CODE:5-6199]\n取件网点 [PLACE:天泽家园2号楼大堂店]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.03	ocr	valid	快递详情\n取件码 [CODE:8-95-0066]\n取件网点 [PLACE:阳光新村西门门房]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.04	ocr	valid	快递详情\n取件码 [CODE:2733]\n取件网点 [PLACE:松林路后门门店]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.05	ocr	valid	快递详情\n取件码 [CODE:5-8571]\n取件网点 [PLACE:南星社区2号楼南门便利店]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.06	ocr	valid	快递详情\n取件码 [CODE:8-17-8524]\n取件网点 [PLACE:东湖花园后门门房]\n联系电话 [PHONE:000-0000000]
+pin-card-branch.07	ocr	valid	待取件\n取件地点 [PLACE:天成村北侧文具店]\n取件码 [CODE:0158]\n[CARRIER:申通] 运单尾号 [WAYBILL:9786]
+pin-card-branch.08	ocr	valid	待取件\n取件地点 [PLACE:新华花园7幢路口水果店]\n取件码 [CODE:4-6382]\n[CARRIER:邮政] 运单尾号 [WAYBILL:8764]
+pin-card-branch.09	ocr	valid	待取件\n取件地点 [PLACE:新民园西门保安室]\n取件码 [CODE:8-27-6675]\n[CARRIER:邮政] 运单尾号 [WAYBILL:6952]
+pin-card-branch.10	ocr	valid	待取件\n取件地点 [PLACE:北新村南门代收站]\n取件码 [CODE:1417]\n[CARRIER:中通] 运单尾号 [WAYBILL:2900]
+pin-card-branch.11	ocr	valid	待取件\n取件地点 [PLACE:万福新村16号院东门代收点]\n取件码 [CODE:6-6602]\n[CARRIER:邮政] 运单尾号 [WAYBILL:1562]
+pin-card-branch.12	ocr	valid	待取件\n取件地点 [PLACE:和新公寓北侧快递驿站]\n取件码 [CODE:0-54-2385]\n[CARRIER:圆通] 运单尾号 [WAYBILL:8159]
+locker-navigation.01	ocr	valid	[SERVICE:速递易] 已入柜\n开柜码 [CODE:971099]\n柜机地址 [PLACE:松云公寓西区\n负一楼取件柜]\n查看地图
+locker-navigation.02	ocr	valid	[SERVICE:速递易] 已入柜\n开柜码 [CODE:539127]\n柜机地址 [PLACE:瑞景大厦一期\n负一楼2号柜]\n查看地图
+locker-navigation.03	ocr	valid	[SERVICE:丰巢] 已入柜\n开柜码 [CODE:541136]\n柜机地址 [PLACE:晨星花园B区\n负一楼自提柜]\n查看地图
+locker-navigation.04	ocr	valid	[SERVICE:速递易] 已入柜\n开柜码 [CODE:173458]\n柜机地址 [PLACE:向荣小区2幢\n大堂取件柜]\n查看地图
+locker-navigation.05	ocr	valid	[SERVICE:丰巢] 已入柜\n开柜码 [CODE:331054]\n柜机地址 [PLACE:锦绣公寓3栋\n地库入口3号快递柜]\n查看地图
+locker-navigation.06	ocr	valid	[SERVICE:速递易] 已入柜\n开柜码 [CODE:747784]\n柜机地址 [PLACE:松云里3栋地\n库入口自提柜]\n查看地图
+locker-navigation.07	ocr	valid	自提柜位置\n[PLACE:和雅园南门北\n侧3号快递柜]\n取件码 [CODE:741379]\n导航到柜
+locker-navigation.08	ocr	valid	自提柜位置\n[PLACE:和雅广场南门\n大堂3号快递柜]\n取件码 [CODE:411796]\n导航到柜
+locker-navigation.09	ocr	valid	自提柜位置\n[PLACE:和雅广场一期\n架空层快递柜]\n取件码 [CODE:861864]\n导航到柜
+locker-navigation.10	ocr	valid	自提柜位置\n[PLACE:天锦大厦西区\n架空层2号柜]\n取件码 [CODE:662327]\n导航到柜
+locker-navigation.11	ocr	valid	自提柜位置\n[PLACE:新都公寓B区\n门口快递柜]\n取件码 [CODE:248946]\n导航到柜
+locker-navigation.12	ocr	valid	自提柜位置\n[PLACE:向荣广场一期\n大堂3号快递柜]\n取件码 [CODE:033482]\n导航到柜
+open-time.01	ocr	valid	取件网点 [PLACE:紫云街西侧书店]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:6485]
+open-time.02	ocr	valid	取件网点 [PLACE:新民路2号楼北侧门房]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:1-2438]
+open-time.03	ocr	valid	取件网点 [PLACE:新安小区东门门卫室]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:3-37-4483]
+open-time.04	ocr	valid	取件网点 [PLACE:西风家园西门代收点]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:5081]
+open-time.05	ocr	valid	取件网点 [PLACE:金海村7幢南门代收点]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:7-6336]
+open-time.06	ocr	valid	取件网点 [PLACE:银杏路南门外便利店]\n营业时间 [TIME:08:00-20:00]\n取件凭证 [CODE:5-81-3828]
+short-branch.01	ocr	valid	[CARRIER:极兔] 待自提\n提货码 [CODE:1883]\n网点地址 [PLACE:中山家园南门外快递点]\n[CARRIER@2:申通] 待自提\n提货码 [CODE@2:8418]\n网点地址 [PLACE@2:向南家园6号楼北门店]
+short-branch.02	ocr	valid	[CARRIER:顺丰] 待自提\n提货码 [CODE:1-3063]\n网点地址 [PLACE:河西路6号楼路口超市]\n[CARRIER@2:邮政] 待自提\n提货码 [CODE@2:1-3064]\n网点地址 [PLACE@2:到顺社区北侧门卫室]
+short-branch.03	ocr	valid	[CARRIER:中通] 待自提\n提货码 [CODE:7-12-6167]\n网点地址 [PLACE:河西路北门门房]\n[CARRIER@2:韵达] 待自提\n提货码 [CODE@2:0-51-3266]\n网点地址 [PLACE@2:新安新村南门店]
+short-branch.04	ocr	valid	[CARRIER:顺丰] 待自提\n提货码 [CODE:2073]\n网点地址 [PLACE:新华路东门文具店]\n[CARRIER@2:极兔] 待自提\n提货码 [CODE@2:3879]\n网点地址 [PLACE@2:西风路A座南门店]
+short-branch.05	ocr	valid	[CARRIER:中通] 待自提\n提货码 [CODE:7-3817]\n网点地址 [PLACE:阳光家园6号楼西门店]\n[CARRIER@2:圆通] 待自提\n提货码 [CODE@2:7-5906]\n网点地址 [PLACE@2:万福小区正门口代收站]
+short-branch.06	ocr	valid	[CARRIER:申通] 待自提\n提货码 [CODE:7-80-9185]\n网点地址 [PLACE:和平路西门保安室]\n[CARRIER@2:韵达] 待自提\n提货码 [CODE@2:7-80-9186]\n网点地址 [PLACE@2:玉泉园大堂水果店]
+short-branch.07	ocr	valid	取件信息\n[CARRIER:韵达] [CODE:2606]  [PLACE:金海小区东门收发室]\n[CARRIER@2:顺丰] [CODE@2:7134]  [PLACE@2:紫云街7幢西侧书店]
+short-branch.08	ocr	valid	取件信息\n[CARRIER:圆通] [CODE:1-7482]  [PLACE:和泰小区6号楼路口便利店]\n[CARRIER@2:中通] [CODE@2:1-7483]  [PLACE@2:南星小区路口代收点]
+short-branch.09	ocr	valid	取件信息\n[CARRIER:韵达] [CODE:9-29-7081]  [PLACE:春江社区北侧快递点]\n[CARRIER@2:顺丰] [CODE@2:7-25-6533]  [PLACE@2:澄江村西门店]
+short-branch.10	ocr	valid	取件信息\n[CARRIER:中通] [CODE:0385]  [PLACE:和光路西侧便利店]\n[CARRIER@2:邮政] [CODE@2:7658]  [PLACE@2:荣华里6号楼西门收发室]
+short-branch.11	ocr	valid	取件信息\n[CARRIER:中通] [CODE:2-9818]  [PLACE:南星家园16号院东门便利店]\n[CARRIER@2:圆通] [CODE@2:0-3295]  [PLACE@2:佳和小区后门文具店]
+short-branch.12	ocr	valid	取件信息\n[CARRIER:顺丰] [CODE:4-08-2514]  [PLACE:和泰社区正门口快递点]\n[CARRIER@2:圆通] [CODE@2:4-08-2515]  [PLACE@2:红桥村路口代收点]
+double-depot.01	sms	valid	【[CARRIER:中通]】包裹已存放[PLACE:新安花园正门口文印店]，凭取件码[CODE:5263]自提。\n【[CARRIER@2:极兔]】包裹已存放[PLACE@2:青松路7幢西侧水果店]，凭取件码[CODE@2:8625]自提。
+double-depot.02	sms	valid	【[CARRIER:申通]】包裹已存放[PLACE:和光家园2号楼西门代收点]，凭取件码[CODE:2-1320]自提。\n【[CARRIER@2:中通]】包裹已存放[PLACE@2:白石社区南门收发室]，凭取件码[CODE@2:2-1321]自提。
+double-depot.03	sms	valid	【[CARRIER:极兔]】包裹已存放[PLACE:青松小区后门水果店]，凭取件码[CODE:8-52-7807]自提。\n【[CARRIER@2:顺丰]】包裹已存放[PLACE@2:柳青园南门快递点]，凭取件码[CODE@2:8-20-3871]自提。
+double-depot.04	sms	valid	【[CARRIER:圆通]】包裹已存放[PLACE:西风园大堂店]，凭取件码[CODE:7454]自提。\n【[CARRIER@2:极兔]】包裹已存放[PLACE@2:向南社区A座路口代收点]，凭取件码[CODE@2:8507]自提。
+double-depot.05	sms	valid	【[CARRIER:邮政]】包裹已存放[PLACE:西风里A座南门外便民店]，凭取件码[CODE:0-0446]自提。\n【[CARRIER@2:极兔]】包裹已存放[PLACE@2:北苑新村西侧快递点]，凭取件码[CODE@2:9-4182]自提。
+double-depot.06	sms	valid	【[CARRIER:韵达]】包裹已存放[PLACE:荣华路南门代收点]，凭取件码[CODE:1-39-8507]自提。\n【[CARRIER@2:邮政]】包裹已存放[PLACE@2:柳青里南门外快递驿站]，凭取件码[CODE@2:1-39-8508]自提。
+double-depot.07	sms	valid	【[CARRIER:圆通]】快件暂存[PLACE:银杏里后门门卫室]，取货码[CODE:1369]。\n【[CARRIER@2:邮政]】快件暂存[PLACE@2:万福公寓二期南门外快递驿站]，取货码[CODE@2:1369]。
+double-depot.08	sms	valid	【[CARRIER:圆通]】快件暂存[PLACE:万福园7幢后门书店]，取货码[CODE:9-0052]。\n【[CARRIER@2:邮政]】快件暂存[PLACE@2:南星村路口便民店]，取货码[CODE@2:9-0052]。
+double-depot.09	sms	valid	【[CARRIER:中通]】快件暂存[PLACE:新华园正门口门卫室]，取货码[CODE:1-99-0525]。\n【[CARRIER@2:圆通]】快件暂存[PLACE@2:北新街正门口便利店]，取货码[CODE@2:1-99-0525]。
+double-depot.10	sms	valid	【[CARRIER:申通]】快件暂存[PLACE:澄江新村后门代收站]，取货码[CODE:3381]。\n【[CARRIER@2:邮政]】快件暂存[PLACE@2:金海社区9栋东门保安室]，取货码[CODE@2:3381]。
+double-depot.11	sms	valid	【[CARRIER:邮政]】快件暂存[PLACE:向南花园7幢北侧收发室]，取货码[CODE:4-6718]。\n【[CARRIER@2:韵达]】快件暂存[PLACE@2:向西社区南门外快递点]，取货码[CODE@2:4-6718]。
+double-depot.12	sms	valid	【[CARRIER:邮政]】快件暂存[PLACE:春江花园北侧门卫室]，取货码[CODE:3-03-9978]。\n【[CARRIER@2:顺丰]】快件暂存[PLACE@2:天成街后门保安室]，取货码[CODE@2:3-03-9978]。
+station-double.01	sms	valid	【[SERVICE:快宝驿站]】[PLACE:紫云小区西侧超市]已代收[COUNT:2]件包裹，请凭[CODE:2980]、[CODE:1296]领取。
+station-double.02	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:澄江园7幢西侧快递驿站]已代收[COUNT:2]件包裹，请凭[CODE:9-5347]、[CODE:9-5348]领取。
+station-double.03	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:东湖公寓北门门卫室]已代收[COUNT:2]件包裹，请凭[CODE:7-06-2940]、[CODE:0-57-9311]领取。
+station-double.04	sms	valid	【[SERVICE:兔喜生活]】[PLACE:北新家园后门门店]已代收[COUNT:2]件包裹，请凭[CODE:2371]、[CODE:3146]领取。
+station-double.05	sms	valid	【[SERVICE:菜鸟驿站]】[PLACE:玉兰新村2号楼正门口收发室]已代收[COUNT:2]件包裹，请凭[CODE:0-5933]、[CODE:3-3110]领取。
+station-double.06	sms	valid	【[SERVICE:兔喜生活]】[PLACE:春江村北门门卫室]已代收[COUNT:2]件包裹，请凭[CODE:4-32-4149]、[CODE:4-32-4140]领取。
+station-double.07	ocr	valid	取件门店 [PLACE:澄江里后门代收站]\n取件码 [CODE:7156]\n取件码 [CODE:6529]\n营业至 [TIME:18:45]
+station-double.08	ocr	valid	取件门店 [PLACE:向南街二期南门外门店]\n取件码 [CODE:0-7037]\n取件码 [CODE:0-7038]\n营业至 [TIME:21:30]
+station-double.09	ocr	valid	取件门店 [PLACE:柳青家园路口代收点]\n取件码 [CODE:3-39-2716]\n取件码 [CODE:1-03-7271]\n营业至 [TIME:21:30]
+station-double.10	ocr	valid	取件门店 [PLACE:玉泉花园南门外快递驿站]\n取件码 [CODE:2475]\n取件码 [CODE:8058]\n营业至 [TIME:22:00]
+station-double.11	ocr	valid	取件门店 [PLACE:佳和社区A座西侧书店]\n取件码 [CODE:7-3918]\n取件码 [CODE:6-2920]\n营业至 [TIME:22:00]
+station-double.12	ocr	valid	取件门店 [PLACE:松月街南门保安室]\n取件码 [CODE:4-81-7105]\n取件码 [CODE:4-81-7106]\n营业至 [TIME:18:45]
+new-store-code.01	sms	valid	【[SERVICE:快宝驿站]】原取件码[OLD:5726]已作废，新的取件码为[CODE:4877]，请到[PLACE:南园村正门口便利店]取件。
+new-store-code.02	sms	valid	【[SERVICE:兔喜生活]】原取件码[OLD:3-9010]已作废，新的取件码为[CODE:3-9011]，请到[PLACE:东湖家园A座北门快递驿站]取件。
+new-store-code.03	sms	valid	【[SERVICE:菜鸟驿站]】原取件码[OLD:8-60-0202]已作废，新的取件码为[CODE:1-86-7271]，请到[PLACE:天成小区路口门卫室]取件。
+new-store-code.04	sms	valid	【[SERVICE:妈妈驿站]】原取件码[OLD:4013]已作废，新的取件码为[CODE:1825]，请到[PLACE:和光新村大堂收发室]取件。
+new-store-code.05	sms	valid	【[SERVICE:兔喜生活]】原取件码[OLD:6-4676]已作废，新的取件码为[CODE:7-8571]，请到[PLACE:松林村A座大堂店]取件。
+new-store-code.06	sms	valid	【[SERVICE:快宝驿站]】原取件码[OLD:3-25-9607]已作废，新的取件码为[CODE:3-25-9608]，请到[PLACE:新安社区后门快递驿站]取件。
+new-store-code.07	sms	valid	【[CARRIER:邮政]】[PLACE:到顺花园大堂便民店]取件码变更通知：原取件码[OLD:3122]已失效，新码[CODE:5937]。
+new-store-code.08	sms	valid	【[CARRIER:邮政]】[PLACE:金海街A座大堂保安室]取件码变更通知：原取件码[OLD:2-5948]已失效，新码[CODE:2-5949]。
+new-store-code.09	sms	valid	【[CARRIER:中通]】[PLACE:澄江新村大堂超市]取件码变更通知：原取件码[OLD:8-85-2117]已失效，新码[CODE:6-84-8735]。
+new-store-code.10	sms	valid	【[CARRIER:顺丰]】[PLACE:长宁社区东门便民店]取件码变更通知：原取件码[OLD:2514]已失效，新码[CODE:7389]。
+new-store-code.11	sms	valid	【[CARRIER:圆通]】[PLACE:向南路16号院西侧超市]取件码变更通知：原取件码[OLD:0-4299]已失效，新码[CODE:7-3974]。
+new-store-code.12	sms	valid	【[CARRIER:顺丰]】[PLACE:天河新村西侧书店]取件码变更通知：原取件码[OLD:1-58-3672]已失效，新码[CODE:1-58-3673]。
+new-store-code.13	sms	valid	您的包裹已重新入库，请凭[CODE:9508]到[PLACE:向海公寓南门便民店]领取，原取件码[OLD:2585]无效。
+new-store-code.14	sms	valid	您的包裹已重新入库，请凭[CODE:1-0006]到[PLACE:长宁花园二期路口便民店]领取，原取件码[OLD:1-0005]无效。
+new-store-code.15	sms	valid	您的包裹已重新入库，请凭[CODE:0-10-2887]到[PLACE:天泽公寓大堂超市]领取，原取件码[OLD:7-50-4248]无效。
+new-store-code.16	sms	valid	您的包裹已重新入库，请凭[CODE:0157]到[PLACE:南园小区北侧便利店]领取，原取件码[OLD:8155]无效。
+new-store-code.17	sms	valid	您的包裹已重新入库，请凭[CODE:7-0402]到[PLACE:北新公寓5单元路口店]领取，原取件码[OLD:3-4256]无效。
+new-store-code.18	sms	valid	您的包裹已重新入库，请凭[CODE:0-62-8567]到[PLACE:青松里北门便利店]领取，原取件码[OLD:0-62-8566]无效。
+current-first.01	sms	valid	【[SERVICE:丰巢]】新取件码[CODE:122143]，原码[OLD:595827]作废，柜机地址[PLACE:向荣公寓一期电梯旁取件柜]。
+current-first.02	sms	valid	【[SERVICE:丰巢]】新取件码[CODE:244606]，原码[OLD:641532]作废，柜机地址[PLACE:锦绣花园A座地库入口取件柜]。
+current-first.03	sms	valid	【[SERVICE:丰巢]】新取件码[CODE:426957]，原码[OLD:426956]作废，柜机地址[PLACE:晨星花园B区门口自提柜]。
+current-first.04	sms	valid	【[SERVICE:丰巢]】新取件码[CODE:941219]，原码[OLD:143756]作废，柜机地址[PLACE:阳春园6号楼一楼东侧3号快递柜]。
+current-first.05	sms	valid	【[SERVICE:丰巢]】新取件码[CODE:831507]，原码[OLD:111850]作废，柜机地址[PLACE:中和广场一期负一楼取件柜]。
+current-first.06	sms	valid	【[SERVICE:速递易]】新取件码[CODE:590897]，原码[OLD:634624]作废，柜机地址[PLACE:新都广场3栋电梯旁3号快递柜]。
+current-first.07	sms	valid	【[SERVICE:速递易]】开柜码已重置为[CODE:347520]，旧开柜码[OLD:944408]已停用。
+current-first.08	sms	valid	【[SERVICE:丰巢]】开柜码已重置为[CODE:174488]，旧开柜码[OLD:054187]已停用。
+current-first.09	sms	valid	【[SERVICE:丰巢]】开柜码已重置为[CODE:319925]，旧开柜码[OLD:319924]已停用。
+current-first.10	sms	valid	【[SERVICE:速递易]】开柜码已重置为[CODE:271388]，旧开柜码[OLD:351271]已停用。
+current-first.11	sms	valid	【[SERVICE:速递易]】开柜码已重置为[CODE:906966]，旧开柜码[OLD:206840]已停用。
+current-first.12	sms	valid	【[SERVICE:速递易]】开柜码已重置为[CODE:962211]，旧开柜码[OLD:627163]已停用。
+current-first.13	sms	valid	请用新取件码[CODE:5609]在[PLACE:南园路路口书店]领取快件，原码[OLD:1815]已取消。
+current-first.14	sms	valid	请用新取件码[CODE:1-1120]在[PLACE:天成社区16号院南门外便利店]领取快件，原码[OLD:1-1129]已取消。
+current-first.15	sms	valid	请用新取件码[CODE:6-64-6638]在[PLACE:东湖园北门保安室]领取快件，原码[OLD:2-89-7550]已取消。
+current-first.16	sms	valid	请用新取件码[CODE:6940]在[PLACE:荣华村北门水果店]领取快件，原码[OLD:6918]已取消。
+current-first.17	sms	valid	请用新取件码[CODE:6-3638]在[PLACE:阳光小区2号楼北侧快递点]领取快件，原码[OLD:0-0915]已取消。
+current-first.18	sms	valid	请用新取件码[CODE:3-70-3159]在[PLACE:新华社区正门口书店]领取快件，原码[OLD:3-70-3158]已取消。
+old-notice.01	sms	valid	【[SERVICE:丰巢]】请忽略上条开柜码[OLD:374200]，请凭[CODE:543743]至[PLACE:嘉林园A座门口2号柜]开柜。
+old-notice.02	sms	valid	【[SERVICE:丰巢]】请忽略上条开柜码[OLD:725980]，请凭[CODE:755960]至[PLACE:瑞景广场A座北侧快递柜]开柜。
+old-notice.03	sms	valid	【[SERVICE:丰巢]】请忽略上条开柜码[OLD:189521]，请凭[CODE:189522]至[PLACE:云松公寓B区门口快递柜]开柜。
+old-notice.04	sms	valid	【[SERVICE:丰巢]】请忽略上条开柜码[OLD:792633]，请凭[CODE:051964]至[PLACE:和雅苑西区电梯旁取件柜]开柜。
+old-notice.05	sms	valid	【[SERVICE:丰巢]】请忽略上条开柜码[OLD:731424]，请凭[CODE:642504]至[PLACE:向荣广场2幢大堂取件柜]开柜。
+old-notice.06	sms	valid	【[SERVICE:速递易]】请忽略上条开柜码[OLD:996271]，请凭[CODE:774652]至[PLACE:新都花园一期架空层快递柜]开柜。
+old-notice.07	sms	valid	上条短信取件码[OLD:3888]请勿使用。请到[PLACE:到顺村西门代收站]凭新取件码[CODE:2234]领取。
+old-notice.08	sms	valid	上条短信取件码[OLD:6-4232]请勿使用。请到[PLACE:长宁里18号后门代收站]凭新取件码[CODE:6-4233]领取。
+old-notice.09	sms	valid	上条短信取件码[OLD:3-69-1960]请勿使用。请到[PLACE:东湖社区东门超市]凭新取件码[CODE:4-08-4418]领取。
+old-notice.10	sms	valid	上条短信取件码[OLD:5274]请勿使用。请到[PLACE:银杏新村大堂书店]凭新取件码[CODE:0421]领取。
+old-notice.11	sms	valid	上条短信取件码[OLD:3-6052]请勿使用。请到[PLACE:天成公寓18号路口水果店]凭新取件码[CODE:9-4780]领取。
+old-notice.12	sms	valid	上条短信取件码[OLD:0-90-0872]请勿使用。请到[PLACE:青松社区北门文印店]凭新取件码[CODE:0-90-0873]领取。
+old-notice.13	sms	valid	【[CARRIER:韵达]】请忽略上一条取件码[OLD:0653]，以本条取件码[CODE:9878]为准。
+old-notice.14	sms	valid	【[CARRIER:圆通]】请忽略上一条取件码[OLD:2-5040]，以本条取件码[CODE:2-5041]为准。
+old-notice.15	sms	valid	【[CARRIER:邮政]】请忽略上一条取件码[OLD:6-47-9975]，以本条取件码[CODE:8-80-6231]为准。
+old-notice.16	sms	valid	【[CARRIER:顺丰]】请忽略上一条取件码[OLD:2612]，以本条取件码[CODE:8057]为准。
+old-notice.17	sms	valid	【[CARRIER:圆通]】请忽略上一条取件码[OLD:1-0918]，以本条取件码[CODE:5-6354]为准。
+old-notice.18	sms	valid	【[CARRIER:极兔]】请忽略上一条取件码[OLD:9-08-5567]，以本条取件码[CODE:9-08-5568]为准。
+new-locker-id.01	sms	valid	【[SERVICE:丰巢]】原开柜码[OLD:130147]已失效，现请使用[CODE:140051]在[PLACE:云松苑2幢架空层自提柜]取件。
+new-locker-id.02	sms	valid	【[SERVICE:速递易]】原开柜码[OLD:670698]已失效，现请使用[CODE:176624]在[PLACE:恒丰苑西区北侧自提柜]取件。
+new-locker-id.03	sms	valid	【[SERVICE:丰巢]】原开柜码[OLD:992052]已失效，现请使用[CODE:992053]在[PLACE:恒丰广场3栋一楼东侧自提柜]取件。
+new-locker-id.04	sms	valid	【[SERVICE:丰巢]】原开柜码[OLD:521630]已失效，现请使用[CODE:784279]在[PLACE:松云公寓6号楼电梯旁2号柜]取件。
+new-locker-id.05	sms	valid	【[SERVICE:速递易]】原开柜码[OLD:716842]已失效，现请使用[CODE:602578]在[PLACE:锦绣园3栋北侧取件柜]取件。
+new-locker-id.06	sms	valid	【[SERVICE:速递易]】原开柜码[OLD:256519]已失效，现请使用[CODE:126014]在[PLACE:天锦广场B区架空层快递柜]取件。
+new-locker-id.07	sms	valid	【[SERVICE:丰巢]】上条短信开柜码[OLD:334433]已作废。柜机位置[PLACE:阳春苑南门一楼东侧2号柜]，新开柜码[CODE:069792]。
+new-locker-id.08	sms	valid	【[SERVICE:丰巢]】上条短信开柜码[OLD:691830]已作废。柜机位置[PLACE:春晖园2幢架空层2号柜]，新开柜码[CODE:921156]。
+new-locker-id.09	sms	valid	【[SERVICE:丰巢]】上条短信开柜码[OLD:618089]已作废。柜机位置[PLACE:云松大厦A座一楼东侧2号柜]，新开柜码[CODE:618080]。
+new-locker-id.10	sms	valid	【[SERVICE:丰巢]】上条短信开柜码[OLD:717091]已作废。柜机位置[PLACE:和雅苑3栋架空层2号柜]，新开柜码[CODE:307931]。
+new-locker-id.11	sms	valid	【[SERVICE:速递易]】上条短信开柜码[OLD:083187]已作废。柜机位置[PLACE:恒丰花园南门北侧3号快递柜]，新开柜码[CODE:307088]。
+new-locker-id.12	sms	valid	【[SERVICE:速递易]】上条短信开柜码[OLD:846615]已作废。柜机位置[PLACE:恒丰公寓A座电梯旁取件柜]，新开柜码[CODE:710777]。
+swap-card.01	ocr	valid	重新入库\n取件地址 [PLACE:南园新村西侧门房]\n原取件码 [OLD:5259] 已失效\n当前取件码 [CODE:5380]
+swap-card.02	ocr	valid	重新入库\n取件地址 [PLACE:上元路3栋南门外店]\n原取件码 [OLD:2-3948] 已失效\n当前取件码 [CODE:2-3949]
+swap-card.03	ocr	valid	重新入库\n取件地址 [PLACE:天水村路口便利店]\n原取件码 [OLD:9-90-3320] 已失效\n当前取件码 [CODE:7-50-6188]
+swap-card.04	ocr	valid	重新入库\n取件地址 [PLACE:松林园西门便利店]\n原取件码 [OLD:6121] 已失效\n当前取件码 [CODE:3853]
+swap-card.05	ocr	valid	重新入库\n取件地址 [PLACE:到顺新村二期西侧文具店]\n原取件码 [OLD:2-1737] 已失效\n当前取件码 [CODE:0-5722]
+swap-card.06	ocr	valid	重新入库\n取件地址 [PLACE:新华村正门口收发室]\n原取件码 [OLD:1-32-9266] 已失效\n当前取件码 [CODE:1-32-9267]
+swap-card.07	ocr	valid	取件码已更新\n新码 [CODE:9106]\n旧码 [OLD:1567] 已作废\n门店 [PLACE:北新新村后门文印店]
+swap-card.08	ocr	valid	取件码已更新\n新码 [CODE:5-4001]\n旧码 [OLD:5-4000] 已作废\n门店 [PLACE:西风里6号楼路口店]
+swap-card.09	ocr	valid	取件码已更新\n新码 [CODE:8-89-5557]\n旧码 [OLD:0-65-7727] 已作废\n门店 [PLACE:北苑公寓北门文印店]
+swap-card.10	ocr	valid	取件码已更新\n新码 [CODE:4527]\n旧码 [OLD:6252] 已作废\n门店 [PLACE:玉兰新村东门保安室]
+swap-card.11	ocr	valid	取件码已更新\n新码 [CODE:6-2735]\n旧码 [OLD:5-2894] 已作废\n门店 [PLACE:上清小区6号楼西门文具店]
+swap-card.12	ocr	valid	取件码已更新\n新码 [CODE:7-26-6004]\n旧码 [OLD:7-26-6003] 已作废\n门店 [PLACE:新安公寓西侧门店]
+picked-locker.01	sms	negative	【[SERVICE:速递易]】快件已于[TIME:17:30]取出，取件码[OLD:045087]已失效。
+picked-locker.02	sms	negative	【[SERVICE:速递易]】快件已于[TIME:21:30]取出，取件码[OLD:256639]已失效。
+picked-locker.03	sms	negative	【[SERVICE:速递易]】快件已于[TIME:21:30]取出，取件码[OLD:431740]已失效。
+picked-locker.04	sms	negative	【[SERVICE:丰巢]】快件已于[TIME:19:00]取出，取件码[OLD:101673]已失效。
+picked-locker.05	sms	negative	【[SERVICE:丰巢]】快件已于[TIME:20:00]取出，取件码[OLD:316452]已失效。
+picked-locker.06	sms	negative	【[SERVICE:速递易]】快件已于[TIME:19:00]取出，取件码[OLD:478829]已失效。
+picked-locker.07	sms	negative	【[SERVICE:丰巢]】开柜码[OLD:456978]对应的包裹已取件，请核对。
+picked-locker.08	sms	negative	【[SERVICE:速递易]】开柜码[OLD:971598]对应的包裹已取件，请核对。
+picked-locker.09	sms	negative	【[SERVICE:丰巢]】开柜码[OLD:499090]对应的包裹已取件，请核对。
+picked-locker.10	sms	negative	【[SERVICE:丰巢]】开柜码[OLD:371243]对应的包裹已取件，请核对。
+picked-locker.11	sms	negative	【[SERVICE:丰巢]】开柜码[OLD:031270]对应的包裹已取件，请核对。
+picked-locker.12	sms	negative	【[SERVICE:丰巢]】开柜码[OLD:074526]对应的包裹已取件，请核对。
+picked-depot.01	sms	negative	【[SERVICE:菜鸟驿站]】您的包裹已领取，取件码[OLD:8858]已使用，感谢光临。
+picked-depot.02	sms	negative	【[SERVICE:妈妈驿站]】您的包裹已领取，取件码[OLD:4-4531]已使用，感谢光临。
+picked-depot.03	sms	negative	【[SERVICE:妈妈驿站]】您的包裹已领取，取件码[OLD:1-70-2654]已使用，感谢光临。
+picked-depot.04	sms	negative	【[SERVICE:菜鸟驿站]】您的包裹已领取，取件码[OLD:0207]已使用，感谢光临。
+picked-depot.05	sms	negative	【[SERVICE:兔喜生活]】您的包裹已领取，取件码[OLD:0-4974]已使用，感谢光临。
+picked-depot.06	sms	negative	【[SERVICE:兔喜生活]】您的包裹已领取，取件码[OLD:3-82-8351]已使用，感谢光临。
+picked-depot.07	sms	negative	【[CARRIER:韵达]】取件码[OLD:5759]的快件已于[TIME:19:00]签收。
+picked-depot.08	sms	negative	【[CARRIER:申通]】取件码[OLD:7-3470]的快件已于[TIME:21:30]签收。
+picked-depot.09	sms	negative	【[CARRIER:中通]】取件码[OLD:7-19-4891]的快件已于[TIME:19:00]签收。
+picked-depot.10	sms	negative	【[CARRIER:中通]】取件码[OLD:5821]的快件已于[TIME:22:00]签收。
+picked-depot.11	sms	negative	【[CARRIER:极兔]】取件码[OLD:9-4590]的快件已于[TIME:18:45]签收。
+picked-depot.12	sms	negative	【[CARRIER:顺丰]】取件码[OLD:8-23-0537]的快件已于[TIME:18:45]签收。
+reverse-trip.01	sms	negative	【[CARRIER:中通]】快件已退回发件人，原取件码[OLD:3541]自动失效。
+reverse-trip.02	sms	negative	【[CARRIER:顺丰]】快件已退回发件人，原取件码[OLD:5-2764]自动失效。
+reverse-trip.03	sms	negative	【[CARRIER:申通]】快件已退回发件人，原取件码[OLD:6-74-3842]自动失效。
+reverse-trip.04	sms	negative	【[CARRIER:中通]】快件已退回发件人，原取件码[OLD:6179]自动失效。
+reverse-trip.05	sms	negative	【[CARRIER:顺丰]】快件已退回发件人，原取件码[OLD:0-7063]自动失效。
+reverse-trip.06	sms	negative	【[CARRIER:圆通]】快件已退回发件人，原取件码[OLD:4-99-7424]自动失效。
+reverse-trip.07	sms	negative	【[CARRIER:极兔]】该包裹已退回，取件码[OLD:6594]不可使用。
+reverse-trip.08	sms	negative	【[CARRIER:邮政]】该包裹已退回，取件码[OLD:6-4882]不可使用。
+reverse-trip.09	sms	negative	【[CARRIER:邮政]】该包裹已退回，取件码[OLD:4-07-9485]不可使用。
+reverse-trip.10	sms	negative	【[CARRIER:申通]】该包裹已退回，取件码[OLD:8865]不可使用。
+reverse-trip.11	sms	negative	【[CARRIER:韵达]】该包裹已退回，取件码[OLD:3-2931]不可使用。
+reverse-trip.12	sms	negative	【[CARRIER:顺丰]】该包裹已退回，取件码[OLD:0-48-6442]不可使用。
+finished-detail.01	ocr	negative	已取件\n[CARRIER:中通]\n取件码 [OLD:7486] 已使用\n取件时间 [TIME:20:00]
+finished-detail.02	ocr	negative	已取件\n[CARRIER:极兔]\n取件码 [OLD:4-0702] 已使用\n取件时间 [TIME:18:45]
+finished-detail.03	ocr	negative	已取件\n[CARRIER:申通]\n取件码 [OLD:4-92-0304] 已使用\n取件时间 [TIME:19:00]
+finished-detail.04	ocr	negative	已取件\n[CARRIER:圆通]\n取件码 [OLD:4335] 已使用\n取件时间 [TIME:19:00]
+finished-detail.05	ocr	negative	已取件\n[CARRIER:顺丰]\n取件码 [OLD:7-4798] 已使用\n取件时间 [TIME:22:00]
+finished-detail.06	ocr	negative	已取件\n[CARRIER:顺丰]\n取件码 [OLD:3-98-5183] 已使用\n取件时间 [TIME:18:45]
+finished-detail.07	ocr	negative	已签收\n取件凭证 [OLD:4058]（已失效）\n查看详情
+finished-detail.08	ocr	negative	已签收\n取件凭证 [OLD:7-9473]（已失效）\n查看详情
+finished-detail.09	ocr	negative	已签收\n取件凭证 [OLD:4-90-9327]（已失效）\n查看详情
+finished-detail.10	ocr	negative	已签收\n取件凭证 [OLD:4401]（已失效）\n查看详情
+finished-detail.11	ocr	negative	已签收\n取件凭证 [OLD:6-2232]（已失效）\n查看详情
+finished-detail.12	ocr	negative	已签收\n取件凭证 [OLD:1-10-5765]（已失效）\n查看详情
+await-new.01	sms	missing	【[SERVICE:丰巢]】取件码[OLD:157978]已停用，请等待新的取件通知。
+await-new.02	sms	missing	【[SERVICE:速递易]】取件码[OLD:709871]已停用，请等待新的取件通知。
+await-new.03	sms	missing	【[SERVICE:丰巢]】取件码[OLD:941526]已停用，请等待新的取件通知。
+await-new.04	sms	missing	【[SERVICE:丰巢]】取件码[OLD:634061]已停用，请等待新的取件通知。
+await-new.05	sms	missing	【[SERVICE:速递易]】取件码[OLD:273026]已停用，请等待新的取件通知。
+await-new.06	sms	missing	【[SERVICE:丰巢]】取件码[OLD:317376]已停用，请等待新的取件通知。
+await-new.07	sms	missing	【[SERVICE:快宝驿站]】原取件码[OLD:9297]已取消，新的取件码稍后发送。
+await-new.08	sms	missing	【[SERVICE:兔喜生活]】原取件码[OLD:4-1749]已取消，新的取件码稍后发送。
+await-new.09	sms	missing	【[SERVICE:快宝驿站]】原取件码[OLD:1-46-4573]已取消，新的取件码稍后发送。
+await-new.10	sms	missing	【[SERVICE:妈妈驿站]】原取件码[OLD:1996]已取消，新的取件码稍后发送。
+await-new.11	sms	missing	【[SERVICE:菜鸟驿站]】原取件码[OLD:1-1031]已取消，新的取件码稍后发送。
+await-new.12	sms	missing	【[SERVICE:菜鸟驿站]】原取件码[OLD:6-48-1979]已取消，新的取件码稍后发送。
+ignore-only.01	sms	missing	【[CARRIER:韵达]】上一条短信中的取件码[OLD:3574]已作废，请以稍后发送的短信为准。
+ignore-only.02	sms	missing	【[CARRIER:顺丰]】上一条短信中的取件码[OLD:1-6764]已作废，请以稍后发送的短信为准。
+ignore-only.03	sms	missing	【[CARRIER:韵达]】上一条短信中的取件码[OLD:2-35-4499]已作废，请以稍后发送的短信为准。
+ignore-only.04	sms	missing	【[CARRIER:顺丰]】上一条短信中的取件码[OLD:8645]已作废，请以稍后发送的短信为准。
+ignore-only.05	sms	missing	【[CARRIER:韵达]】上一条短信中的取件码[OLD:2-6569]已作废，请以稍后发送的短信为准。
+ignore-only.06	sms	missing	【[CARRIER:邮政]】上一条短信中的取件码[OLD:3-89-3597]已作废，请以稍后发送的短信为准。
+ignore-only.07	sms	missing	请忽略上条开柜码[OLD:562311]，开柜码将重新发送。
+ignore-only.08	sms	missing	请忽略上条开柜码[OLD:853687]，开柜码将重新发送。
+ignore-only.09	sms	missing	请忽略上条开柜码[OLD:476077]，开柜码将重新发送。
+ignore-only.10	sms	missing	请忽略上条开柜码[OLD:689295]，开柜码将重新发送。
+ignore-only.11	sms	missing	请忽略上条开柜码[OLD:918138]，开柜码将重新发送。
+ignore-only.12	sms	missing	请忽略上条开柜码[OLD:190431]，开柜码将重新发送。
+valid-renewal.01	sms	valid	【[SERVICE:妈妈驿站]】保管时间已延长，原取件码[CODE:6349]继续有效，请到[PLACE:中山路南门外书店]领取。
+valid-renewal.02	sms	valid	【[SERVICE:妈妈驿站]】保管时间已延长，原取件码[CODE:6-9351]继续有效，请到[PLACE:和光街5单元北门书店]领取。
+valid-renewal.03	sms	valid	【[SERVICE:妈妈驿站]】保管时间已延长，原取件码[CODE:3-40-8318]继续有效，请到[PLACE:中南家园大堂门店]领取。
+valid-renewal.04	sms	valid	【[SERVICE:快宝驿站]】保管时间已延长，原取件码[CODE:7775]继续有效，请到[PLACE:玉泉路大堂代收点]领取。
+valid-renewal.05	sms	valid	【[SERVICE:妈妈驿站]】保管时间已延长，原取件码[CODE:2-5704]继续有效，请到[PLACE:天泽社区9栋北门保安室]领取。
+valid-renewal.06	sms	valid	【[SERVICE:菜鸟驿站]】保管时间已延长，原取件码[CODE:1-53-2822]继续有效，请到[PLACE:向西新村西门便利店]领取。
+valid-renewal.07	sms	valid	【[SERVICE:速递易]】快件已延期，原开柜码[CODE:285223]仍可使用。柜机地址[PLACE:新都广场A座负一楼快递柜]。
+valid-renewal.08	sms	valid	【[SERVICE:丰巢]】快件已延期，原开柜码[CODE:004809]仍可使用。柜机地址[PLACE:中和花园A座门口自提柜]。
+valid-renewal.09	sms	valid	【[SERVICE:速递易]】快件已延期，原开柜码[CODE:895704]仍可使用。柜机地址[PLACE:天锦大厦西区门口自提柜]。
+valid-renewal.10	sms	valid	【[SERVICE:速递易]】快件已延期，原开柜码[CODE:078723]仍可使用。柜机地址[PLACE:晨星小区南门门口自提柜]。
+valid-renewal.11	sms	valid	【[SERVICE:速递易]】快件已延期，原开柜码[CODE:577050]仍可使用。柜机地址[PLACE:云松里2幢门口自提柜]。
+valid-renewal.12	sms	valid	【[SERVICE:速递易]】快件已延期，原开柜码[CODE:497866]仍可使用。柜机地址[PLACE:中和广场3栋架空层智能柜]。
+valid-renewal.13	sms	valid	【[CARRIER:中通]】您的包裹仍在[PLACE:北新村北门店]，请继续使用原取件码[CODE:4548]。
+valid-renewal.14	sms	valid	【[CARRIER:顺丰]】您的包裹仍在[PLACE:中山里6号楼北门代收点]，请继续使用原取件码[CODE:2-2841]。
+valid-renewal.15	sms	valid	【[CARRIER:圆通]】您的包裹仍在[PLACE:到顺街南门文印店]，请继续使用原取件码[CODE:1-78-2130]。
+valid-renewal.16	sms	valid	【[CARRIER:中通]】您的包裹仍在[PLACE:荣华新村西侧保安室]，请继续使用原取件码[CODE:2571]。
+valid-renewal.17	sms	valid	【[CARRIER:中通]】您的包裹仍在[PLACE:和光社区16号院西侧书店]，请继续使用原取件码[CODE:5-8325]。
+valid-renewal.18	sms	valid	【[CARRIER:申通]】您的包裹仍在[PLACE:玉兰街北侧水果店]，请继续使用原取件码[CODE:6-48-8589]。
+valid-redirect.01	sms	valid	【[SERVICE:兔喜生活]】取件地址已改为[PLACE:和新花园北侧门店]，原取件码[CODE:5058]不变。
+valid-redirect.02	sms	valid	【[SERVICE:兔喜生活]】取件地址已改为[PLACE:玉兰村二期西门店]，原取件码[CODE:7-8506]不变。
+valid-redirect.03	sms	valid	【[SERVICE:兔喜生活]】取件地址已改为[PLACE:中南社区西侧水果店]，原取件码[CODE:5-15-1966]不变。
+valid-redirect.04	sms	valid	【[SERVICE:快宝驿站]】取件地址已改为[PLACE:玉兰路西侧便利店]，原取件码[CODE:4638]不变。
+valid-redirect.05	sms	valid	【[SERVICE:快宝驿站]】取件地址已改为[PLACE:北苑路2号楼后门便利店]，原取件码[CODE:9-7416]不变。
+valid-redirect.06	sms	valid	【[SERVICE:菜鸟驿站]】取件地址已改为[PLACE:新安街路口水果店]，原取件码[CODE:6-89-5295]不变。
+valid-redirect.07	sms	valid	取件码[CODE:4219]仍然有效，取件点现为[PLACE:佳和新村大堂文印店]，请及时取件。
+valid-redirect.08	sms	valid	取件码[CODE:2-6960]仍然有效，取件点现为[PLACE:北苑社区6号楼正门口快递驿站]，请及时取件。
+valid-redirect.09	sms	valid	取件码[CODE:2-16-2875]仍然有效，取件点现为[PLACE:中南小区西门文印店]，请及时取件。
+valid-redirect.10	sms	valid	取件码[CODE:8380]仍然有效，取件点现为[PLACE:青松街南门门店]，请及时取件。
+valid-redirect.11	sms	valid	取件码[CODE:6-7188]仍然有效，取件点现为[PLACE:紫云村18号北门文印店]，请及时取件。
+valid-redirect.12	sms	valid	取件码[CODE:1-80-7043]仍然有效，取件点现为[PLACE:万福花园正门口门房]，请及时取件。
+valid-redirect.13	sms	valid	【[CARRIER:邮政]】包裹改投[PLACE:西风新村路口文印店]，取件码[CODE:0836]未变。
+valid-redirect.14	sms	valid	【[CARRIER:圆通]】包裹改投[PLACE:新民社区2号楼北门代收站]，取件码[CODE:6-6993]未变。
+valid-redirect.15	sms	valid	【[CARRIER:顺丰]】包裹改投[PLACE:阳光园东门便利店]，取件码[CODE:1-20-9414]未变。
+valid-redirect.16	sms	valid	【[CARRIER:极兔]】包裹改投[PLACE:上清公寓北侧便利店]，取件码[CODE:4408]未变。
+valid-redirect.17	sms	valid	【[CARRIER:韵达]】包裹改投[PLACE:松林园A座大堂收发室]，取件码[CODE:1-5281]未变。
+valid-redirect.18	sms	valid	【[CARRIER:极兔]】包裹改投[PLACE:到顺街正门口文印店]，取件码[CODE:2-17-8474]未变。
+no-repeat.01	sms	valid	【[SERVICE:速递易]】您的取件码为[CODE:439111]，请勿向他人泄露，取件后自动失效。
+no-repeat.02	sms	valid	【[SERVICE:丰巢]】您的取件码为[CODE:058709]，请勿向他人泄露，取件后自动失效。
+no-repeat.03	sms	valid	【[SERVICE:速递易]】您的取件码为[CODE:143130]，请勿向他人泄露，取件后自动失效。
+no-repeat.04	sms	valid	【[SERVICE:速递易]】您的取件码为[CODE:411811]，请勿向他人泄露，取件后自动失效。
+no-repeat.05	sms	valid	【[SERVICE:丰巢]】您的取件码为[CODE:667060]，请勿向他人泄露，取件后自动失效。
+no-repeat.06	sms	valid	【[SERVICE:速递易]】您的取件码为[CODE:746636]，请勿向他人泄露，取件后自动失效。
+no-repeat.07	sms	valid	【[SERVICE:快宝驿站]】取件码[CODE:3942]，请至[PLACE:中南村正门口代收点]领取，逾期将退回。
+no-repeat.08	sms	valid	【[SERVICE:兔喜生活]】取件码[CODE:4-0307]，请至[PLACE:长宁街16号院后门门店]领取，逾期将退回。
+no-repeat.09	sms	valid	【[SERVICE:快宝驿站]】取件码[CODE:9-24-3620]，请至[PLACE:河西社区大堂门卫室]领取，逾期将退回。
+no-repeat.10	sms	valid	【[SERVICE:快宝驿站]】取件码[CODE:7127]，请至[PLACE:天成小区北侧书店]领取，逾期将退回。
+no-repeat.11	sms	valid	【[SERVICE:菜鸟驿站]】取件码[CODE:7-5673]，请至[PLACE:南星街7幢路口便民店]领取，逾期将退回。
+no-repeat.12	sms	valid	【[SERVICE:菜鸟驿站]】取件码[CODE:0-47-5156]，请至[PLACE:向南村南门外收发室]领取，逾期将退回。
+hold-current.01	sms	valid	【[CARRIER:极兔]】取件码[CODE:7621]即将失效，请尽快到[PLACE:玉泉家园东门代收点]取件。
+hold-current.02	sms	valid	【[CARRIER:圆通]】取件码[CODE:4-4138]即将失效，请尽快到[PLACE:新民街16号院东门收发室]取件。
+hold-current.03	sms	valid	【[CARRIER:邮政]】取件码[CODE:2-84-7381]即将失效，请尽快到[PLACE:白石家园大堂快递点]取件。
+hold-current.04	sms	valid	【[CARRIER:顺丰]】取件码[CODE:8669]即将失效，请尽快到[PLACE:北苑街北侧快递驿站]取件。
+hold-current.05	sms	valid	【[CARRIER:中通]】取件码[CODE:6-4594]即将失效，请尽快到[PLACE:新安新村3栋西侧店]取件。
+hold-current.06	sms	valid	【[CARRIER:邮政]】取件码[CODE:7-86-6043]即将失效，请尽快到[PLACE:玉兰社区北门超市]取件。
+hold-current.07	sms	valid	【[SERVICE:兔喜生活]】您的快件仍待领取，请在取件码[CODE:1630]失效前至[PLACE:天水公寓大堂代收站]自提。
+hold-current.08	sms	valid	【[SERVICE:兔喜生活]】您的快件仍待领取，请在取件码[CODE:8-5376]失效前至[PLACE:红桥公寓6号楼北门门房]自提。
+hold-current.09	sms	valid	【[SERVICE:兔喜生活]】您的快件仍待领取，请在取件码[CODE:9-05-5373]失效前至[PLACE:柳青小区南门外快递点]自提。
+hold-current.10	sms	valid	【[SERVICE:快宝驿站]】您的快件仍待领取，请在取件码[CODE:8220]失效前至[PLACE:长宁街南门保安室]自提。
+hold-current.11	sms	valid	【[SERVICE:快宝驿站]】您的快件仍待领取，请在取件码[CODE:3-1908]失效前至[PLACE:和光花园18号西侧店]自提。
+hold-current.12	sms	valid	【[SERVICE:妈妈驿站]】您的快件仍待领取，请在取件码[CODE:9-98-6577]失效前至[PLACE:澄江路路口超市]自提。
+active-card.01	ocr	valid	待领取\n[CARRIER:圆通]\n取件码 [CODE:9056] 有效\n取件网点 [PLACE:上清园北侧便民店]
+active-card.02	ocr	valid	待领取\n[CARRIER:申通]\n取件码 [CODE:7-4217] 有效\n取件网点 [PLACE:荣华新村二期西侧超市]
+active-card.03	ocr	valid	待领取\n[CARRIER:邮政]\n取件码 [CODE:5-03-1239] 有效\n取件网点 [PLACE:向西园西门超市]
+active-card.04	ocr	valid	待领取\n[CARRIER:极兔]\n取件码 [CODE:5955] 有效\n取件网点 [PLACE:银杏里西门保安室]
+active-card.05	ocr	valid	待领取\n[CARRIER:中通]\n取件码 [CODE:1-3586] 有效\n取件网点 [PLACE:北苑社区二期北侧保安室]
+active-card.06	ocr	valid	待领取\n[CARRIER:顺丰]\n取件码 [CODE:8-60-6655] 有效\n取件网点 [PLACE:中山新村后门门卫室]
+active-card.07	ocr	valid	未取件\n取件码 [CODE:7525]\n[CARRIER:韵达]\n预计到期 [TIME:18:45]
+active-card.08	ocr	valid	未取件\n取件码 [CODE:2-8786]\n[CARRIER:中通]\n预计到期 [TIME:22:00]
+active-card.09	ocr	valid	未取件\n取件码 [CODE:5-90-6789]\n[CARRIER:申通]\n预计到期 [TIME:18:45]
+active-card.10	ocr	valid	未取件\n取件码 [CODE:4430]\n[CARRIER:申通]\n预计到期 [TIME:21:30]
+active-card.11	ocr	valid	未取件\n取件码 [CODE:6-6007]\n[CARRIER:中通]\n预计到期 [TIME:20:00]
+active-card.12	ocr	valid	未取件\n取件码 [CODE:6-70-0447]\n[CARRIER:韵达]\n预计到期 [TIME:17:30]
