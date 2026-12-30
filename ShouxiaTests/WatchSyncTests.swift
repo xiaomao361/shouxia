@@ -794,6 +794,171 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertEqual(Set(codes), Set(["111111", "222222", "333333"]))
     }
 
+    func testWatchWidgetSnapshotProjectionPersistenceAndDeepLinks() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("shouxia-watch-widget-tests-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let beforeSync = WatchWidgetSnapshot.make(from: .empty)
+        XCTAssertFalse(beforeSync.hasSynced)
+        XCTAssertTrue(beforeSync.isAvailable)
+        XCTAssertEqual(beforeSync.pendingCount, 0)
+        XCTAssertTrue(beforeSync.items.isEmpty)
+
+        let base = Date(timeIntervalSince1970: 1_735_000_000)
+        let items = (0..<4).map { idx in
+            let id = UUID()
+            let code = "10000\(idx)"
+            let location = idx == 0 ? "东门快递柜" : "北门菜鸟驿站"
+            let created = base.addingTimeInterval(TimeInterval(idx * 60))
+            return WatchPickupItem(
+                id: id,
+                code: code,
+                location: location,
+                locationKey: location,
+                usesCommonLocation: false,
+                brandLabel: "丰巢",
+                platformKey: "丰巢",
+                createdAt: created,
+                status: .pending,
+                recordVersion: WatchPickupItem.computeRecordVersion(
+                    id: id, code: code, location: location, platform: "丰巢",
+                    status: .pending, createdAt: created,
+                    completedAt: nil, handedOffAt: nil, archivedAt: nil
+                )
+            )
+        }
+        let remoteSnapshot = WatchSyncSnapshot(
+            schemaVersion: WatchSyncSnapshot.currentSchemaVersion,
+            sourceEpoch: UUID(),
+            revision: 3,
+            generatedAt: base,
+            isAvailable: true,
+            items: items,
+            statusCounts: .zero
+        )
+        let syncedState = WatchLocalSyncState(
+            schemaVersion: WatchLocalSyncState.currentSchemaVersion,
+            remoteSnapshot: remoteSnapshot,
+            pendingOperations: [],
+            acknowledgedTombstones: [],
+            lastSyncedAt: base,
+            knownRemoteRevision: 3,
+            knownSourceEpoch: remoteSnapshot.sourceEpoch
+        )
+        let projectedNewest = WatchWidgetSnapshot.make(from: syncedState, sortOrder: .newestFirst, at: base)
+        XCTAssertTrue(projectedNewest.hasSynced)
+        XCTAssertTrue(projectedNewest.isAvailable)
+        XCTAssertEqual(projectedNewest.pendingCount, 4)
+        XCTAssertEqual(projectedNewest.items.count, WatchWidgetSnapshot.maxItems)
+        XCTAssertEqual(projectedNewest.primaryItem?.code, "100003")
+
+        let projectedSameLater = WatchWidgetSnapshot.make(
+            from: syncedState, sortOrder: .newestFirst, at: base.addingTimeInterval(300)
+        )
+        XCTAssertTrue(projectedNewest.hasSameContent(as: projectedSameLater))
+
+        let offlineOp = WatchPickupOperation(
+            recordID: items[3].id,
+            expectedRecordVersion: items[3].recordVersion,
+            expectedCode: items[3].code,
+            createdAt: base.addingTimeInterval(10)
+        )
+        var afterOfflineComplete = syncedState
+        afterOfflineComplete.pendingOperations = [offlineOp]
+        let projectedOffline = WatchWidgetSnapshot.make(from: afterOfflineComplete, sortOrder: .newestFirst, at: base)
+        XCTAssertEqual(projectedOffline.pendingCount, 3)
+        XCTAssertEqual(projectedOffline.pendingSyncCount, 1)
+        XCTAssertEqual(projectedOffline.primaryItem?.code, "100002")
+        XCTAssertFalse(projectedNewest.hasSameContent(as: projectedOffline))
+
+        let unavailableRemote = WatchSyncSnapshot.unavailable(sourceEpoch: remoteSnapshot.sourceEpoch, revision: 4, at: base)
+        var unavailableState = syncedState
+        unavailableState.remoteSnapshot = unavailableRemote
+        let projectedUnavailable = WatchWidgetSnapshot.make(from: unavailableState, at: base)
+        XCTAssertFalse(projectedUnavailable.isAvailable)
+        XCTAssertEqual(projectedUnavailable.pendingCount, 0)
+
+        let fileURL = root.appendingPathComponent(WatchWidgetSnapshotFile.filename)
+        try WatchWidgetSnapshotFile.write(projectedOffline, to: fileURL)
+        let reloaded = try WatchWidgetSnapshotFile.read(from: fileURL)
+        XCTAssertEqual(reloaded, projectedOffline)
+        let raw = try String(contentsOf: fileURL, encoding: .utf8)
+        XCTAssertFalse(raw.contains("secret-raw-sms"))
+
+        let badVersion = WatchWidgetSnapshot(
+            version: 999, updatedAt: base, hasSynced: true, isAvailable: true,
+            pendingCount: 0, pendingSyncCount: 0, items: []
+        )
+        let badURL = root.appendingPathComponent("bad.json")
+        try JSONEncoder().encode(badVersion).write(to: badURL)
+        XCTAssertThrowsError(try WatchWidgetSnapshotFile.read(from: badURL))
+
+        let listURL = WatchWidgetLink.url()
+        XCTAssertTrue(WatchWidgetLink.isPickupURL(listURL))
+        XCTAssertNil(WatchWidgetLink.recordID(in: listURL))
+        let itemURL = WatchWidgetLink.url(id: items[2].id)
+        XCTAssertTrue(WatchWidgetLink.isPickupURL(itemURL))
+        XCTAssertEqual(WatchWidgetLink.recordID(in: itemURL), items[2].id)
+        XCTAssertFalse(WatchWidgetLink.isPickupURL(URL(string: "https://example.invalid")!))
+    }
+
+    func testWatchSyncEnginePublishesWidgetStateOnlyWhenLocalStateChanges() async throws {
+        final class SnapshotCollector: @unchecked Sendable {
+            private let lock = NSLock()
+            private var snapshots: [WatchWidgetSnapshot] = []
+            func append(_ snapshot: WatchWidgetSnapshot) { lock.withLock { snapshots.append(snapshot) } }
+            var count: Int { lock.withLock { snapshots.count } }
+            var last: WatchWidgetSnapshot? { lock.withLock { snapshots.last } }
+        }
+
+        let env = try TestSyncEnvironment()
+        defer { env.cleanup() }
+
+        let collector = SnapshotCollector()
+        let watchEngine = WatchSyncClientEngine(
+            localStore: env.watchLocalStore,
+            transport: env.transportPair.watchTransport,
+            fastPullCooldown: 0,
+            onWidgetStateChange: { localState in
+                collector.append(WatchWidgetSnapshot.make(from: localState))
+            }
+        )
+
+        _ = try await env.repository.importText("【丰巢】已到1号柜，取件码111111", source: .paste)
+        _ = try await env.repository.importText("【中通】已到北门驿站，取件码222222", source: .paste)
+
+        env.transportPair.setLinkState(
+            watchActivated: true, watchReachable: true,
+            phoneActivated: true, phoneReachable: true, emitEvents: false
+        )
+        await env.phoneEngine.start()
+        await watchEngine.start()
+        await env.pump()
+
+        let afterSyncCount = collector.count
+        let syncedSnapshot = try XCTUnwrap(collector.last)
+        XCTAssertTrue(syncedSnapshot.hasSynced)
+        XCTAssertEqual(syncedSnapshot.pendingCount, 2)
+
+        // Connection flicker without local state mutation must not republish widget state.
+        env.transportPair.setLinkState(
+            watchActivated: true, watchReachable: false,
+            phoneActivated: false, phoneReachable: false
+        )
+        await env.pump()
+        XCTAssertEqual(collector.count, afterSyncCount)
+
+        // Offline completion on Watch updates widget snapshot immediately before iPhone reconnects.
+        let firstItem = await watchEngine.currentState().displayedPendingItems(sortedBy: .newestFirst).first
+        let target = try XCTUnwrap(firstItem)
+        _ = await watchEngine.markCompleted(target)
+        let afterComplete = try XCTUnwrap(collector.last)
+        XCTAssertEqual(afterComplete.pendingCount, 1)
+        XCTAssertEqual(afterComplete.pendingSyncCount, 1)
+        XCTAssertFalse(afterComplete.items.contains(where: { $0.id == target.id }))
+    }
+
     // MARK: - Helpers
 
     private func makeRecord(

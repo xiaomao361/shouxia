@@ -2,10 +2,12 @@ import SwiftUI
 
 struct WatchPickupListView: View {
     @ObservedObject var store: WatchPickupStore
+    @Binding var deepLinkRequest: WatchDeepLinkRequest?
+    @State private var navigationPath: [WatchPickupItem] = []
     @State private var itemPendingConfirmation: WatchPickupItem?
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navigationPath) {
             Group {
                 if store.pendingItems.isEmpty {
                     emptyContent
@@ -16,6 +18,12 @@ struct WatchPickupListView: View {
             .navigationTitle(navigationTitle)
             .navigationDestination(for: WatchPickupItem.self) { item in
                 WatchPickupDetailView(item: item, store: store)
+            }
+            .onAppear {
+                handleDeepLink(deepLinkRequest)
+            }
+            .onChange(of: deepLinkRequest) { request in
+                handleDeepLink(request)
             }
             .confirmationDialog(
                 "确认已取到？",
@@ -41,6 +49,17 @@ struct WatchPickupListView: View {
 
     private var navigationTitle: String {
         store.pendingItems.isEmpty ? "收下" : "待取 \(store.pendingItems.count)"
+    }
+
+    private func handleDeepLink(_ request: WatchDeepLinkRequest?) {
+        guard let request else { return }
+        if let recordID = request.recordID,
+           let target = store.pendingItems.first(where: { $0.id == recordID }) {
+            navigationPath = [target]
+        } else {
+            navigationPath = []
+        }
+        deepLinkRequest = nil
     }
 
     private var pickupList: some View {

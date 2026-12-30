@@ -10,6 +10,16 @@
 		71A000000000000000000001 /* AutomationTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000001 /* AutomationTutorialView.swift */; };
 		71A000000000000000000002 /* Tutorials in Resources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000002 /* Tutorials */; };
 		71A000000000000000000003 /* Shortcuts in Resources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000003 /* Shortcuts */; };
+		810000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */; };
+		810000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */; };
+		810000000000000000000003 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */; };
+		810000000000000000000004 /* Shared/WatchSync/WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */; };
+		810000000000000000000005 /* Shared/WatchSync/WatchLocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */; };
+		810000000000000000000006 /* ShouxiaWatch/WatchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */; };
+		810000000000000000000007 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000004 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift */; };
+		810000000000000000000008 /* ShouxiaWatchWidgets/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000007 /* ShouxiaWatchWidgets/PrivacyInfo.xcprivacy */; };
+		810000000000000000000009 /* ShouxiaWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 820000000000000000000008 /* ShouxiaWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		81000000000000000000000A /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */; };
 		91A000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */; };
 		91A000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */; };
 		91A000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */; };
@@ -105,6 +115,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		830000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 850000000000000000000001;
+			remoteInfo = ShouxiaWatchWidgets;
+		};
 		930000000000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A40000000000000000000001 /* Project object */;
@@ -136,6 +153,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		8D0000000000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				810000000000000000000009 /* ShouxiaWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9D0000000000000000000001 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -165,6 +193,14 @@
 		71B000000000000000000001 /* AutomationTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomationTutorialView.swift; sourceTree = "<group>"; };
 		71B000000000000000000002 /* Tutorials */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Tutorials; sourceTree = "<group>"; };
 		71B000000000000000000003 /* Shortcuts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Shortcuts; sourceTree = "<group>"; };
+		820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchWidgetSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchWidgetPublisher.swift; sourceTree = SOURCE_ROOT; };
+		820000000000000000000003 /* ShouxiaWatch/ShouxiaWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShouxiaWatch/ShouxiaWatch.entitlements; sourceTree = SOURCE_ROOT; };
+		820000000000000000000004 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift; sourceTree = SOURCE_ROOT; };
+		820000000000000000000005 /* ShouxiaWatchWidgets/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ShouxiaWatchWidgets/Info.plist; sourceTree = SOURCE_ROOT; };
+		820000000000000000000006 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShouxiaWatchWidgets/ShouxiaWatchWidgets.entitlements; sourceTree = SOURCE_ROOT; };
+		820000000000000000000007 /* ShouxiaWatchWidgets/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ShouxiaWatchWidgets/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		820000000000000000000008 /* ShouxiaWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShouxiaWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchSyncModels.swift; sourceTree = SOURCE_ROOT; };
 		920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchLocalStores.swift; sourceTree = SOURCE_ROOT; };
 		920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchSyncEngines.swift; sourceTree = SOURCE_ROOT; };
@@ -267,6 +303,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		870000000000000000000001 /* ShouxiaWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				820000000000000000000004 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift */,
+				820000000000000000000005 /* ShouxiaWatchWidgets/Info.plist */,
+				820000000000000000000006 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.entitlements */,
+				820000000000000000000007 /* ShouxiaWatchWidgets/PrivacyInfo.xcprivacy */,
+			);
+			name = ShouxiaWatchWidgets;
+			sourceTree = "<group>";
+		};
 		970000000000000000000001 /* WatchSync */ = {
 			isa = PBXGroup;
 			children = (
@@ -274,6 +321,7 @@
 				920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */,
 				920000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift */,
 				920000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift */,
+				820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */,
 			);
 			name = WatchSync;
 			sourceTree = "<group>";
@@ -283,12 +331,14 @@
 			children = (
 				920000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift */,
 				920000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift */,
+				820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */,
 				920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */,
 				920000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift */,
 				92000000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift */,
 				92000000000000000000000B /* ShouxiaWatch/Assets.xcassets */,
 				92000000000000000000000C /* ShouxiaWatch/PrivacyInfo.xcprivacy */,
 				92000000000000000000000D /* ShouxiaWatch/Info.plist */,
+				820000000000000000000003 /* ShouxiaWatch/ShouxiaWatch.entitlements */,
 			);
 			name = ShouxiaWatch;
 			sourceTree = "<group>";
@@ -318,6 +368,7 @@
 				A70000000000000000000002 /* Shouxia */,
 				970000000000000000000001 /* WatchSync */,
 				970000000000000000000002 /* ShouxiaWatch */,
+				870000000000000000000001 /* ShouxiaWatchWidgets */,
 				A70000000000000000000008 /* ShouxiaTests */,
 				A70000000000000000000009 /* Products */,
 			);
@@ -410,6 +461,7 @@
 				A2000000000000000000000C /* ShouxiaTests.xctest */,
 				B20000000000000000000005 /* ShouxiaWidgets.appex */,
 				92000000000000000000000E /* ShouxiaWatch.app */,
+				820000000000000000000008 /* ShouxiaWatchWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -490,6 +542,22 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		850000000000000000000001 /* ShouxiaWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 880000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatchWidgets" */;
+			buildPhases = (
+				890000000000000000000001 /* Sources */,
+				8A0000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShouxiaWatchWidgets;
+			productName = ShouxiaWatchWidgets;
+			productReference = 820000000000000000000008 /* ShouxiaWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		950000000000000000000001 /* ShouxiaWatch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 980000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatch" */;
@@ -497,10 +565,12 @@
 				990000000000000000000001 /* Sources */,
 				960000000000000000000001 /* Frameworks */,
 				9A0000000000000000000001 /* Resources */,
+				8D0000000000000000000001 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8B0000000000000000000001 /* PBXTargetDependency */,
 			);
 			name = ShouxiaWatch;
 			productName = ShouxiaWatch;
@@ -613,6 +683,7 @@
 			targets = (
 				S50000000000000000000001 /* ShouxiaShare */,
 				B50000000000000000000001 /* ShouxiaWidgets */,
+				850000000000000000000001 /* ShouxiaWatchWidgets */,
 				950000000000000000000001 /* ShouxiaWatch */,
 				A50000000000000000000001 /* Shouxia */,
 				A50000000000000000000002 /* ShouxiaTests */,
@@ -621,6 +692,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		8A0000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				810000000000000000000008 /* ShouxiaWatchWidgets/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9A0000000000000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -662,6 +741,18 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		890000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				810000000000000000000003 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */,
+				810000000000000000000004 /* Shared/WatchSync/WatchSyncModels.swift in Sources */,
+				810000000000000000000005 /* Shared/WatchSync/WatchLocalStores.swift in Sources */,
+				810000000000000000000006 /* ShouxiaWatch/WatchTheme.swift in Sources */,
+				810000000000000000000007 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		990000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -670,8 +761,10 @@
 				91B000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */,
 				91B000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */,
 				91B000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */,
+				810000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */,
 				91B000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift in Sources */,
 				91B000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift in Sources */,
+				810000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift in Sources */,
 				91B000000000000000000008 /* ShouxiaWatch/WatchTheme.swift in Sources */,
 				91B000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift in Sources */,
 				91B00000000000000000000A /* ShouxiaWatch/WatchPickupDetailView.swift in Sources */,
@@ -725,6 +818,7 @@
 				91A000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift in Sources */,
 				91A000000000000000000003 /* Shared/WatchSync/WatchSyncEngines.swift in Sources */,
 				91A000000000000000000004 /* Shared/WatchSync/WatchSessionBridge.swift in Sources */,
+				81000000000000000000000A /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */,
 				91A000000000000000000005 /* Shouxia/Services/PhoneWatchSyncCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -782,6 +876,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		8B0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 850000000000000000000001 /* ShouxiaWatchWidgets */;
+			targetProxy = 830000000000000000000001 /* PBXContainerItemProxy */;
+		};
 		9B0000000000000000000001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 950000000000000000000001 /* ShouxiaWatch */;
@@ -805,11 +904,68 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		8C0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWatchWidgets/ShouxiaWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 44;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.4.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		8C0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWatchWidgets/ShouxiaWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 44;
+				DEVELOPMENT_TEAM = A5L4GGX82X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShouxiaWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.4.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhouwei.shouxia.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Release;
+		};
 		9C0000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWatch/ShouxiaWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 44;
 				DEVELOPMENT_TEAM = A5L4GGX82X;
@@ -839,6 +995,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShouxiaWatch/ShouxiaWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 44;
 				DEVELOPMENT_TEAM = A5L4GGX82X;
@@ -1155,6 +1312,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		880000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C0000000000000000000001 /* Debug */,
+				8C0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		980000000000000000000001 /* Build configuration list for PBXNativeTarget "ShouxiaWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

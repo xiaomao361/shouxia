@@ -203,6 +203,7 @@ actor WatchSyncClientEngine {
     private let localStore: WatchLocalSyncStore
     private let transport: WatchConnectivityTransport
     private let onStateChange: @Sendable (WatchClientState) -> Void
+    private let onWidgetStateChange: (@Sendable (WatchLocalSyncState) -> Void)?
     private let fastPullCooldown: TimeInterval
 
     private var connectionState: WatchConnectionState
@@ -215,12 +216,14 @@ actor WatchSyncClientEngine {
     private var isActivated = false
     private var lastFastPullAttemptAt: Date?
     private var stateSequence: UInt64 = 0
+    private var lastNotifiedWidgetSnapshot: WatchWidgetSnapshot?
 
     init(
         localStore: WatchLocalSyncStore = WatchLocalSyncStore(),
         transport: WatchConnectivityTransport,
         fastPullCooldown: TimeInterval = 0.5,
-        onStateChange: @escaping @Sendable (WatchClientState) -> Void = { _ in }
+        onStateChange: @escaping @Sendable (WatchClientState) -> Void = { _ in },
+        onWidgetStateChange: (@Sendable (WatchLocalSyncState) -> Void)? = nil
     ) {
         self.localStore = localStore
         self.transport = transport
@@ -228,6 +231,7 @@ actor WatchSyncClientEngine {
         // Avoid synchronous WCSession XPC during Watch app init; read state asynchronously in start().
         self.connectionState = .inactive
         self.onStateChange = onStateChange
+        self.onWidgetStateChange = onWidgetStateChange
     }
 
     func currentState() -> WatchClientState {
@@ -659,6 +663,13 @@ actor WatchSyncClientEngine {
 
     private func emitState() {
         stateSequence &+= 1
+        if let onWidgetStateChange {
+            let widgetSnapshot = WatchWidgetSnapshot.make(from: localState)
+            if lastNotifiedWidgetSnapshot?.hasSameContent(as: widgetSnapshot) != true {
+                lastNotifiedWidgetSnapshot = widgetSnapshot
+                onWidgetStateChange(localState)
+            }
+        }
         onStateChange(buildState())
     }
 }

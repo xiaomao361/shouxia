@@ -19,6 +19,7 @@ final class WatchPickupStore: ObservableObject {
             UserDefaults.standard.set(sortOrder.rawValue, forKey: Self.sortOrderDefaultsKey)
             if let latestState {
                 applyMerged(from: latestState.localState)
+                WatchWidgetPublisher.publish(localState: latestState.localState, sortOrder: sortOrder)
             }
         }
     }
@@ -65,6 +66,8 @@ final class WatchPickupStore: ObservableObject {
             self.syncPhase = .neverSynced
         }
 
+        WatchWidgetPublisher.publish(localState: bootstrapLocalState, sortOrder: initialSortOrder)
+
         let transport = WCSessionTransport()
         let box = WeakStoreBox()
         self.engine = WatchSyncClientEngine(
@@ -73,6 +76,9 @@ final class WatchPickupStore: ObservableObject {
                 Task { @MainActor in
                     box.store?.apply(state)
                 }
+            },
+            onWidgetStateChange: { localState in
+                WatchWidgetPublisher.publish(localState: localState)
             }
         )
         box.store = self
