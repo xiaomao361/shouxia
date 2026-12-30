@@ -785,6 +785,87 @@ extension HybridPickupRecognitionTests {
         XCTAssertEqual(result.candidates.map(\.location), [location, location, nil])
         XCTAssertEqual(result.candidates.map(\.platform), ["中通", "中通", "申通"])
     }
+
+    func testSchemeLessShortURLsDoNotTriggerUncertainCodeReviewOrFalsePositives() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for slug in ["rzlaP", "r2laP", "3zlaP", "a1b2c", "123456"] {
+            let text = "【丰巢】凭取件码 73800340 至东宝花园北门 2 号楼东侧取件。快递员 p.fcbox.com/\(slug)"
+            for channel in [HybridPickupRecognizer.Channel.automatic, .manual] {
+                let result = try live.recognize(text, channel: channel)
+                XCTAssertEqual(result.status, .accepted, "\(slug) [\(channel)]")
+                XCTAssertEqual(result.candidates.map(\.code), ["73800340"], "\(slug) [\(channel)]")
+            }
+        }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"), recognizer: live)
+        let imported = try await repo.importText(
+            "【丰巢】凭取件码 73800340 至东宝花园北门 2 号楼东侧取件。快递员 p.fcbox.com/r2laP",
+            source: .smsAutomation
+        )
+        XCTAssertEqual(imported.addedRecords.map(\.code), ["73800340"])
+
+        for negative in ["包裹已到北门驿站，p.fcbox.com/829146", "【丰巢】已到柜，详情 t.cn/A6x123"] {
+            let result = try live.recognize(negative, channel: .automatic)
+            XCTAssertTrue(result.candidates.isEmpty, negative)
+        }
+        XCTAssertEqual(try live.recognize("取件码1234/5678", channel: .automatic).status, .review)
+    }
+
+    func testForwardedSMSMetadataAndDeviceModelsDoNotTriggerReview() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let repo = PickupRepository(fileURL: root.appendingPathComponent("records.json"), recognizer: live)
+
+        let forwarderSamples = [
+            """
+            1068000000001234
+
+            1068000000001234
+            【丰巢】凭取件码73800340至东宝花园北门2号楼东侧取件。快递员p.fcbox.com/r2laP
+            SIM1_中国联通_+8613800138000
+            SubId：1
+            2026-12-30 19:42:12
+            samsung SM-F9560
+            """,
+            """
+            【丰巢】凭取件码73800340至东宝花园北门2号楼东侧取件。快递员p.fcbox.com/rzlaP
+            SIM2_中国移动_13800138000
+            SubId: 2
+            2026-12-30 20:05:00
+            备用机 F9560
+            """,
+            """
+            【丰巢】凭取件码73800340至东宝花园北门2号楼东侧取件。
+            HUAWEI ALN-AL00
+            """,
+            """
+            【丰巢】凭取件码73800340至东宝花园北门2号楼东侧取件。
+            Xiaomi 24031PN0DC
+            """,
+        ]
+
+        for sample in forwarderSamples {
+            let result = try live.recognize(sample, channel: .automatic)
+            XCTAssertEqual(result.status, .accepted, sample)
+            XCTAssertEqual(result.candidates.map(\.code), ["73800340"], sample)
+        }
+
+        let imported = try await repo.importText(forwarderSamples[0], source: .smsAutomation)
+        XCTAssertEqual(imported.addedRecords.map(\.code), ["73800340"])
+        XCTAssertNil(imported.partialMessage)
+
+        let twoMessages = """
+        【丰巢】凭取件码73800340至东宝花园北门2号楼东侧取件。
+        SIM1_中国联通_+8613800138000
+        SubId：1
+        2026-12-30 19:42:12
+        samsung SM-F9560
+        【菜鸟驿站】您的包裹已到北门菜鸟驿站，取件码3-2-4012。
+        """
+        let batch = try live.recognize(twoMessages, channel: .automatic)
+        XCTAssertEqual(batch.status, .accepted)
+        XCTAssertEqual(batch.candidates.map(\.code), ["73800340", "3-2-4012"])
+    }
 }
 
 final class PickupDetailTests: XCTestCase {

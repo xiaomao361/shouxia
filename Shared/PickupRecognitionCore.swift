@@ -204,6 +204,10 @@ struct PickupRecognitionCore: Sendable {
     static let token = #"[A-Za-z0-9]+(?:-[A-Za-z0-9]+){0,4}"#
     static let placeSuffix = #"(?:驿站|快递超市|快递柜|丰巢柜|代收点|服务站|便利店|超市|门卫室|自提柜)"#
     static let locationField = #"(?:领取地点|取件地点|取件地址|(?<!收货)(?<!收件)地址)[ \t]*[:：]"#
+    /// Scheme-less URL with a domain and path (e.g. `p.fcbox.com/r2laP`, `t.cn/A6x123`).
+    static let bareURL = #"(?<![A-Za-z0-9@./-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,12}/[A-Za-z0-9._~/?#=&%+-]+"#
+    /// Device brand + model line appended by SMS forwarders (e.g. `samsung SM-F9560`, `HUAWEI ALN-AL00`).
+    static let deviceModelLine = #"(?:^|\n)[ \t]*(?:samsung|xiaomi|redmi|huawei|honor|oppo|oneplus|realme|iqoo|google|pixel|motorola|moto|meizu|nubia|sony|nothing|zte|lenovo|asus|nokia|poco)[ \t]+(?=[A-Za-z0-9 _.-]*[0-9])[A-Za-z0-9][A-Za-z0-9 _.-]{1,32}[ \t]*(?=\r?\n|$)"#
 
     static func normalize(_ input: String) -> String {
         var text = String(String.UnicodeScalarView(input.unicodeScalars.map { scalar in
@@ -583,6 +587,11 @@ struct PickupRecognitionCore: Sendable {
         let patterns = [
             #"(?<![A-Za-z0-9])1[3-9][0-9][ \t-]*[*×Xx]{4}[ \t-]*[0-9]{4}(?![A-Za-z0-9])"#,
             #"https?://[^\s，,。；;]+"#,
+            Self.bareURL,
+            // SMS forwarder metadata footers (e.g. Android SmsForwarder -> Bark: SIM/SubId, timestamp, device model).
+            #"(?:^|\n)[ \t]*(?:SIM[ \t]*[0-9]+[_:：]|SubId[ \t]*[:：])(?:(?!"# + Self.label + #")[^\n]*\n){1,3}[ \t]*20[0-9]{2}[-/.][0-9]{1,2}[-/.][0-9]{1,2}[ \t]+[0-9]{1,2}:[0-9]{2}:[0-9]{2}[ \t]*(?:\r?\n(?![ \t]*(?:"# + Self.label + #"|[【\[〖]))[^\n]{1,64})?(?=\r?\n|$)"#,
+            #"(?:^|\n)[ \t]*(?:SIM[ \t]*[0-9]+[_:：][^\n]*|SubId[ \t]*[:：][^\n]*)"#,
+            Self.deviceModelLine,
             #"(?:^|\n)[ \t]*(?:"# + courierNames + #")[ \t]+[A-Za-z0-9]{8,24}(?![A-Za-z0-9])"#,
             #"(?:^|\n)[ \t]*(?:收(?:件人|货人)?[ \t：:]|收货地址|收件地址)(?:(?!"# + Self.label + #")[^，,。；;\n])*"#,
             #"(?:手机(?:号(?:码)?|尾号)?|电话(?:号(?:码)?|尾号)?|客服(?:电话)?|运单(?:号|尾号)?|物流单号|订单(?:号|尾号)|包裹尾号|快件尾号|邮件尾号|尾号|分机(?:号)?|验证码|校验码|房号)[ \t:：为是]*[A-Za-z0-9*×]+(?:[ \t-]+[A-Za-z0-9*×]+)*"#,
@@ -710,7 +719,7 @@ struct PickupRecognitionCore: Sendable {
             while next < rows.count, value.count < 80 {
                 let row = rows[next].trimmingCharacters(in: .whitespaces)
                 guard !row.isEmpty,
-                      !Self.matches(Self.label + #"|[【\[〖]|[:：]|电话|取件|收件|收货|信息|短信|谢谢|感谢|温馨提示|https?://|^(?:请|凭|包裹|快件|已到|已存|送至)"#, in: row),
+                      !Self.matches(Self.label + #"|[【\[〖]|[:：]|电话|取件|收件|收货|信息|短信|谢谢|感谢|温馨提示|https?://|"# + Self.bareURL + #"|^(?:请|凭|包裹|快件|已到|已存|送至)"#, in: row),
                       !Self.validCode(row) else { break }
                 let completePlace = Self.matches(Self.placeSuffix + #"$|店$"#, in: value)
                 let continuation = Self.matches(#"^(?:边|旁|对面|附近|内|外|室内|门口|快递柜|快递超市|[0-9])"#, in: row)
@@ -797,7 +806,7 @@ struct PickupRecognitionCore: Sendable {
         value = value.replacingOccurrences(of: #"^了"#, with: "", options: .regularExpression)
         value = Self.balancedBrackets(value)
         guard (2...80).contains(value.count), !["这里", "那里", "代收点", "到了"].contains(value),
-              !Self.matches(#"\d{10,}|https?://|[【】\[\]]|验证码"#, in: value) else { return nil }
+              !Self.matches(#"\d{10,}|https?://|"# + Self.bareURL + #"|[【】\[\]]|验证码"#, in: value) else { return nil }
         return value
     }
 

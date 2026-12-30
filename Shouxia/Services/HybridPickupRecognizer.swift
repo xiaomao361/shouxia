@@ -168,7 +168,7 @@ struct HybridPickupRecognizer: Sendable {
         guard let raw else { return nil }
         let place = raw.replacingOccurrences(of: "\n", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard (2...80).contains(place.count), place.rangeOfCharacter(from: .controlCharacters) == nil,
-              !Core.matches(#"电话|手机|收件人|收货地址|快递员|验证码|尾号|运单|取件码|https?://|[＊*×…]|\.{3}|(?:\d[ -]*){10}|格口"#, in: place)
+              !Core.matches(#"电话|手机|收件人|收货地址|快递员|验证码|尾号|运单|取件码|https?://|"# + Core.bareURL + #"|[＊*×…]|\.{3}|(?:\d[ -]*){10}|格口"#, in: place)
         else { return nil }
         return place
     }
@@ -433,7 +433,7 @@ private extension HybridPickupRecognizer {
     }
 
     static let listCue = #"待取(?!消)|待领|待自提|包裹列表|自提凭证|自取密钥|提取号|已入柜|取件门店|取件网点|取件点|取件地点|快递自提"#
-    static let unrelatedNumber = #"订单|单号|尾号|电话|联系方式|客服|快递员|验证码|序列号|寄件|收货地址|收件人|https?://|[0-9][:：][0-9]"#
+    static let unrelatedNumber = #"订单|单号|尾号|电话|联系方式|客服|快递员|验证码|序列号|寄件|收货地址|收件人|https?://|"# + Core.bareURL + #"|[0-9][:：][0-9]"#
     static let logistics = #"物流详情|物流服务|物流轨迹|订单编号|收货地址|快递员|拨打电话|签收时间|已签收"#
     static let courierNames = PickupDirectory.couriers.flatMap { [$0.name] + $0.aliases }
         .sorted { $0.count > $1.count }.map(NSRegularExpression.escapedPattern(for:)).joined(separator: "|")
