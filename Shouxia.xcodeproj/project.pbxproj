@@ -12,6 +12,7 @@
 		71A000000000000000000003 /* Shortcuts in Resources */ = {isa = PBXBuildFile; fileRef = 71B000000000000000000003 /* Shortcuts */; };
 		810000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */; };
 		810000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */; };
+		81000000000000000000000B /* ShouxiaWatch/WatchSyncRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000009 /* ShouxiaWatch/WatchSyncRuntime.swift */; };
 		810000000000000000000003 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */; };
 		810000000000000000000004 /* Shared/WatchSync/WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* Shared/WatchSync/WatchSyncModels.swift */; };
 		810000000000000000000005 /* Shared/WatchSync/WatchLocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000002 /* Shared/WatchSync/WatchLocalStores.swift */; };
@@ -195,6 +196,7 @@
 		71B000000000000000000003 /* Shortcuts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Shortcuts; sourceTree = "<group>"; };
 		820000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchSync/WatchWidgetSnapshot.swift; sourceTree = SOURCE_ROOT; };
 		820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchWidgetPublisher.swift; sourceTree = SOURCE_ROOT; };
+		820000000000000000000009 /* ShouxiaWatch/WatchSyncRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatch/WatchSyncRuntime.swift; sourceTree = SOURCE_ROOT; };
 		820000000000000000000003 /* ShouxiaWatch/ShouxiaWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShouxiaWatch/ShouxiaWatch.entitlements; sourceTree = SOURCE_ROOT; };
 		820000000000000000000004 /* ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShouxiaWatchWidgets/ShouxiaWatchWidgets.swift; sourceTree = SOURCE_ROOT; };
 		820000000000000000000005 /* ShouxiaWatchWidgets/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ShouxiaWatchWidgets/Info.plist; sourceTree = SOURCE_ROOT; };
@@ -331,6 +333,7 @@
 			children = (
 				920000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift */,
 				920000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift */,
+				820000000000000000000009 /* ShouxiaWatch/WatchSyncRuntime.swift */,
 				820000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift */,
 				920000000000000000000008 /* ShouxiaWatch/WatchTheme.swift */,
 				920000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift */,
@@ -764,6 +767,7 @@
 				810000000000000000000001 /* Shared/WatchSync/WatchWidgetSnapshot.swift in Sources */,
 				91B000000000000000000006 /* ShouxiaWatch/ShouxiaWatchApp.swift in Sources */,
 				91B000000000000000000007 /* ShouxiaWatch/WatchPickupStore.swift in Sources */,
+				81000000000000000000000B /* ShouxiaWatch/WatchSyncRuntime.swift in Sources */,
 				810000000000000000000002 /* ShouxiaWatch/WatchWidgetPublisher.swift in Sources */,
 				91B000000000000000000008 /* ShouxiaWatch/WatchTheme.swift in Sources */,
 				91B000000000000000000009 /* ShouxiaWatch/WatchPickupListView.swift in Sources */,

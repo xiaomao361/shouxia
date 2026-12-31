@@ -13,8 +13,12 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
     private var eventHandler: (@Sendable (WatchTransportEvent) -> Void)?
     private var requestHandler: (@Sendable (WatchWireDictionary) async -> WatchWireDictionary?)?
     private var userInfoHandler: (@Sendable (WatchWireDictionary) async -> Void)?
+    private var applicationContextHandler: (@Sendable (WatchWireDictionary) async -> Void)?
     private var activatedOnce = false
     private var pendingReactivation = false
+    private var activeDeliveryCount = 0
+    private var activationWaiters: [WatchVoidContinuationGuard] = []
+    private var drainWaiters: [WatchVoidContinuationGuard] = []
 
     override init() {
         super.init()
@@ -55,27 +59,115 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
         }
     }
 
+    func setApplicationContextHandler(_ handler: @escaping @Sendable (WatchWireDictionary) async -> Void) {
+        lock.withLock {
+            applicationContextHandler = handler
+        }
+    }
+
     func activate() {
         guard let session else {
             emit(.stateChanged(.unsupported))
+            resumeActivationWaiters()
             return
         }
-        let shouldActivate = lock.withLock { () -> Bool in
+        let action = lock.withLock { () -> Int in
             session.delegate = self
             if session.activationState == .activated {
                 activatedOnce = true
-                return false
+                return 0
+            }
+            if activatedOnce && !pendingReactivation {
+                return 1
             }
             activatedOnce = true
-            return true
+            return 2
         }
-        if shouldActivate {
+        switch action {
+        case 0:
+            emit(.stateChanged(Self.mapState(from: session, error: nil)))
+            resumeActivationWaiters()
+        case 1:
+            // Activation is already in flight; delegate callback will emit final state.
+            break
+        default:
             emit(.stateChanged(.connecting))
             session.activate()
-        } else {
-            emit(.stateChanged(Self.mapState(from: session, error: nil)))
         }
     }
+
+    func waitForActivation(timeoutNanoseconds: UInt64 = 2_000_000_000) async {
+        guard let session else { return }
+        if session.activationState == .activated { return }
+        activate()
+        if session.activationState == .activated { return }
+
+        await withCheckedContinuation { continuation in
+            let guardBox = WatchVoidContinuationGuard(continuation)
+            let alreadyDone = lock.withLock { () -> Bool in
+                if session.activationState == .activated {
+                    return true
+                }
+                activationWaiters.append(guardBox)
+                return false
+            }
+            if alreadyDone {
+                guardBox.resume()
+                return
+            }
+            Task {
+                try? await Task.sleep(nanoseconds: timeoutNanoseconds)
+                guardBox.resume()
+            }
+        }
+    }
+
+    #if os(watchOS)
+    /// Waits until `WCSession` is activated, `hasContentPending` is `false`, and all tracked
+    /// async delegate deliveries have completed (bounded by `timeoutNanoseconds`).
+    func waitUntilBackgroundDeliveriesComplete(timeoutNanoseconds: UInt64 = 10_000_000_000) async {
+        guard let session else { return }
+        activate()
+
+        let deadline = Date().addingTimeInterval(Double(timeoutNanoseconds) / 1_000_000_000)
+        let activationObs = session.observe(\.activationState, options: [.new]) { [weak self] _, _ in
+            self?.notifyDrainWaiters()
+        }
+        let pendingObs = session.observe(\.hasContentPending, options: [.new]) { [weak self] _, _ in
+            self?.notifyDrainWaiters()
+        }
+        defer {
+            activationObs.invalidate()
+            pendingObs.invalidate()
+        }
+
+        while Date() < deadline {
+            let isQuiescent = lock.withLock {
+                session.activationState == .activated
+                    && !session.hasContentPending
+                    && activeDeliveryCount == 0
+            }
+            if isQuiescent {
+                // Brief settle window so any delegate callback dispatched concurrently with
+                // `hasContentPending` flipping to `false` registers before we complete the task.
+                try? await Task.sleep(nanoseconds: 150_000_000)
+                let stillQuiescent = lock.withLock {
+                    session.activationState == .activated
+                        && !session.hasContentPending
+                        && activeDeliveryCount == 0
+                }
+                if stillQuiescent {
+                    return
+                }
+                continue
+            }
+
+            let remaining = max(0.05, deadline.timeIntervalSinceNow)
+            let waitNanos = UInt64(min(remaining, 0.5) * 1_000_000_000)
+            await waitForDrainSignal(maxNanoseconds: waitNanos)
+        }
+    }
+    #endif
 
     func updateApplicationContext(_ context: WatchWireDictionary) throws {
         guard let session else { throw WatchTransportError.unsupported }
@@ -234,6 +326,65 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
         lock.withLock { userInfoHandler }
     }
 
+    private func currentApplicationContextHandler() -> (@Sendable (WatchWireDictionary) async -> Void)? {
+        lock.withLock { applicationContextHandler }
+    }
+
+    private func runTrackedDelivery(_ work: @escaping @Sendable () async -> Void) {
+        lock.withLock { activeDeliveryCount += 1 }
+        Task { [weak self] in
+            defer { self?.finishTrackedDelivery() }
+            await work()
+        }
+    }
+
+    private func finishTrackedDelivery() {
+        let waiters = lock.withLock { () -> [WatchVoidContinuationGuard] in
+            activeDeliveryCount = max(0, activeDeliveryCount - 1)
+            let list = drainWaiters
+            drainWaiters.removeAll()
+            return list
+        }
+        for waiter in waiters {
+            waiter.resume()
+        }
+    }
+
+    private func notifyDrainWaiters() {
+        let waiters = lock.withLock { () -> [WatchVoidContinuationGuard] in
+            let list = drainWaiters
+            drainWaiters.removeAll()
+            return list
+        }
+        for waiter in waiters {
+            waiter.resume()
+        }
+    }
+
+    private func resumeActivationWaiters() {
+        let waiters = lock.withLock { () -> [WatchVoidContinuationGuard] in
+            let list = activationWaiters
+            activationWaiters.removeAll()
+            return list
+        }
+        for waiter in waiters {
+            waiter.resume()
+        }
+    }
+
+    private func waitForDrainSignal(maxNanoseconds: UInt64) async {
+        await withCheckedContinuation { continuation in
+            let guardBox = WatchVoidContinuationGuard(continuation)
+            lock.withLock {
+                drainWaiters.append(guardBox)
+            }
+            Task {
+                try? await Task.sleep(nanoseconds: maxNanoseconds)
+                guardBox.resume()
+            }
+        }
+    }
+
     private static func mapState(from session: WCSession, error: Error?) -> WatchConnectionState {
         if let error {
             return .error(error.localizedDescription)
@@ -285,8 +436,17 @@ extension WCSessionTransport: WCSessionDelegate {
         }
         let context = session.receivedApplicationContext
         if !context.isEmpty {
-            emit(.receivedApplicationContext(WatchWireDictionary(context)))
+            let wire = WatchWireDictionary(context)
+            if let handler = currentApplicationContextHandler() {
+                runTrackedDelivery {
+                    await handler(wire)
+                }
+            } else {
+                emit(.receivedApplicationContext(wire))
+            }
         }
+        resumeActivationWaiters()
+        notifyDrainWaiters()
     }
 
     #if os(iOS)
@@ -314,7 +474,14 @@ extension WCSessionTransport: WCSessionDelegate {
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         guard !applicationContext.isEmpty else { return }
-        emit(.receivedApplicationContext(WatchWireDictionary(applicationContext)))
+        let wire = WatchWireDictionary(applicationContext)
+        if let handler = currentApplicationContextHandler() {
+            runTrackedDelivery {
+                await handler(wire)
+            }
+            return
+        }
+        emit(.receivedApplicationContext(wire))
     }
 
     func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
@@ -356,7 +523,7 @@ extension WCSessionTransport: WCSessionDelegate {
         guard !userInfo.isEmpty else { return }
         let wire = WatchWireDictionary(userInfo)
         if let handler = currentUserInfoHandler() {
-            Task {
+            runTrackedDelivery {
                 #if os(iOS)
                 let bgToken = await MainActor.run { () -> UIBackgroundTaskIdentifier in
                     UIApplication.shared.beginBackgroundTask(withName: "ShouxiaWatchUserInfo")
@@ -418,6 +585,23 @@ private final class WatchMessageContinuationGuard: @unchecked Sendable {
             return continuation
         }
         target?.resume(throwing: error)
+    }
+}
+
+private final class WatchVoidContinuationGuard: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Void, Never>?
+
+    init(_ continuation: CheckedContinuation<Void, Never>) {
+        self.continuation = continuation
+    }
+
+    func resume() {
+        let target = lock.withLock { () -> CheckedContinuation<Void, Never>? in
+            defer { continuation = nil }
+            return continuation
+        }
+        target?.resume()
     }
 }
 #endif

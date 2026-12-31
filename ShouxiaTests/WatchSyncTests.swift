@@ -959,6 +959,74 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertFalse(afterComplete.items.contains(where: { $0.id == target.id }))
     }
 
+    func testColdBackgroundApplicationContextUpdatesPersistedStateAndWidgetBeforeStart() async throws {
+        final class SnapshotCollector: @unchecked Sendable {
+            private let lock = NSLock()
+            private var snapshots: [WatchWidgetSnapshot] = []
+            func append(_ snapshot: WatchWidgetSnapshot) { lock.withLock { snapshots.append(snapshot) } }
+            var last: WatchWidgetSnapshot? { lock.withLock { snapshots.last } }
+        }
+
+        let env = try TestSyncEnvironment()
+        defer { env.cleanup() }
+
+        // Seed Watch with an already-queued offline completion from a prior session before termination.
+        let existing = try await env.repository.importText("【丰巢】已到1号柜，取件码111111", source: .paste)
+        let existingRecord = try XCTUnwrap(existing.addedRecords.first)
+        let existingItem = existingRecord.toWatchPickupItem()
+        let initialSnapshot = WatchSyncSnapshot(
+            sourceEpoch: UUID(),
+            revision: 1,
+            generatedAt: Date(),
+            isAvailable: true,
+            items: [existingItem],
+            statusCounts: .zero
+        )
+        _ = try await env.watchLocalStore.reconcileSnapshot(initialSnapshot)
+        _ = try await env.watchLocalStore.enqueueOperation(
+            WatchPickupOperation(
+                recordID: existingItem.id,
+                expectedRecordVersion: existingItem.recordVersion,
+                expectedCode: existingItem.code
+            )
+        )
+
+        // Simulate cold background launch: activateTransportSynchronously() ONLY (UI start() never runs).
+        let collector = SnapshotCollector()
+        let coldWatchEngine = WatchSyncClientEngine(
+            localStore: WatchLocalSyncStore(directoryURL: env.watchDir),
+            transport: env.transportPair.watchTransport,
+            fastPullCooldown: 0,
+            onWidgetStateChange: { localState in
+                collector.append(WatchWidgetSnapshot.make(from: localState))
+            }
+        )
+        coldWatchEngine.activateTransportSynchronously()
+
+        // iPhone adds a second parcel and pushes applicationContext while Watch is closed in background.
+        let added = try await env.repository.importText("【中通】已到北门驿站，取件码222222", source: .paste)
+        let addedItem = try XCTUnwrap(added.addedRecords.first).toWatchPickupItem()
+        let incomingSnapshot = WatchSyncSnapshot(
+            sourceEpoch: initialSnapshot.sourceEpoch,
+            revision: 2,
+            generatedAt: Date(),
+            isAvailable: true,
+            items: [existingItem, addedItem],
+            statusCounts: .zero
+        )
+        let encodedContext = WatchWireDictionary(try WatchSyncCodec.encodeApplicationContext(snapshot: incomingSnapshot))
+        await coldWatchEngine.receiveApplicationContext(encodedContext)
+
+        // Offline completion on existingItem must remain preserved while addedItem appears immediately.
+        let converged = await coldWatchEngine.syncForBackgroundRefresh()
+        let widgetSnapshot = WatchWidgetSnapshot.make(from: converged)
+        XCTAssertTrue(widgetSnapshot.hasSynced)
+        XCTAssertEqual(widgetSnapshot.pendingCount, 1)
+        XCTAssertEqual(widgetSnapshot.pendingSyncCount, 1)
+        XCTAssertEqual(widgetSnapshot.primaryItem?.code, "222222")
+        XCTAssertEqual(collector.last?.primaryItem?.code, "222222")
+    }
+
     // MARK: - Helpers
 
     private func makeRecord(

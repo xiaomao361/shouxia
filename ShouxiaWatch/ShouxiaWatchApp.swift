@@ -1,12 +1,37 @@
 import SwiftUI
+import WatchKit
 
 struct WatchDeepLinkRequest: Equatable {
     let token: UUID
     let recordID: UUID?
 }
 
+final class ShouxiaWatchAppDelegate: NSObject, WKApplicationDelegate {
+    func applicationDidFinishLaunching() {
+        WatchSyncRuntime.shared.activateSynchronously()
+    }
+
+    func handle(_ backgroundTasks: Set<WKRefreshBackgroundTask>) {
+        for task in backgroundTasks {
+            switch task {
+            case let connectivityTask as WKWatchConnectivityRefreshBackgroundTask:
+                WatchSyncRuntime.shared.handleWatchConnectivityBackgroundTask(connectivityTask)
+            case let snapshotTask as WKSnapshotRefreshBackgroundTask:
+                snapshotTask.setTaskCompleted(
+                    restoredDefaultState: true,
+                    estimatedSnapshotExpiration: Date.distantFuture,
+                    userInfo: nil
+                )
+            default:
+                task.setTaskCompletedWithSnapshot(false)
+            }
+        }
+    }
+}
+
 @main
 struct ShouxiaWatchApp: App {
+    @WKApplicationDelegateAdaptor(ShouxiaWatchAppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = WatchPickupStore()
     @State private var previousPhase: ScenePhase = .inactive

@@ -582,11 +582,13 @@ actor PhoneWatchSyncEngine {
 final class PhoneWatchSyncController {
     static let shared = PhoneWatchSyncController()
 
+    private let transport: WCSessionTransport
     private let engine: PhoneWatchSyncEngine
     private var started = false
 
     private init() {
         let transport = WCSessionTransport()
+        self.transport = transport
         self.engine = PhoneWatchSyncEngine(repository: .shared, transport: transport)
     }
 
@@ -618,6 +620,7 @@ final class PhoneWatchSyncController {
             engine.activateTransportSynchronously()
             await engine.start()
         }
+        await transport.waitForActivation(timeoutNanoseconds: 2_000_000_000)
         _ = await engine.publishCurrentState(force: force)
     }
 }

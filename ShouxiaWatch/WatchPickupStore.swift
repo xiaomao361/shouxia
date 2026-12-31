@@ -68,27 +68,26 @@ final class WatchPickupStore: ObservableObject {
 
         WatchWidgetPublisher.publish(localState: bootstrapLocalState, sortOrder: initialSortOrder)
 
-        let transport = WCSessionTransport()
+        let runtime = WatchSyncRuntime.shared
+        self.engine = runtime.engine
         let box = WeakStoreBox()
-        self.engine = WatchSyncClientEngine(
-            transport: transport,
-            onStateChange: { state in
-                Task { @MainActor in
-                    box.store?.apply(state)
-                }
-            },
-            onWidgetStateChange: { localState in
-                WatchWidgetPublisher.publish(localState: localState)
-            }
-        )
         box.store = self
+        runtime.setStateObserver { state in
+            Task { @MainActor in
+                box.store?.apply(state)
+            }
+        }
+        runtime.activateSynchronously()
     }
 
     func start() {
         guard !started else { return }
         started = true
-        Task {
+        let currentOrder = sortOrder
+        Task { [engine] in
             await engine.start()
+            let state = await engine.currentState()
+            WatchWidgetPublisher.publish(localState: state.localState, sortOrder: currentOrder, forceReload: true)
         }
     }
 
@@ -97,14 +96,20 @@ final class WatchPickupStore: ObservableObject {
             start()
             return
         }
-        Task {
+        let currentOrder = sortOrder
+        Task { [engine] in
             await engine.handleBecameActive(fromInactive: fromInactive)
+            let state = await engine.currentState()
+            WatchWidgetPublisher.publish(localState: state.localState, sortOrder: currentOrder, forceReload: true)
         }
     }
 
     func refresh() {
-        Task {
+        let currentOrder = sortOrder
+        Task { [engine] in
             await engine.requestSyncFromPhone(userInitiated: true)
+            let state = await engine.currentState()
+            WatchWidgetPublisher.publish(localState: state.localState, sortOrder: currentOrder, forceReload: true)
         }
     }
 

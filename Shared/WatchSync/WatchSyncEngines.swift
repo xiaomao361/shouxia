@@ -90,8 +90,10 @@ protocol WatchConnectivityTransport: AnyObject, Sendable {
         _ handler: @escaping @Sendable (WatchWireDictionary) async -> WatchWireDictionary?
     )
     func setUserInfoHandler(_ handler: @escaping @Sendable (WatchWireDictionary) async -> Void)
+    func setApplicationContextHandler(_ handler: @escaping @Sendable (WatchWireDictionary) async -> Void)
 
     func activate()
+    func waitForActivation(timeoutNanoseconds: UInt64) async
     func updateApplicationContext(_ context: WatchWireDictionary) throws
     func sendMessage(_ message: WatchWireDictionary) async throws -> WatchWireDictionary?
     func sendOneWayMessage(_ message: WatchWireDictionary)
@@ -100,6 +102,8 @@ protocol WatchConnectivityTransport: AnyObject, Sendable {
 
 extension WatchConnectivityTransport {
     func setUserInfoHandler(_ handler: @escaping @Sendable (WatchWireDictionary) async -> Void) {}
+    func setApplicationContextHandler(_ handler: @escaping @Sendable (WatchWireDictionary) async -> Void) {}
+    func waitForActivation(timeoutNanoseconds: UInt64) async {}
 
     func sendOneWayMessage(_ message: WatchWireDictionary) {
         Task {
@@ -213,7 +217,8 @@ actor WatchSyncClientEngine {
     private var notice: WatchStatusNotice?
     private var inFlightOperationIDs: Set<UUID> = []
     private var shownConflictOperationIDs: Set<UUID> = []
-    private var isActivated = false
+    private var hasLoadedLocalState = false
+    private var isStarted = false
     private var lastFastPullAttemptAt: Date?
     private var stateSequence: UInt64 = 0
     private var lastNotifiedWidgetSnapshot: WatchWidgetSnapshot?
@@ -234,26 +239,41 @@ actor WatchSyncClientEngine {
         self.onWidgetStateChange = onWidgetStateChange
     }
 
+    /// Synchronously installs transport callbacks and activates `WCSession` so cold background
+    /// launches (`WKWatchConnectivityRefreshBackgroundTask`) never miss incoming payloads.
+    nonisolated func activateTransportSynchronously() {
+        transport.setEventHandler { [weak self] event in
+            guard let self else { return }
+            Task {
+                await self.handleTransportEvent(event)
+            }
+        }
+        transport.setApplicationContextHandler { [weak self] context in
+            guard let self else { return }
+            await self.receiveApplicationContext(context)
+        }
+        transport.setUserInfoHandler { [weak self] userInfo in
+            guard let self else { return }
+            await self.receiveUserInfo(userInfo)
+        }
+        transport.activate()
+    }
+
     func currentState() -> WatchClientState {
         buildState()
     }
 
     func start() async {
-        localState = await localStore.load()
+        await ensureLocalStateLoaded()
+        guard !isStarted else {
+            emitState()
+            return
+        }
+        isStarted = true
         emitState()
 
         connectionState = transport.connectionState
-
-        if !isActivated {
-            isActivated = true
-            transport.setEventHandler { [weak self] event in
-                guard let self else { return }
-                Task {
-                    await self.handleTransportEvent(event)
-                }
-            }
-            transport.activate()
-        }
+        activateTransportSynchronously()
 
         if let cachedContext = transport.receivedApplicationContext {
             await applyApplicationContext(cachedContext)
@@ -263,7 +283,44 @@ actor WatchSyncClientEngine {
         await handleTrigger(.appLaunch)
     }
 
+    /// Awaited directly by tracked `WCSessionDelegate.didReceiveApplicationContext` deliveries.
+    func receiveApplicationContext(_ context: WatchWireDictionary) async {
+        await ensureLocalStateLoaded()
+        connectionState = transport.connectionState
+        await applyApplicationContext(context)
+    }
+
+    /// Awaited directly by tracked `WCSessionDelegate.didReceiveUserInfo` deliveries.
+    func receiveUserInfo(_ userInfo: WatchWireDictionary) async {
+        await ensureLocalStateLoaded()
+        connectionState = transport.connectionState
+        await processIncomingPayload(userInfo)
+    }
+
+    /// Reconciles cached applicationContext and flushes queued Watch operations during a
+    /// `WKWatchConnectivityRefreshBackgroundTask`, returning the converged local state for widget publishing.
+    @discardableResult
+    func syncForBackgroundRefresh() async -> WatchLocalSyncState {
+        await ensureLocalStateLoaded()
+        connectionState = transport.connectionState
+        if let cachedContext = transport.receivedApplicationContext {
+            await applyApplicationContext(cachedContext)
+        }
+        if !localState.pendingOperations.isEmpty, connectionState.isActivated {
+            await flushPendingOperations()
+        }
+        emitState()
+        return localState
+    }
+
+    private func ensureLocalStateLoaded() async {
+        guard !hasLoadedLocalState else { return }
+        hasLoadedLocalState = true
+        localState = await localStore.load()
+    }
+
     func handleBecameActive(fromInactive: Bool = false) async {
+        await ensureLocalStateLoaded()
         connectionState = transport.connectionState
         if let cachedContext = transport.receivedApplicationContext {
             await applyApplicationContext(cachedContext)
@@ -350,6 +407,7 @@ actor WatchSyncClientEngine {
     /// 3. Dispatches via fast path (`sendMessage`) if reachable, falling back seamlessly to `transferUserInfo`.
     @discardableResult
     func markCompleted(_ item: WatchPickupItem, at date: Date = Date()) async -> WatchPickupOperation? {
+        await ensureLocalStateLoaded()
         let operation = WatchPickupOperation(
             recordID: item.id,
             action: .markCompleted,
