@@ -38,7 +38,8 @@ while let line = readLine() {
 def check(checkpoint, asset):
     import hashlib
     import torch
-    from export_pickup_v1 import CHECKPOINT
+    # TestFlight 1.4.3 uses the second 0.2.0 training run.
+    CHECKPOINT = "0ee58670f3a3232c14c13f03a4292b5a3955bc64e9d8b3a970c6a90d37f61743"
     from pickup_model import load
     torch.set_num_threads(1)
     if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != CHECKPOINT:
@@ -70,4 +71,4 @@ def check(checkpoint, asset):
 
 
 if __name__ == '__main__':
-    check(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/'Shouxia/Resources/Pickup-0.1.0.sxmodel')
+    check(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/'Shouxia/Resources/Pickup-0.2.0.sxmodel')

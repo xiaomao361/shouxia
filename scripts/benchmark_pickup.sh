@@ -15,4 +15,4 @@ xcrun swiftc -swift-version 6 -O Shouxia/Services/{EmbeddedPickupModel,HybridPic
   scripts/pickup_bench/PickupComparison.swift \
   Shouxia/Models/PickupRecord.swift Shared/{PickupRecognitionCore,PickupSharedTextParser,PickupImageShareQueue}.swift \
   "$out/ImagePure.swift" scripts/pickup_bench/main.swift -o "$out/bench"
-python3 scripts/benchmark_pickup.py "$out" "${2:-Shouxia/Resources/Pickup-0.1.0.sxmodel}"
+python3 scripts/benchmark_pickup.py "$out" "${2:-Shouxia/Resources/Pickup-0.2.0.sxmodel}"

@@ -41,6 +41,8 @@ Install Shouxia on the iPhone and its companion app on a paired Apple Watch runn
 
 After an initial sync, the watch can display cached items and queue completion while disconnected. Reconnect the devices to check that the pending status clears. The app uses Apple WatchConnectivity and keeps only the pending snapshot and sync queue on the watch. It does not send message bodies, images or full history to the watch.
 
+In 1.4.3, add the pending parcels widget to a supported watch face or the Smart Stack. Compact styles show the count. The rectangular style can show the first code and location. Tap it to open the item. The watch app shares a local display snapshot with its widget through an App Group.
+
 ### System surfaces and privacy
 
 Home Screen and Lock Screen widgets read a minimal on-device snapshot. Live Activities require iOS 16.1+ and explicit opt-in; codes can be visible on the Lock Screen. Dynamic Island requires compatible hardware. Sessions last at most eight hours and use no push backend.
@@ -59,6 +61,6 @@ iPhone 应用和分享扩展内置离线模型，无需下载。
 
 短信自动导入依赖用户配置快捷指令，并将输入文本连接到“保存取件短信”的“短信内容”。iOS 27 在快捷指令内设置“信息”触发器；iOS 17、18、26 使用独立个人自动化；iOS 16 需确认运行。应用无法静默创建或查询自动化，不读取短信历史。iOS 27 的短信和通知设置页均有“视频演示”，可离线观看多关键词和多 App 设置步骤。短信模板默认从 iCloud 添加，链接打不开时可用内置签名文件。iOS 27 起可按需开启多个关键词，较早系统使用原始短信模板。各版本均可手动创建。iOS 27 起，设置 → 导入设置另提供通用通知收码测试模板。用户在导入时自选一个来源，之后在系统“快捷指令”中编辑，点通知条件末尾的蓝色圆圈箭头开启自动化。收下也提供运行前确认和锁屏运行的说明。启用后，快捷指令检查所选 App 的通知，命中关键词才将标题、副标题、正文交给“保存取件短信”在本机识别。应用不能主动读取通知中心。
 
-1.3.5 起安装 Apple Watch 伴侣 App 后，打开两端收下并等待同步。可用上方样例核对手表列表、大字取件码和“标记已取”回写 iPhone。先完成一次同步，再断开连接，可尝试离线标记已取并检查重连后的补同步。手表仅缓存待取快照及同步队列。
+1.3.5 起安装 Apple Watch 伴侣 App 后，打开两端收下并等待同步。可用上方样例核对手表列表、大字取件码和“标记已取”回写 iPhone。先完成一次同步，再断开连接，可尝试离线标记已取并检查重连后的补同步。手表缓存待取快照及同步队列。1.4.3 起可在表盘或智能叠放中添加「待取包裹」。手表通过 App Group 向小组件提供本地展示快照。
 
 普通文字复制不改变待取状态；交接包仅在系统分享成功且无错误后标记为“交给别人”，双方状态不同步。前台剪贴板自动识别和实时活动默认关闭。小组件由系统调度刷新，实时活动需 iOS 16.1 及以上及用户主动开启。

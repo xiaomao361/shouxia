@@ -4,9 +4,9 @@ import Foundation
 
 /// One Unicode scalar per time step, including CR and LF.
 struct EmbeddedPickupModel {
-    static let version = "0.1.0"
+    static let version = "0.2.0"
     static let limit = 512
-    private static let digest = "67fc06ed23f004820109d3d5e3b51818a939b27b8fddb167cf0fa2fd0e290284"
+    private static let digest = "a1848f882bf21b2e72e32ac5509173c464869f78d42fec102a97cd2cb9eaaa28"
 
     enum Failure: LocalizedError {
         case asset, length, empty, numerical

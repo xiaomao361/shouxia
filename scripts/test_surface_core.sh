@@ -9,7 +9,7 @@ cat > "$test_root/Package.swift" <<'SWIFT'
 // swift-tools-version: 6.0
 import PackageDescription
 let package = Package(name: "ShouxiaSurfaceCore", platforms: [.macOS(.v14)], targets: [
-    .target(name: "Shouxia", resources: [.copy("Pickup-0.1.0.sxmodel")]),
+    .target(name: "Shouxia", resources: [.copy("Pickup-0.2.0.sxmodel")]),
     .testTarget(name: "ShouxiaTests", dependencies: ["Shouxia"], resources: [.copy("Shortcuts")])
 ])
 SWIFT
@@ -39,6 +39,6 @@ share = "import Foundation\n" + share[share.index("struct HandoffShareContent"):
 (target / "Sources/Shouxia/HandoffShareContent.swift").write_text(share)
 print("Host tests exclude UIKit theme and 2 real OCR fixture tests; iOS build-for-testing checks those sources.")
 PYTEST
-cp "$repo_root"/Shouxia/Resources/Pickup-*.sxmodel "$test_root/Sources/Shouxia/"
+cp "$repo_root"/Shouxia/Resources/Pickup-0.2.0.sxmodel "$test_root/Sources/Shouxia/"
 cp -R "$repo_root/Shouxia/Resources/Shortcuts" "$test_root/Tests/ShouxiaTests/"
 swift test --package-path "$test_root"
