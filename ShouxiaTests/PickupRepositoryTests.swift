@@ -661,9 +661,38 @@ final class PickupRepositoryTests: XCTestCase {
 
 final class HybridPickupRecognitionTests: XCTestCase {
     private let live = HybridPickupRecognizer()
-    private let missing = HybridPickupRecognizer(load: { throw EmbeddedPickupModel.Failure.asset })
-    private let broken = HybridPickupRecognizer(load: { { _ in throw EmbeddedPickupModel.Failure.numerical } })
-    private let empty = HybridPickupRecognizer(load: { { _ in .init(entities: [], parcels: []) } })
+    private let missing = HybridPickupRecognizer(load: { _ in throw EmbeddedPickupModel.Failure.asset })
+    private let broken = HybridPickupRecognizer(load: { _ in { _ in throw EmbeddedPickupModel.Failure.numerical } })
+    private let empty = HybridPickupRecognizer(load: { _ in { _ in .init(entities: [], parcels: []) } })
+
+    func testForwardingMetadataRequiresBothAdjacentLines() throws {
+        let asset = HybridPickupRecognizer.asset(for:)
+        XCTAssertEqual(asset("SIM1_移动\nSubId： 1\n机型"), .forwarded)
+        XCTAssertEqual(asset("正文\r\nsim 2:电信\r\n SubID: 2\r\n机型"), .forwarded)
+        XCTAssertEqual(asset("取件码 1234\nSIM1_移动"), .standard)
+        XCTAssertEqual(asset("SIM1_移动\n其他内容\nSubId: 1"), .standard)
+        XCTAssertEqual(asset("取件码 1234\nSubId: 1"), .standard)
+        XCTAssertThrowsError(try EmbeddedPickupModel(url: EmbeddedPickupModel.bundledURL(.forwarded),
+                                                    asset: .standard))
+    }
+
+    func testForwardedLockerLocationAndUpcomingExpiry() throws {
+        let sender = "1060000000000234\n\n1060000000000234\n"
+        let footer = "\nSIM2_电信_+8600000000000\nSubId: 2\n2026-08-18 11:46:01\nXiaomi 2402XYZ"
+        let locker = sender + "【丰巢】凭取件码50678423至平湖路七号院西门取件。快递员 a.example/813470" + footer
+        let deadline = sender + "【速递易】开柜码024391将于17:20失效，请尽快至彩虹小区快递柜取件。" + footer
+        for channel in [HybridPickupRecognizer.Channel.automatic, .manual, .shared] {
+            let result = try live.recognize(locker, channel: channel)
+            XCTAssertEqual(result.route, .model)
+            XCTAssertEqual(result.status, .accepted)
+            XCTAssertEqual(result.candidates.map(\.code), ["50678423"])
+            XCTAssertEqual(result.candidates.first?.location, "平湖路七号院西门")
+            let valid = try live.recognize(deadline, channel: channel)
+            XCTAssertEqual(valid.route, .model)
+            XCTAssertEqual(valid.status, .accepted)
+            XCTAssertEqual(valid.candidates.map(\.code), ["024391"])
+        }
+    }
 
     func testNormalEmptyDoesNotResurrectRuleMatches() throws {
         let valid = "取件码1234"
@@ -700,7 +729,7 @@ final class HybridPickupRecognitionTests: XCTestCase {
         }
         XCTAssertEqual(try missing.recognize(text, channel: .automatic).route, .loadFailure)
         XCTAssertEqual(try broken.recognize(text, channel: .automatic).route, .inferenceFailure)
-        let cancelled = HybridPickupRecognizer(load: { { _ in throw CancellationError() } })
+        let cancelled = HybridPickupRecognizer(load: { _ in { _ in throw CancellationError() } })
         XCTAssertThrowsError(try cancelled.recognize(text, channel: .automatic)) { XCTAssertTrue($0 is CancellationError) }
         XCTAssertEqual(try live.recognize("【中通】包裹已到北门驿站，取件码13800138000", channel: .automatic).status, .rejected)
     }
@@ -765,7 +794,7 @@ final class HybridPickupRecognitionTests: XCTestCase {
 
 extension HybridPickupRecognitionTests {
     func testFailureOnOneMessageDoesNotReplayEmptySibling() throws {
-        let engine = HybridPickupRecognizer(load: { { text in
+        let engine = HybridPickupRecognizer(load: { _ in { text in
             if text.contains("圆通") { throw EmbeddedPickupModel.Failure.numerical }
             return .init(entities: [], parcels: [])
         } })

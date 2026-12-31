@@ -4,9 +4,19 @@ import Foundation
 
 /// One Unicode scalar per time step, including CR and LF.
 struct EmbeddedPickupModel {
-    static let version = "0.2.0"
     static let limit = 512
-    private static let digest = "a1848f882bf21b2e72e32ac5509173c464869f78d42fec102a97cd2cb9eaaa28"
+
+    enum Asset: String, Sendable {
+        case standard = "0.2.0"
+        case forwarded = "0.2.1"
+
+        var digest: String {
+            switch self {
+            case .standard: "a1848f882bf21b2e72e32ac5509173c464869f78d42fec102a97cd2cb9eaaa28"
+            case .forwarded: "1cdd364f02f61ccb9c9802a72063206bf1bf3f7534d9ec4f7a291674d3b3d979"
+            }
+        }
+    }
 
     enum Failure: LocalizedError {
         case asset, length, empty, numerical
@@ -46,26 +56,26 @@ struct EmbeddedPickupModel {
     private let embedding, shape, position, length, head, bias, link: [Float]
     private let forward, backward: Direction
 
-    static func bundledURL() throws -> URL {
+    static func bundledURL(_ asset: Asset = .standard) throws -> URL {
         #if SWIFT_PACKAGE
         let bundle = Bundle.module
         #else
         let bundle = Bundle.main
         #endif
-        guard let url = bundle.url(forResource: "Pickup-" + version, withExtension: "sxmodel")
+        guard let url = bundle.url(forResource: "Pickup-" + asset.rawValue, withExtension: "sxmodel")
         else { throw Failure.asset }
         return url
     }
 
-    init(url: URL) throws {
+    init(url: URL, asset: Asset = .standard) throws {
         let data = try Data(contentsOf: url, options: .mappedIfSafe)
         // Pin the full artifact before using the fixed dimension offsets below.
-        guard SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == Self.digest,
+        guard SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == asset.digest,
               data.prefix(4) == Data("SX01".utf8) else { throw Failure.asset }
         let start = 8 + data.withUnsafeBytes { Int(UInt32(littleEndian: $0.loadUnaligned(fromByteOffset: 4, as: UInt32.self))) }
         guard data.count == start + 56344 * 4 else { throw Failure.asset }
         let h = try JSONDecoder().decode(Header.self, from: data[8..<start])
-        guard h.version == Self.version, h.architecture == "pickup-gru-v2",
+        guard h.version == asset.rawValue, h.architecture == "pickup-gru-v2",
               h.vocab.count == 692, h.tags.count == 35 else { throw Failure.asset }
         header = h
         var offset = start

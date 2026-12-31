@@ -5,8 +5,8 @@ struct HybridPickupRecognizer: Sendable {
     typealias Core = PickupRecognitionCore
     typealias Model = EmbeddedPickupModel
     typealias Predict = @Sendable (String) throws -> Model.Prediction
-    var load: @Sendable () throws -> Predict = {
-        let model = try Model(url: Model.bundledURL())
+    var load: @Sendable (Model.Asset) throws -> Predict = { asset in
+        let model = try Model(url: Model.bundledURL(asset), asset: asset)
         return { try model.predict($0) }
     }
 
@@ -53,6 +53,16 @@ struct HybridPickupRecognizer: Sendable {
         var checkDelivery = false
     }
 
+    // Select once before splitting sender signatures. A sender-only section
+    // must use the same weights as the forwarded body and its metadata.
+    static func asset(for text: String) -> Model.Asset {
+        guard Core.matches(#"(?im)^[ \t]*SIM[ \t]*[0-9]+[_:：][^\r\n]*\r?\n[ \t]*SubId[ \t]*[:：][ \t]*[0-9]+[ \t]*\r?$"#, in: text)
+        else { return .standard }
+        // 0.2.1 can suppress a still-valid locker code with a future deadline.
+        if Core.matches(#"将于[^。；\r\n]{1,24}失效"#, in: text) { return .standard }
+        return .forwarded
+    }
+
     func recognize(_ input: String, channel: Channel) throws -> Result {
         try checkLength(input)
         let raw = input.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -72,14 +82,14 @@ struct HybridPickupRecognizer: Sendable {
             return Result(route: .bare, candidates: [item], unresolved: 0, rejected: 0, origins: [:])
         }
         let sections = Core().signedSections(in: text)
-        return try run(sections.map { Card(text: $0, confidence: 1) }, channel: channel)
+        return try run(sections.map { Card(text: $0, confidence: 1) }, channel: channel, asset: Self.asset(for: text))
     }
 
     func recognize(lines: [RecognizedTextLine]) throws -> Result {
         guard !lines.isEmpty else { throw ImagePickupRecognitionError.noText }
         let cards = try imageCards(lines)
         guard !cards.isEmpty else { return Batch().result(.model) }
-        return try run(cards, channel: .image)
+        return try run(cards, channel: .image, asset: .standard)
     }
 
     private func checkLength(_ text: String) throws {
@@ -88,10 +98,10 @@ struct HybridPickupRecognizer: Sendable {
         }
     }
 
-    private func run(_ cards: [Card], channel: Channel) throws -> Result {
+    private func run(_ cards: [Card], channel: Channel, asset: Model.Asset) throws -> Result {
         try Task.checkCancellation()
         let predict: Predict?
-        do { predict = try load() }
+        do { predict = try load(asset) }
         catch is CancellationError { throw CancellationError() }
         catch { predict = nil }
 

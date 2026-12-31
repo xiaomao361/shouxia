@@ -476,8 +476,8 @@ final class PickupImageShareTests: XCTestCase {
 // Synthetic OCR rows only. No customer screenshots or OCR transcripts are fixtures.
 final class PickupScreenshotTests: XCTestCase {
     private let live = HybridPickupRecognizer()
-    private let missing = HybridPickupRecognizer(load: { throw EmbeddedPickupModel.Failure.asset })
-    private let failing = HybridPickupRecognizer(load: { { _ in throw EmbeddedPickupModel.Failure.numerical } })
+    private let missing = HybridPickupRecognizer(load: { _ in throw EmbeddedPickupModel.Failure.asset })
+    private let failing = HybridPickupRecognizer(load: { _ in { _ in throw EmbeddedPickupModel.Failure.numerical } })
 
     private func rows(_ text: String) -> [RecognizedTextLine] {
         text.components(separatedBy: .newlines).enumerated().map { i, row in
@@ -569,7 +569,7 @@ final class PickupScreenshotTests: XCTestCase {
     }
 
     func testPanelCannotSupplyAMissingModelCodeOrTruncateInput() throws {
-        let empty = HybridPickupRecognizer(load: { { _ in .init(entities: [], parcels: []) } })
+        let empty = HybridPickupRecognizer(load: { _ in { _ in .init(entities: [], parcels: []) } })
         let text = "取件码 479215\n复制\n丰巢快递柜｜星湖小区北门2号柜"
         let result = try empty.recognize(lines: rows(text))
         XCTAssertTrue(result.candidates.isEmpty)

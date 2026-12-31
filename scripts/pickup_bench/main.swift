@@ -19,8 +19,9 @@ struct Run: Encodable {
 }
 
 let url = URL(fileURLWithPath: CommandLine.arguments[1])
-let recognizer = HybridPickupRecognizer(load: {
-    let model = try EmbeddedPickupModel(url: url)
+let recognizer = HybridPickupRecognizer(load: { asset in
+    let source = asset == .standard ? url : url.deletingLastPathComponent().appendingPathComponent("Pickup-0.2.1.sxmodel")
+    let model = try EmbeddedPickupModel(url: source, asset: asset)
     return { try model.predict($0) }
 })
 let repeats = Int(CommandLine.arguments[2])!
