@@ -609,6 +609,7 @@ final class PhoneWatchSyncController {
             activate()
             return
         }
+        transport.retryActivationIfNeeded()
         Task {
             await engine.publishCurrentState(force: force)
         }

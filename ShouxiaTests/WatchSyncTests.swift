@@ -971,6 +971,21 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertFalse(gate.inFlight)
     }
 
+    func testFailedActivationRetriesOnRefreshAndStopsWhenConnected() async throws {
+        let env = try TestSyncEnvironment()
+        defer { env.cleanup() }
+        let transport = env.transportPair.watchTransport
+        transport.setState(.error("activation failed"), emitEvent: false)
+        await env.watchEngine.start()
+        XCTAssertEqual(transport.activationCount, 1)
+        transport.setState(.inactive, emitEvent: false)
+        await env.watchEngine.requestSyncFromPhone(userInitiated: true)
+        XCTAssertEqual(transport.activationCount, 2)
+        transport.setState(.connectedBackground, emitEvent: true)
+        await env.watchEngine.handleBecameActive()
+        XCTAssertEqual(transport.activationCount, 2)
+    }
+
     func testColdConnectionPublishesOnlyPersistedItemsBeforeUIStarts() async throws {
         let env = try TestSyncEnvironment()
         defer { env.cleanup() }
@@ -1232,8 +1247,14 @@ private final class InMemoryWatchTransportPair: @unchecked Sendable {
             lock.withLock { userInfoHandler = handler }
         }
 
+        private var activationAttempts = 0
+        var activationCount: Int { lock.withLock { activationAttempts } }
+
         func activate() {
-            let state = lock.withLock { _state }
+            let state = lock.withLock {
+                activationAttempts += 1
+                return _state
+            }
             emit(.stateChanged(state))
         }
 

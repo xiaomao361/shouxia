@@ -87,6 +87,13 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
         }
     }
 
+    #if os(iOS)
+    func retryActivationIfNeeded() {
+        // During a watch switch, wait for sessionDidDeactivate before activating.
+        if session?.activationState == .notActivated { activate() }
+    }
+    #endif
+
     func waitForActivation(timeoutNanoseconds: UInt64 = 2_000_000_000) async {
         guard let session else { return }
         if session.activationState == .activated { return }
