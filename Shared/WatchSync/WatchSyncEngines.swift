@@ -1,5 +1,23 @@
 import Foundation
 
+/// Access under the transport lock. A completed attempt, including a failure,
+/// must never block the next explicit activation.
+struct WatchActivationGate {
+    enum Action { case alreadyActive, wait, start }
+    private(set) var inFlight = false
+
+    mutating func begin(isActive: Bool) -> Action {
+        if isActive { return .alreadyActive }
+        guard !inFlight else { return .wait }
+        inFlight = true
+        return .start
+    }
+
+    mutating func complete() {
+        inFlight = false
+    }
+}
+
 enum WatchConnectionState: Equatable, Sendable {
     case unsupported
     case notPaired
@@ -259,8 +277,9 @@ actor WatchSyncClientEngine {
         transport.activate()
     }
 
-    func currentState() -> WatchClientState {
-        buildState()
+    func currentState() async -> WatchClientState {
+        await ensureLocalStateLoaded()
+        return buildState()
     }
 
     func start() async {
@@ -315,8 +334,12 @@ actor WatchSyncClientEngine {
 
     private func ensureLocalStateLoaded() async {
         guard !hasLoadedLocalState else { return }
+        // The store serializes and caches the initial read. Another caller may
+        // finish first and apply a newer snapshot while this actor is suspended.
+        let initial = await localStore.load()
+        guard !hasLoadedLocalState else { return }
+        localState = initial
         hasLoadedLocalState = true
-        localState = await localStore.load()
     }
 
     func handleBecameActive(fromInactive: Bool = false) async {
@@ -336,7 +359,16 @@ actor WatchSyncClientEngine {
     /// Event-driven trigger router: chooses minimal action (ingest context, flush ops, or fast pull)
     /// instead of turning every lifecycle event into an unconditional full sync.
     func handleTrigger(_ trigger: WatchSyncTrigger) async {
+        await ensureLocalStateLoaded()
         connectionState = transport.connectionState
+        switch trigger {
+        case .becameActive, .returnedFromInactive, .userRefresh:
+            switch connectionState {
+            case .inactive, .error: transport.activate()
+            default: break
+            }
+        default: break
+        }
 
         switch trigger {
         case .appLaunch:
@@ -437,6 +469,7 @@ actor WatchSyncClientEngine {
     }
 
     func flushPendingOperations() async {
+        await ensureLocalStateLoaded()
         localState = await localStore.load()
         guard !localState.pendingOperations.isEmpty else {
             clearTransientNoticesIfConverged()
@@ -455,7 +488,8 @@ actor WatchSyncClientEngine {
         emitState()
     }
 
-    func dismissNotice() {
+    func dismissNotice() async {
+        await ensureLocalStateLoaded()
         notice = nil
         emitState()
     }
@@ -463,6 +497,7 @@ actor WatchSyncClientEngine {
     // MARK: - Transport Event Handling
 
     private func handleTransportEvent(_ event: WatchTransportEvent) async {
+        await ensureLocalStateLoaded()
         switch event {
         case let .stateChanged(newState):
             let wasReachable = connectionState.isReachable

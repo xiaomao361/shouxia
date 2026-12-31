@@ -14,7 +14,7 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
     private var requestHandler: (@Sendable (WatchWireDictionary) async -> WatchWireDictionary?)?
     private var userInfoHandler: (@Sendable (WatchWireDictionary) async -> Void)?
     private var applicationContextHandler: (@Sendable (WatchWireDictionary) async -> Void)?
-    private var activatedOnce = false
+    private var activation = WatchActivationGate()
     private var pendingReactivation = false
     private var activeDeliveryCount = 0
     private var activationWaiters: [WatchVoidContinuationGuard] = []
@@ -71,26 +71,17 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
             resumeActivationWaiters()
             return
         }
-        let action = lock.withLock { () -> Int in
+        let action = lock.withLock {
             session.delegate = self
-            if session.activationState == .activated {
-                activatedOnce = true
-                return 0
-            }
-            if activatedOnce && !pendingReactivation {
-                return 1
-            }
-            activatedOnce = true
-            return 2
+            return activation.begin(isActive: session.activationState == .activated)
         }
         switch action {
-        case 0:
+        case .alreadyActive:
             emit(.stateChanged(Self.mapState(from: session, error: nil)))
             resumeActivationWaiters()
-        case 1:
-            // Activation is already in flight; delegate callback will emit final state.
+        case .wait:
             break
-        default:
+        case .start:
             emit(.stateChanged(.connecting))
             session.activate()
         }
@@ -105,7 +96,7 @@ final class WCSessionTransport: NSObject, WatchConnectivityTransport, @unchecked
         await withCheckedContinuation { continuation in
             let guardBox = WatchVoidContinuationGuard(continuation)
             let alreadyDone = lock.withLock { () -> Bool in
-                if session.activationState == .activated {
+                if session.activationState == .activated || !activation.inFlight {
                     return true
                 }
                 activationWaiters.append(guardBox)
@@ -423,6 +414,7 @@ extension WCSessionTransport: WCSessionDelegate {
             logger.error("WCSession activation failed: \(error.localizedDescription, privacy: .public)")
         }
         let wasReactivating = lock.withLock { () -> Bool in
+            activation.complete()
             guard pendingReactivation else { return false }
             if activationState == .activated {
                 pendingReactivation = false
@@ -458,8 +450,7 @@ extension WCSessionTransport: WCSessionDelegate {
         lock.withLock {
             pendingReactivation = true
         }
-        emit(.stateChanged(.connecting))
-        session.activate()
+        activate()
     }
 
     func sessionWatchStateDidChange(_ session: WCSession) {

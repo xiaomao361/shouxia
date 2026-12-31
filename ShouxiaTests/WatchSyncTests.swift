@@ -959,6 +959,50 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertFalse(afterComplete.items.contains(where: { $0.id == target.id }))
     }
 
+    func testActivationCanRetryAfterFailureAndCoalescesConcurrentAttempts() {
+        var gate = WatchActivationGate()
+        XCTAssertEqual(gate.begin(isActive: false), .start)
+        XCTAssertEqual(gate.begin(isActive: false), .wait)
+        gate.complete() // activationDidCompleteWith .notActivated
+        XCTAssertEqual(gate.begin(isActive: false), .start)
+        XCTAssertEqual(gate.begin(isActive: false), .wait)
+        gate.complete()
+        XCTAssertEqual(gate.begin(isActive: true), .alreadyActive)
+        XCTAssertFalse(gate.inFlight)
+    }
+
+    func testColdConnectionPublishesOnlyPersistedItemsBeforeUIStarts() async throws {
+        let env = try TestSyncEnvironment()
+        defer { env.cleanup() }
+        let result = try await env.repository.importText("【丰巢】已到1号柜，取件码111111", source: .paste)
+        let item = try XCTUnwrap(result.addedRecords.first).toWatchPickupItem()
+        _ = try await env.watchLocalStore.reconcileSnapshot(WatchSyncSnapshot(
+            sourceEpoch: UUID(), revision: 1, generatedAt: Date(),
+            isAvailable: true, items: [item], statusCounts: .zero
+        ))
+
+        let published = expectation(description: "first widget publication before UI start")
+        let transport = env.transportPair.watchTransport
+        transport.setState(.connecting, emitEvent: false)
+        let engine = WatchSyncClientEngine(
+            localStore: WatchLocalSyncStore(directoryURL: env.watchDir),
+            transport: transport,
+            onWidgetStateChange: { state in
+                let snapshot = WatchWidgetSnapshot.make(from: state)
+                XCTAssertTrue(snapshot.hasSynced)
+                XCTAssertEqual(snapshot.pendingCount, 1)
+                XCTAssertEqual(snapshot.primaryItem?.id, item.id)
+                published.fulfill()
+            }
+        )
+        engine.activateTransportSynchronously()
+        transport.injectIncoming(.stateChanged(.connecting))
+        await fulfillment(of: [published], timeout: 2)
+        await engine.start()
+        let state = await engine.currentState()
+        XCTAssertEqual(state.snapshot?.items, [item])
+    }
+
     func testColdBackgroundApplicationContextUpdatesPersistedStateAndWidgetBeforeStart() async throws {
         final class SnapshotCollector: @unchecked Sendable {
             private let lock = NSLock()
